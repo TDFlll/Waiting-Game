@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29-helper-d6-3d",
+  "version": "2026.11.29-helper-d6-view",
   "generatedAt": "2026-11-29",
   "core": [
     "./",
@@ -85,7 +85,7 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.04",
+      "version": "v1.04.1",
       "url": "games/helper.html",
       "files": [
         "games/helper.html"
