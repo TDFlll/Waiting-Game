@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29-shift-normal-helper-d6-view",
+  "version": "2026.11.29-helper-3d-calculator",
   "generatedAt": "2026-11-29",
   "core": [
     "./",
@@ -85,7 +85,7 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.04.1",
+      "version": "v1.05",
       "url": "games/helper.html",
       "files": [
         "games/helper.html"
