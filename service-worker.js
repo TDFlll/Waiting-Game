@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.11.29-shift-normal";
+const SW_VERSION = "2026.11.29-shift-normal-helper-d6-view";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [
