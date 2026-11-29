@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.11.29-helper-3d-calculator";
+const SW_VERSION = "2026.11.29-helper-counter-delete-naming";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [

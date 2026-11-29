@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29-helper-3d-calculator",
+  "version": "2026.11.29-helper-counter-delete-naming",
   "generatedAt": "2026-11-29",
   "core": [
     "./",
@@ -85,7 +85,7 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.05",
+      "version": "v1.05.1",
       "url": "games/helper.html",
       "files": [
         "games/helper.html"

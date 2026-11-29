@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.05</title>
+<title>Board Game Helper v1.05.1</title>
 <style>
   :root{
     --bg:#101114;
@@ -985,7 +985,7 @@ body{padding-top:40px}
   <div class="topbar">
     <div>
       <div class="title">Board Game Helper</div>
-      <div class="version">v1.05</div>
+      <div class="version">v1.05.1</div>
     </div>
     <div class="hint">卓上ゲーム補助ツール</div>
   </div>
@@ -2383,15 +2383,25 @@ body{padding-top:40px}
   }
 
   // ---------- COUNT ----------
-  function alphaLabel(n) {
-    let s = "";
-    n = Math.max(1, Number(n) || 1);
-    while (n > 0) {
-      n--;
-      s = String.fromCharCode(65 + (n % 26)) + s;
-      n = Math.floor(n / 26);
+  function nextCounterName(previousName) {
+    const previous=String(previousName??'').trimEnd(),match=previous.match(/([A-Z]+)$/);
+    if(!match)return 'A';
+    const letters=match[1].split('');let carry=true;
+    for(let i=letters.length-1;i>=0&&carry;i--){
+      if(letters[i]==='Z')letters[i]='A';
+      else{letters[i]=String.fromCharCode(letters[i].charCodeAt(0)+1);carry=false;}
     }
-    return s;
+    if(carry)letters.unshift('A');
+    return previous.slice(0,-match[1].length)+letters.join('');
+  }
+
+  function requestDeleteCounter(index) {
+    const counter=state.counters[index];if(!counter)return;
+    showConfirm('カウンターを削除', '「'+(counter.name||'名前なし')+'」を削除しますか？', ()=>{
+      // Resolve the captured object again; never delete a shifted/replaced neighbour.
+      const currentIndex=state.counters.indexOf(counter);if(currentIndex<0)return;
+      state.counters.splice(currentIndex,1);save();renderCounters();
+    });
   }
 
   function escapeHtml(text) {
@@ -2490,11 +2500,7 @@ body{padding-top:40px}
         renderCounters();
       });
 
-      del.addEventListener("click", () => {
-        state.counters.splice(i,1);
-        save();
-        renderCounters();
-      });
+      del.addEventListener("click", () => requestDeleteCounter(i));
 
       row.querySelectorAll(".status-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2637,9 +2643,8 @@ body{padding-top:40px}
   }
 
   function addCounter() {
-    const name = alphaLabel(state.nextCounterNumber || 1);
+    const name = nextCounterName(state.counters.at(-1)?.name);
     state.counters.push({name, value:0, statuses:[]});
-    state.nextCounterNumber = (state.nextCounterNumber || 1) + 1;
     save();
     renderCounters();
   }
