@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.05.1</title>
+<title>Board Game Helper v1.06</title>
 <style>
   :root{
     --bg:#101114;
@@ -977,6 +977,15 @@ body{padding-top:40px}
   .counter-calc-note{font-size:10px;line-height:1.7;color:#adc0d7;margin:12px 0 0}
   @media(max-width:600px){.counter-calculator-dialog{padding:12px}.counter-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px}.counter-name{grid-column:1 / 5;grid-row:1}.counter-calculator{grid-column:5;grid-row:1}.counter-step:not(.plus){grid-column:1;grid-row:2}.counter-value{grid-column:2 / 4;grid-row:2;min-width:0}.counter-step.plus{grid-column:4;grid-row:2}.counter-delete{grid-column:5;grid-row:2}.counter-step,.counter-delete,.counter-calculator{width:100%;min-width:0}.status-wrap{grid-template-columns:repeat(5,minmax(0,1fr))}.status-btn{min-width:0;min-height:40px}.counter-calc-display{gap:6px;padding:9px}.counter-calc-display strong,.counter-calc-display output{font-size:18px}#counterCalcExpression{font-size:17px}}
 
+
+  .counter-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.counter-actions .btn{width:100%;min-width:0;min-height:44px}.counter-copy-button{background:var(--accent);color:#082434}.counter-copy-button:disabled{opacity:.4;cursor:default}
+  .counter-copy-message{font-size:12px;line-height:1.7;color:#c1d9ec;margin:10px 0 0}
+  .counter-row.copy-selecting{position:relative}.counter-row.copy-selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#192c3c}
+  .copy-selecting .counter-delete,.copy-selecting .counter-calculator{visibility:hidden}.copy-selecting input:disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text)}.copy-selecting .counter-step,.copy-selecting .status-btn{opacity:.55}
+  .copy-selecting .status-btn.active{opacity:1}
+  .counter-copy-select{position:absolute;inset:0;z-index:2;border:2px solid transparent;border-radius:inherit;background:transparent;padding:0}.counter-copy-select:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}.counter-copy-check{position:absolute;right:12px;top:12px;width:28px;height:28px;border:2px solid #91c5e6;border-radius:7px;background:#102435;color:#06212f;display:grid;place-items:center;font-size:20px;font-weight:900}.copy-selected .counter-copy-check{background:var(--accent);border-color:#c6efff}
+  @media(hover:hover){.counter-copy-select:hover{background:#6fd3ff0c}}
+
 </style>
 </head>
 <body>
@@ -985,7 +994,7 @@ body{padding-top:40px}
   <div class="topbar">
     <div>
       <div class="title">Board Game Helper</div>
-      <div class="version">v1.05.1</div>
+      <div class="version">v1.06</div>
     </div>
     <div class="hint">卓上ゲーム補助ツール</div>
   </div>
@@ -1229,7 +1238,8 @@ body{padding-top:40px}
         <div class="hint">ライフ・HP・資源など</div>
       </div>
       <div id="counterList" class="counter-list"></div>
-      <button class="btn primary add-wide" id="addCounter">＋ カウンターを追加</button>
+      <div class="counter-actions"><button class="btn primary" id="addCounter">＋ 新規追加</button><button class="btn danger" id="cancelCounterCopy" hidden>取り消し</button><button class="btn counter-copy-button" id="copyCounters" aria-pressed="false">選択をコピー</button></div>
+      <p class="counter-copy-message" id="counterCopyMessage" role="status" hidden></p>
     </div>
   </section>
 
@@ -2396,6 +2406,7 @@ body{padding-top:40px}
   }
 
   function requestDeleteCounter(index) {
+    if(counterCopySelecting)return;
     const counter=state.counters[index];if(!counter)return;
     showConfirm('カウンターを削除', '「'+(counter.name||'名前なし')+'」を削除しますか？', ()=>{
       // Resolve the captured object again; never delete a shifted/replaced neighbour.
@@ -2434,15 +2445,55 @@ body{padding-top:40px}
     }));
   }
 
+  // ---------- COUNTER COPY (transient selection, saved clones only) ----------
+  let counterCopySelecting=false;
+  const counterCopySelected=new Set();
+  function cloneSelectedCounters(counters,selected) {
+    return counters.filter((_,index)=>selected.has(index)).map(c=>({
+      name:c.name??'',value:Number.isFinite(Number(c.value))?Number(c.value):0,
+      statuses:Array.isArray(c.statuses)?[...c.statuses]:[]
+    }));
+  }
+  function renderCounterCopyActions() {
+    $('#addCounter').hidden=counterCopySelecting;
+    $('#cancelCounterCopy').hidden=!counterCopySelecting;
+    const button=$('#copyCounters');button.textContent=counterCopySelecting?'選択をコピー（'+counterCopySelected.size+'件）':'選択をコピー';
+    button.disabled=counterCopySelecting?!counterCopySelected.size:!state.counters.length;
+    button.setAttribute('aria-pressed',String(counterCopySelecting));
+    const message=$('#counterCopyMessage');message.hidden=!counterCopySelecting;
+    message.textContent='コピーするカウンターを選び、「選択をコピー」を押してください。名前・数値・状態をそのまま一覧の末尾へ追加します。';
+  }
+  function beginCounterCopy() {
+    if(counterCopySelecting||!state.counters.length)return;
+    counterCopySelecting=true;counterCopySelected.clear();renderCounters();
+    $('#counterList').querySelector('.counter-copy-select')?.focus({preventScroll:true});
+  }
+  function toggleCounterCopy(index) {
+    if(!counterCopySelecting||!Number.isInteger(index)||index<0||index>=state.counters.length)return;
+    if(counterCopySelected.has(index))counterCopySelected.delete(index);else counterCopySelected.add(index);
+    renderCounters();$('#counterList').querySelectorAll('.counter-copy-select')[index]?.focus({preventScroll:true});
+  }
+  function cancelCounterCopy(restoreFocus=true) {
+    counterCopySelecting=false;counterCopySelected.clear();renderCounters();
+    if(restoreFocus)$('#copyCounters').focus();
+  }
+  function copySelectedCounters() {
+    if(!counterCopySelecting){beginCounterCopy();return 0;}
+    const copies=cloneSelectedCounters(state.counters,counterCopySelected);if(!copies.length)return 0;
+    counterCopySelecting=false;counterCopySelected.clear();state.counters.push(...copies);
+    save();renderCounters();$('#copyCounters').focus();return copies.length;
+  }
+
   function renderCounters() {
     normalizeCounterStatuses();
+    renderCounterCopyActions();
     const list = $("#counterList");
     list.innerHTML = "";
 
     if (!state.counters.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "「＋ カウンターを追加」から追加できます";
+      empty.textContent = "「＋ 新規追加」から追加できます";
       list.appendChild(empty);
       return;
     }
@@ -2519,6 +2570,15 @@ body{padding-top:40px}
           renderCounters();
         });
       });
+
+      if(counterCopySelecting){
+        row.classList.add('copy-selecting');const selected=counterCopySelected.has(i);row.classList.toggle('copy-selected',selected);
+        row.querySelectorAll('input,button').forEach(control=>{control.disabled=true;});
+        const select=document.createElement('button');select.type='button';select.className='counter-copy-select';select.setAttribute('aria-pressed',String(selected));
+        select.setAttribute('aria-label',(c.name||'名前なし')+'（値 '+c.value+'）をコピー対象'+(selected?'から外す':'に選ぶ'));
+        const check=document.createElement('span');check.className='counter-copy-check';check.textContent=selected?'✓':'';check.setAttribute('aria-hidden','true');select.appendChild(check);
+        select.addEventListener('click',()=>toggleCounterCopy(i));row.appendChild(select);
+      }
 
       list.appendChild(row);
     });
@@ -2643,6 +2703,7 @@ body{padding-top:40px}
   }
 
   function addCounter() {
+    if(counterCopySelecting)return;
     const name = nextCounterName(state.counters.at(-1)?.name);
     state.counters.push({name, value:0, statuses:[]});
     save();
@@ -2783,6 +2844,7 @@ body{padding-top:40px}
   $$(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
       if (btn.dataset.tab !== "dice" && dice3DRun) finishDice3DBatch(dice3DRun);
+      if (btn.dataset.tab !== "count" && counterCopySelecting) cancelCounterCopy(false);
       $$(".tab").forEach(b => b.classList.toggle("active", b === btn));
       $$(".page").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
     });
@@ -2822,8 +2884,10 @@ body{padding-top:40px}
   $("#timerReset").addEventListener("click", timerReset);
   $("#addTimerSegment").addEventListener("click", addTimerSegment);
   $("#addCounter").addEventListener("click", addCounter);
+  $("#copyCounters").addEventListener("click", copySelectedCounters);
+  $("#cancelCounterCopy").addEventListener("click", () => cancelCounterCopy());
 
-  window.addEventListener("pagehide", () => { if (dice3DRun) finishDice3DBatch(dice3DRun); });
+  window.addEventListener("pagehide", () => { if (dice3DRun) finishDice3DBatch(dice3DRun); if(counterCopySelecting)cancelCounterCopy(false); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && dice3DRun) finishDice3DBatch(dice3DRun); });
   load();
   normalizeScoreState(state.players, state.rounds);

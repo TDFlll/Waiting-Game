@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../games/helper.html'),'utf8');
-function fixture(counters=[]){
+function fixture(counters=[],selecting=false){
  let confirmation=null,saves=0,renders=0;const state={counters,nextCounterNumber:999};
- const ctx=vm.createContext({state,showConfirm(title,message,confirm){confirmation={title,message,confirm}},save(){saves++},renderCounters(){renders++}});
+ const ctx=vm.createContext({state,counterCopySelecting:selecting,showConfirm(title,message,confirm){confirmation={title,message,confirm}},save(){saves++},renderCounters(){renders++}});
  const code=html.slice(html.indexOf('  function nextCounterName'),html.indexOf('  function escapeHtml'))+html.slice(html.indexOf('  function addCounter()'),html.indexOf('  // ---------- CONFIRM DIALOG'));
  vm.runInContext(code+';this.api={nextCounterName,requestDeleteCounter,addCounter};',ctx);
  return {api:ctx.api,state,get confirmation(){return confirmation},get saves(){return saves},get renders(){return renders}};
@@ -24,4 +24,7 @@ test('deleting the tail restores naming from the remaining tail; deleting everyt
 });
 test('duplicate names, shifted indices and stale callbacks never delete the wrong counter',()=>{
  const a={name:'A'},b={name:'A'},g=fixture([a,b]);g.api.requestDeleteCounter(1);g.state.counters.unshift({name:'new'});g.confirmation.confirm();assert.equal(g.state.counters.includes(a),true);assert.equal(g.state.counters.includes(b),false);g.api.requestDeleteCounter(1);g.state.counters[1]={name:'replacement'};const before=g.saves;g.confirmation.confirm();assert.equal(g.state.counters[1].name,'replacement');assert.equal(g.saves,before);
+});
+test('selection mode prevents new entries or deletion from shifting copy targets',()=>{
+ const g=fixture([{name:'A',value:5,statuses:['burn']}],true);g.api.addCounter();g.api.requestDeleteCounter(0);assert.equal(g.state.counters.length,1);assert.equal(g.confirmation,null);assert.equal(g.saves,0);
 });
