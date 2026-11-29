@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29-helper-counter-copy",
+  "version": "2026.11.29-helper-counter-copy-source-names",
   "generatedAt": "2026-11-29",
   "core": [
     "./",

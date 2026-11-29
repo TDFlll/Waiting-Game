@@ -2449,10 +2449,11 @@ body{padding-top:40px}
   let counterCopySelecting=false;
   const counterCopySelected=new Set();
   function cloneSelectedCounters(counters,selected) {
-    return counters.filter((_,index)=>selected.has(index)).map(c=>({
-      name:c.name??'',value:Number.isFinite(Number(c.value))?Number(c.value):0,
-      statuses:Array.isArray(c.statuses)?[...c.statuses]:[]
-    }));
+    return counters.filter((_,index)=>selected.has(index)).map(c=>{
+      const name=nextCounterName(c.name);
+      return {name,value:Number.isFinite(Number(c.value))?Number(c.value):0,
+        statuses:Array.isArray(c.statuses)?[...c.statuses]:[]};
+    });
   }
   function renderCounterCopyActions() {
     $('#addCounter').hidden=counterCopySelecting;
@@ -2461,7 +2462,7 @@ body{padding-top:40px}
     button.disabled=counterCopySelecting?!counterCopySelected.size:!state.counters.length;
     button.setAttribute('aria-pressed',String(counterCopySelecting));
     const message=$('#counterCopyMessage');message.hidden=!counterCopySelecting;
-    message.textContent='コピーするカウンターを選び、「選択をコピー」を押してください。名前・数値・状態をそのまま一覧の末尾へ追加します。';
+    message.textContent='コピーするカウンターを選び、「選択をコピー」を押してください。数値・状態を引き継ぎ、コピー元の名前を進めて一覧の末尾へ追加します。';
   }
   function beginCounterCopy() {
     if(counterCopySelecting||!state.counters.length)return;
