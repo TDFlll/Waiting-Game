@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.04.1</title>
+<title>Board Game Helper v1.05</title>
 <style>
   :root{
     --bg:#101114;
@@ -930,13 +930,32 @@ body{padding-top:40px}
   .d6-stage::after{content:'';position:absolute;bottom:1px;width:43px;height:6px;background:#0007;filter:blur(3px);border-radius:50%;pointer-events:none}
   .d6-camera{width:40px;height:40px;transform-style:preserve-3d;transform:rotateX(-70deg) rotateY(-28deg);z-index:1}
   .d6-cube{--d6-half:20px;position:relative;width:100%;height:100%;transform-style:preserve-3d}
-  .d6-cube.d6-rolling{will-change:transform}
+  .d6-cube.dice3d-rolling{will-change:transform}
   .d6-face{position:absolute;inset:0;border-radius:7px;border:1px solid #aab8c7;background:linear-gradient(145deg,#fff,#dfe8f2);box-shadow:inset -3px -4px 6px #a6b5c155,inset 2px 2px 5px #fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;gap:1px;backface-visibility:hidden}
   .d6-pip{width:6px;height:6px;border-radius:50%;background:#23354b;align-self:center;justify-self:center;box-shadow:inset 1px 1px 1px #0a1420}
   .d6-face[data-value="1"] .d6-pip{background:#e05c6a;width:8px;height:8px}
   .d6-front{transform:translateZ(var(--d6-half))}.d6-back{transform:rotateY(180deg) translateZ(var(--d6-half))}
   .d6-right{transform:rotateY(90deg) translateZ(var(--d6-half))}.d6-left{transform:rotateY(-90deg) translateZ(var(--d6-half))}
   .d6-top{transform:rotateX(90deg) translateZ(var(--d6-half))}.d6-bottom{transform:rotateX(-90deg) translateZ(var(--d6-half))}
+
+
+  /* Other polyhedra and coin: same camera/result emphasis as the approved D6. */
+  .poly-card .die-value{font-size:18px;min-height:18px}
+  .poly-stage{position:relative;width:100%;height:60px;display:grid;place-items:center;perspective:500px}
+  .poly-stage::after{content:'';position:absolute;bottom:1px;width:43px;height:6px;background:#0007;filter:blur(3px);border-radius:50%;pointer-events:none}
+  .poly-camera{width:54px;height:54px;transform-style:preserve-3d;transform:rotateX(-70deg) rotateY(-28deg);z-index:1}
+  .poly-camera-d4{transform:rotateX(-45deg) rotateY(-28deg)}
+  .poly-camera-d10{width:72px;height:72px}.poly-camera-d10 .poly-body{--poly-radius:36px}
+  .poly-body{--poly-radius:27px;position:relative;width:100%;height:100%;transform-style:preserve-3d}
+  .dice3d-rolling{will-change:transform}
+  .poly-face{position:absolute;inset:0;backface-visibility:hidden;background:#72879e}
+  .poly-face-fill{position:absolute;inset:.6px;clip-path:inherit;background:linear-gradient(145deg,#fff,#d5e1ed);display:grid;place-items:center}
+  .poly-face-number{font-size:10px;font-weight:900;color:#172c42;line-height:1}
+  .poly-result-face .poly-face-fill{background:linear-gradient(145deg,#fff9de,#f1dd9e)}
+  .poly-hundred .poly-face-fill{inset:.3px}.poly-hundred .poly-face-number{font-size:3px}
+  .poly-hundred .poly-result-face .poly-face-number{font-size:4px}
+  .poly-coin .poly-face{background:#9b691c}.poly-coin .poly-face-fill{background:linear-gradient(140deg,#ffedb5,#d5a442)}
+  .poly-coin .poly-face-number{font-size:17px;color:#65400b}.poly-coin .poly-result-face .poly-face-fill{background:linear-gradient(140deg,#fff3bf,#e6b64b)}
 
 </style>
 </head>
@@ -946,7 +965,7 @@ body{padding-top:40px}
   <div class="topbar">
     <div>
       <div class="title">Board Game Helper</div>
-      <div class="version">v1.04.1</div>
+      <div class="version">v1.05</div>
     </div>
     <div class="hint">卓上ゲーム補助ツール</div>
   </div>
@@ -1316,7 +1335,7 @@ body{padding-top:40px}
   }
 
   function addDie(kind) {
-    if (d6Run) return;
+    if (dice3DRun) return;
     if (state.dice.length >= 10) {
       alert("ダイス・コインは合計10個まで追加できます。");
       return;
@@ -1333,14 +1352,14 @@ body{padding-top:40px}
   }
 
   function removeDie(index) {
-    if (d6Run) return;
+    if (dice3DRun) return;
     state.dice.splice(index, 1);
     save();
     renderDice();
   }
 
   function removeDieByKind(kind) {
-    if (d6Run) return;
+    if (dice3DRun) return;
     const key = String(kind);
     for (let i = state.dice.length - 1; i >= 0; i--) {
       if (diceItemKey(state.dice[i]) === key) {
@@ -1454,12 +1473,12 @@ body{padding-top:40px}
   }
 
   let rolling = false;
-  const D6_DURATION = 1000;
+  const DICE_3D_DURATION = 1000;
   const D6_PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
   const D6_FACES = [["front",1],["back",6],["right",3],["left",4],["top",2],["bottom",5]];
   // Before the fixed camera tilt, each result's outward normal points UP (0,-1,0).
   const D6_UP = {1:[90,0],2:[0,0],3:[90,-90],4:[90,90],5:[180,0],6:[-90,0]};
-  let d6Run = null, d6MotionSeed = 0;
+  let dice3DRun = null, d6MotionSeed = 0;
   const isD6 = d => d.type !== "coin" && Number(d.sides) === 6;
 
   function d6MotionRandom(min, max) {
@@ -1494,8 +1513,9 @@ body{padding-top:40px}
     camera.appendChild(die);stage.appendChild(camera);return stage;
   }
 
-  function d6Keyframes(value) {
-    const [fx,fy] = D6_UP[value];
+  function d6Keyframes(value) { return diceMotionKeyframes(D6_UP[value]); }
+
+  function diceMotionKeyframes([fx,fy]) {
     const signX = d6MotionRandom(0,1)<.5?-1:1,signY = d6MotionRandom(0,1)<.5?-1:1;
     const turnsX = (2+Math.floor(d6MotionRandom(0,3)))*signX,turnsY = (1+Math.floor(d6MotionRandom(0,3)))*signY;
     // Couple travel to the corresponding rotation axis, retaining independent dice/axes.
@@ -1513,71 +1533,129 @@ body{padding-top:40px}
     return frames.map(f=>({offset:f.offset,transform:`translate3d(${f.tx.toFixed(2)}px,${f.ty.toFixed(2)}px,0) rotateX(${fx+turnsX*360*f.part}deg) rotateY(${fy+turnsY*360*f.part}deg) rotateZ(${f.rz}deg) scale(${f.scale})`}));
   }
 
-  function finalizeD6Companions(run) {
-    if (run.companionsDone) return;
-    run.companionsDone = true;
-    clearInterval(run.jitter);
-    run.results.forEach((d,i)=>{
-      if (!isD6(d)) {
-        d.value = rollDiceItem(d);
-        const card = run.cards[i];card.classList.remove("rolling");card.querySelector(".die-value").textContent = d.value;
-      }
-    });
+  // Planar CSS faces; all meshes are local, cached and require no library/network.
+  const polyModels = new Map();
+  const polyAdd = (a,b) => a.map((v,i)=>v+b[i]);
+  const polySub = (a,b) => a.map((v,i)=>v-b[i]);
+  const polyScale = (a,k) => a.map(v=>v*k);
+  const polyDot = (a,b) => a.reduce((v,x,i)=>v+x*b[i],0);
+  const polyCross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const polyUnit = a => polyScale(a,1/Math.hypot(...a));
+  const polyCenter = points => polyScale(points.reduce(polyAdd,[0,0,0]),1/points.length);
+
+  function polyHull(vertices) {
+    const groups = new Map(),epsilon=1e-7;
+    for(let a=0;a<vertices.length-2;a++)for(let b=a+1;b<vertices.length-1;b++)for(let c=b+1;c<vertices.length;c++){
+      let n=polyCross(polySub(vertices[b],vertices[a]),polySub(vertices[c],vertices[a]));if(Math.hypot(...n)<epsilon)continue;n=polyUnit(n);
+      let d=polyDot(n,vertices[a]),distances=vertices.map(v=>polyDot(n,v)-d);
+      if(distances.some(x=>x>epsilon)&&distances.some(x=>x<-epsilon))continue;
+      if(d<0){n=polyScale(n,-1);d=-d;distances=distances.map(x=>-x)}
+      const indices=distances.map((x,i)=>Math.abs(x)<epsilon?i:-1).filter(i=>i>=0),key=indices.join(',');
+      if(groups.has(key))continue;
+      const center=polyCenter(indices.map(i=>vertices[i])),u=polyUnit(polySub(vertices[indices[0]],center)),v=polyCross(n,u);
+      indices.sort((a,b)=>Math.atan2(polyDot(polySub(vertices[a],center),v),polyDot(polySub(vertices[a],center),u))-Math.atan2(polyDot(polySub(vertices[b],center),v),polyDot(polySub(vertices[b],center),u)));
+      groups.set(key,{points:indices.map(i=>vertices[i]),normal:n,center});
+    }
+    return [...groups.values()];
   }
 
-  function finishD6Batch(run) {
-    if (run !== d6Run || run.finished) return;
+  function polyModel(kind) {
+    if(polyModels.has(kind))return polyModels.get(kind);
+    let vertices=[],faces=[];
+    if(kind==='coin'){
+      const count=32,rings=[-0.12,0.12].map(z=>Array.from({length:count},(_,i)=>[Math.cos(i*Math.PI*2/count),Math.sin(i*Math.PI*2/count),z]));
+      faces=[{points:rings[1],normal:[0,0,1],value:1},{points:rings[0].slice().reverse(),normal:[0,0,-1],value:0}];
+      for(let i=0;i<count;i++){const j=(i+1)%count,a=(i+.5)*Math.PI*2/count;faces.push({points:[rings[0][i],rings[0][j],rings[1][j],rings[1][i]],normal:[Math.cos(a),Math.sin(a),0],value:null})}
+      faces.forEach(f=>f.center=polyCenter(f.points));
+    }else{
+      const sides=Number(kind),phi=(1+Math.sqrt(5))/2;
+      if(sides===3){for(const y of [-.8,.8])for(let i=0;i<3;i++){const a=i*Math.PI*2/3;vertices.push([Math.cos(a),y,Math.sin(a)])}}
+      if(sides===4)vertices=[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]];
+      if(sides===8)vertices=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      if(sides===10){for(const y of [-.8,.8])for(let i=0;i<5;i++){const a=(i*2+(y>0?1:0))*Math.PI/5;vertices.push([Math.cos(a),y,Math.sin(a)])}vertices=polyHull(vertices).map(f=>polyScale(f.normal,1/polyDot(f.normal,f.center)))}
+      if(sides===12||sides===20){for(const a of [-1,1])for(const b of [-phi,phi])vertices.push([0,a,b],[a,b,0],[b,0,a]);if(sides===12)vertices=polyHull(vertices).map(f=>polyScale(f.normal,1/polyDot(f.normal,f.center)))}
+      if(sides===100){for(let i=0;i<52;i++){const y=1-2*(i+.5)/52,r=Math.sqrt(1-y*y),a=i*Math.PI*(3-Math.sqrt(5));vertices.push([r*Math.cos(a),y,r*Math.sin(a)])}}
+      const radius=Math.max(...vertices.map(v=>Math.hypot(...v)));vertices=vertices.map(v=>polyScale(v,1/radius));faces=polyHull(vertices);
+      let value=0;for(const face of faces)face.value=sides===3&&face.points.length===3?null:++value;
+      if(value!==sides)throw Error('Invalid polyhedron '+kind+': '+value);
+    }
+    const model={kind,faces};polyModels.set(kind,model);return model;
+  }
+
+  function polyUpAngles(normal) {
+    return [Math.atan2(Math.hypot(normal[0],normal[2]),-normal[1])*180/Math.PI,Math.atan2(-normal[0],normal[2])*180/Math.PI];
+  }
+  function polyAngles(item) {
+    const model=polyModel(diceItemKey(item));return polyUpAngles((model.faces.find(f=>f.value===item.value)||model.faces.find(f=>f.value!==null)).normal);
+  }
+  const polyPose = angles => `rotateX(${angles[0]}deg) rotateY(${angles[1]}deg)`;
+  function polyBasis(normal) {
+    // Each face's number reads upright when THAT face lands on top under the camera.
+    const [rx,ry]=polyUpAngles(normal).map(x=>x*Math.PI/180),a=-28*Math.PI/180;
+    let [x,y,z]=[Math.cos(a),0,Math.sin(a)];[y,z]=[y*Math.cos(rx)+z*Math.sin(rx),-y*Math.sin(rx)+z*Math.cos(rx)];[x,z]=[x*Math.cos(ry)-z*Math.sin(ry),x*Math.sin(ry)+z*Math.cos(ry)];
+    const u=polyUnit([x,y,z]);return [u,polyCross(normal,u)];
+  }
+
+  function makePolyDie(item) {
+    const kind=diceItemKey(item),model=polyModel(kind),stage=document.createElement('div');stage.className='poly-stage';stage.setAttribute('aria-hidden','true');
+    const camera=document.createElement('div');camera.className='poly-camera'+(kind==='4'?' poly-camera-d4':kind==='10'?' poly-camera-d10':'');
+    const body=document.createElement('div');body.className='poly-body'+(kind==='coin'?' poly-coin':'')+(kind==='100'?' poly-hundred':'');body.dataset.kind=kind;body.style.transform=polyPose(polyAngles(item));
+    for(const f of model.faces){
+      const face=document.createElement('div'),[u,v]=polyBasis(f.normal),center=f.center;
+      face.className='poly-face'+(f.value!==null&&f.value===item.value?' poly-result-face':'');face.dataset.value=f.value===null?'':String(f.value);
+      face.style.clipPath='polygon('+f.points.map(p=>{const d=polySub(p,center);return (50+50*polyDot(d,u)).toFixed(4)+'% '+(50+50*polyDot(d,v)).toFixed(4)+'%'}).join(',')+')';
+      const matrix=[...u,0,...v,0,...f.normal,0,0,0,0,1].map(x=>Math.abs(x)<1e-10?0:x).join(',');
+      face.style.transform=`translate3d(calc(var(--poly-radius) * ${center[0]}),calc(var(--poly-radius) * ${center[1]}),calc(var(--poly-radius) * ${center[2]})) matrix3d(${matrix})`;
+      const fill=document.createElement('div');fill.className='poly-face-fill';
+      if(f.value!==null){const label=document.createElement('span');label.className='poly-face-number';label.textContent=kind==='coin'?(f.value===1?'表':'裏'):String(f.value);fill.appendChild(label)}
+      face.appendChild(fill);body.appendChild(face);
+    }
+    camera.appendChild(body);stage.appendChild(camera);return stage;
+  }
+
+  function finishDice3DBatch(run) {
+    if (run !== dice3DRun || run.finished) return;
     run.finished = true;clearTimeout(run.timer);
-    finalizeD6Companions(run);
     for (const animation of run.animations) animation.cancel();
     try {
       state.dice = run.results;
       save();renderDice();addDiceHistory();
     } finally {
-      d6Run = null;rolling = false;
+      dice3DRun = null;rolling = false;
       for (const [control,disabled] of run.controls) control.disabled = disabled;
       $("#rollAll").textContent = "🎲 ダイスを振る";
       run.resolve();
     }
   }
 
-  function rollD6Batch() {
+  function rollDice3DBatch() {
     rolling = true;
-    const run = {results:normalizeDiceList(state.dice).map(d=>({...d})),cards:[],animations:[],controls:[],finished:false,companionsDone:false};
-    d6Run = run;
+    const run = {results:normalizeDiceList(state.dice).map(d=>({...d})),cards:[],animations:[],controls:[],finished:false};
+    dice3DRun = run;
     const finished = new Promise(resolve=>{run.resolve=resolve;});
     try {
-      // Only D6 is decided in advance. All outcomes use the existing draw function.
-      run.results.forEach(d=>{if(isD6(d))d.value=rollDiceItem(d);});
+      // Decide every outcome once, using only the existing draw function.
+      run.results.forEach(d=>{d.value=rollDiceItem(d);});
       renderDice();run.cards = [...document.querySelectorAll("#diceList .die-card")];
       run.controls = [...document.querySelectorAll("#dice button")].map(control=>[control,control.disabled]);
       for (const [control] of run.controls) control.disabled = true;
       $("#rollAll").textContent = "🎲 振っています…";
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      run.timer = setTimeout(()=>finishD6Batch(run),D6_DURATION);
+      run.timer = setTimeout(()=>finishDice3DBatch(run),DICE_3D_DURATION);
       run.results.forEach((d,i)=>{
         const card = run.cards[i];
-        if (!isD6(d)) {card.classList.add("rolling");return;}
-        const die = card.querySelector(".d6-cube");card.querySelector(".die-value").textContent = "…";
-        die.classList.add("d6-rolling");
-        const frames = reduced?[{transform:d6Pose(d.value)+" scale(.98)"},{transform:d6Pose(d.value)+" scale(1)"}]:d6Keyframes(d.value);
+        const die = card.querySelector(isD6(d)?".d6-cube":".poly-body"),angles=isD6(d)?D6_UP[d.value]:polyAngles(d),pose=polyPose(angles);
+        card.querySelector(".die-value").textContent = "…";die.classList.add("dice3d-rolling");
+        const frames = reduced?[{transform:pose+" scale(.98)"},{transform:pose+" scale(1)"}]:diceMotionKeyframes(angles);
         if (typeof die.animate === "function") {
-          const animation = die.animate(frames,{duration:D6_DURATION,easing:"linear",fill:"forwards"});
+          const animation = die.animate(frames,{duration:DICE_3D_DURATION,easing:"linear",fill:"forwards"});
           run.animations.push(animation);
-          animation.finished.catch(()=>{if(!run.finished)finishD6Batch(run);});
+          animation.finished.catch(()=>{if(!run.finished)finishDice3DBatch(run);});
         }
       });
-      if (run.results.some(d=>!isD6(d))) {
-        // Keep other dice/coins on their existing 720ms effect and result generator.
-        const started = performance.now();
-        run.jitter = setInterval(()=>{
-          run.cards.forEach((card,i)=>{const d=run.results[i];if(!isD6(d))card.querySelector(".die-value").textContent=rollDiceItem(d);});
-          if (performance.now()-started >= 720) finalizeD6Companions(run);
-        },55);
-      }
     } catch(error) {
       // An unavailable/interrupted visual must not cause a second draw or lost result.
-      finishD6Batch(run);
+      finishDice3DBatch(run);
     }
     return finished;
   }
@@ -1585,52 +1663,11 @@ body{padding-top:40px}
 
   async function rollAll() {
     if (!state.dice.length || rolling) return;
-    if (state.dice.some(isD6)) return rollD6Batch();
-    rolling = true;
-
-    const btn = $("#rollAll");
-    btn.disabled = true;
-    btn.textContent = "🎲 振っています…";
-
-    // Ensure cards exist before animation starts
-    renderDice();
-    const cards = [...document.querySelectorAll(".die-card")];
-    cards.forEach(card => card.classList.add("rolling"));
-
-    // Rapidly cycle visible numbers while the dice are "moving"
-    const started = performance.now();
-    const duration = 720;
-
-    await new Promise(resolve => {
-      const timer = setInterval(() => {
-        const elapsed = performance.now() - started;
-
-        cards.forEach((card, i) => {
-          const d = state.dice[i];
-          const valueEl = card.querySelector(".die-value");
-          if (valueEl && d) valueEl.textContent = rollDiceItem(d);
-        });
-
-        if (elapsed >= duration) {
-          clearInterval(timer);
-          resolve();
-        }
-      }, 55);
-    });
-
-    // Final result
-    state.dice = normalizeDiceList(state.dice).map(d => ({...d, value: rollDiceItem(d)}));
-    save();
-    renderDice();
-    addDiceHistory();
-
-    btn.disabled = false;
-    btn.textContent = "🎲 ダイスを振る";
-    rolling = false;
+    return rollDice3DBatch();
   }
 
   function clearDice() {
-    if (d6Run) return;
+    if (dice3DRun) return;
     state.dice = [];
     save();
     renderDice();
@@ -1661,13 +1698,14 @@ body{padding-top:40px}
       type.textContent = diceItemLabel(d);
       const value = document.createElement("div");
       value.className = "die-value";
-      value.textContent = d.value ?? "−";
+      value.textContent = d.value === null ? "−" : d.type === "coin" ? (d.value === 1 ? "表 (1)" : "裏 (0)") : d.value;
       remove.addEventListener("click", () => removeDie(i));
       if (isD6(d)) {
         card.classList.add("d6-card");
         card.append(remove, type, makeD6Cube(d.value), value);
       } else {
-        card.append(remove, type, value);
+        card.classList.add("poly-card");
+        card.append(remove, type, makePolyDie(d), value);
       }
       list.appendChild(card);
     });
@@ -2598,7 +2636,7 @@ body{padding-top:40px}
 
   $$(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.tab !== "dice" && d6Run) finishD6Batch(d6Run);
+      if (btn.dataset.tab !== "dice" && dice3DRun) finishDice3DBatch(dice3DRun);
       $$(".tab").forEach(b => b.classList.toggle("active", b === btn));
       $$(".page").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
     });
@@ -2639,8 +2677,8 @@ body{padding-top:40px}
   $("#addTimerSegment").addEventListener("click", addTimerSegment);
   $("#addCounter").addEventListener("click", addCounter);
 
-  window.addEventListener("pagehide", () => { if (d6Run) finishD6Batch(d6Run); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && d6Run) finishD6Batch(d6Run); });
+  window.addEventListener("pagehide", () => { if (dice3DRun) finishDice3DBatch(dice3DRun); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && dice3DRun) finishDice3DBatch(dice3DRun); });
   load();
   normalizeScoreState(state.players, state.rounds);
   renderDice();
