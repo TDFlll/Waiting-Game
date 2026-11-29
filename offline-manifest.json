@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29-helper-d6-view",
+  "version": "2026.11.29-shift-normal-helper-d6-view",
   "generatedAt": "2026-11-29",
   "core": [
     "./",
@@ -125,7 +125,7 @@
       "id": "shift",
       "title": "WAITING SHIFT",
       "type": "game",
-      "version": "v0.10.0",
+      "version": "v0.11.0",
       "url": "games/shift.html",
       "files": [
         "games/shift.html"
