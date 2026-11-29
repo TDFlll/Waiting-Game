@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.24-shift-cpu-words",
-  "generatedAt": "2026-11-24",
+  "version": "2026.11.29-shift-normal",
+  "generatedAt": "2026-11-29",
   "core": [
     "./",
     "index.html",
@@ -125,7 +125,7 @@
       "id": "shift",
       "title": "WAITING SHIFT",
       "type": "game",
-      "version": "v0.10.0",
+      "version": "v0.11.0",
       "url": "games/shift.html",
       "files": [
         "games/shift.html"
