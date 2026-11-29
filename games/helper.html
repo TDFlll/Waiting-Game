@@ -72,15 +72,21 @@
   .tab{
     padding:13px 7px;
     border-radius:12px;
-    background:transparent;
-    color:var(--muted);
+    background:#28465c;
+    border:1px solid #5c91b4;
+    color:#eef8ff;
+    min-height:44px;
     font-weight:800;
     font-size:14px;
   }
   .tab.active{
-    background:var(--panel2);
-    color:white;
+    background:var(--accent);
+    border-color:#b6eaff;
+    color:#082434;
+    box-shadow:inset 0 -3px 0 #1882aa;
   }
+  .tab:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+  @media(hover:hover){.tab:hover:not(.active){background:#355c76;border-color:#95ceef}}
   .page{display:none}
   .page.active{display:block}
   .card{
