@@ -41,7 +41,7 @@ waiting-games/
 - `games/robots.html` v4.9 (shared player-count-plus-two ability offers, duplicate abilities with stacked effects and charges, final-result title return with retained settings)
 - `games/escape.html` from `waiting_escape_prototype_v0_20.html`
 - `games/line.html` v2.3.1 from `Waiting_Line_DEMO_v2.2.html` (launcher and CPU integration)
-- `games/helper.html` v1.05 (all dice and coin use independent 1000ms 3D motion; dedicated D3/D4/D8/D10/D12/D20/D100 polyhedra, readable coin sides, unchanged D6 camera, original outcome RNG and history schema, interruption-safe completion; SCORE/TIMER/COUNT unchanged)
+- `games/helper.html` v1.05 (all dice and coin use independent 1000ms 3D motion; dedicated D3/D4/D8/D10/D12/D20/D100 polyhedra, readable coin sides, unchanged D6 camera, original outcome RNG and history schema, interruption-safe completion, distinct tab colors, sequential counter calculator with live preview and one-decimal confirmation; SCORE/TIMER unchanged)
 - `games/draw.html` from `Waiting_Draw_v0.2.5_import_export.html`
 - `games/derby.html` v0.13 (WAITING DERBY; Free Open / Randm Open, opening-player selection, final board/results, public reveal cards at handoff)
 - `games/memory-line.html` from `Waiting_Memory_Line_v0.5.html` (shared player names and launcher return links)
