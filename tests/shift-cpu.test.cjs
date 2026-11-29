@@ -22,12 +22,12 @@ test('careful CPU blocks an immediate reply while the imperfect branch can overl
 test('equivalent openings vary and an exhausted free board has no CPU move',()=>{
  const picks=new Set();for(let seed=1;seed<=20;seed++)picks.add(key(chooseCpuMove(Array(25).fill(0),2,'wall',rng(seed))));assert.ok(picks.size>1);assert.equal(chooseCpuMove(Array(25).fill(1),2,'free',rng(1)),null);
 });
-function ui(){
- const nodes=new Map(),timers=new Map(),storage=new Map();let timerId=0,starter=null;
+function ui(saved=new Map()){
+ const nodes=new Map(),timers=new Map(),storage=saved;let timerId=0,starter=null;
  function node(id){if(nodes.has(id))return nodes.get(id);const e={hidden:false,children:[],style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},setAttribute(){},focus(){},remove(){},append(c){this.children.push(c)},replaceChildren(){this.children=[]},querySelector(s){return node(id+' '+s)},getBoundingClientRect(){return {width:0,height:0}}};nodes.set(id,e);return e}
  const win={addEventListener(){},wgChooseStarter:async()=>starter,location:{}};
  const ctx=vm.createContext({window:win,document:{getElementById:node,querySelector:node,addEventListener(){},createElement:()=>node('new'+nodes.size)},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout(fn){const id=++timerId;timers.set(id,fn);return id},clearTimeout(id){timers.delete(id)},console});
- vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+`;animateSlide=async()=>{};render=()=>{};this.api={get state(){return s},get history(){return history},get selected(){return selected},setCpu,start,play,click,undoTurn,openReset,closeReset,requestStart,scheduleCpu};`,ctx);
+ vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+`;animateSlide=async()=>{};render=()=>{};this.api={get state(){return s},get history(){return history},get selected(){return selected},setCpu,setDifficulty,start,play,click,undoTurn,openReset,closeReset,requestStart,scheduleCpu};`,ctx);
  return {a:ctx.api,node,timers,setStarter(v){starter=v},async tick(){const entry=timers.entries().next().value;if(entry){timers.delete(entry[0]);entry[1]();await Promise.resolve();await Promise.resolve()}},storage};
 }
 test('CPU can open, schedules only once and hands control to the human',async()=>{
@@ -44,4 +44,13 @@ test('confirmation pauses CPU and cancellation resumes; leaving for title cancel
 });
 test('cancelled restart keeps the match and CPU mode persists; a winning CPU move schedules nothing further',async()=>{
  const g=ui(),a=g.a;a.setCpu(true);assert.equal(g.storage.get('waitingShift_cpu'),'true');a.start(2);const match=a.state;await a.requestStart();assert.equal(a.state,match);assert.equal(g.timers.size,1);a.state.b.splice(0,5,0,2,2,2,2);await g.tick();assert.equal(a.state.result.win,2);assert.equal(g.timers.size,0);
+});
+test('difficulty defaults to EASY, persists, and is captured at match start',()=>{
+ const g=ui(),a=g.a;a.setCpu(true);a.start(1);assert.equal(a.state.difficulty,'easy');a.setDifficulty('normal');assert.equal(a.state.difficulty,'easy');assert.equal(g.storage.get('waitingShift_difficulty'),'normal');const reload=ui(g.storage);reload.a.start(1);assert.equal(reload.a.state.difficulty,'normal');assert.equal(reload.a.state.cpu,true);assert.equal(reload.a.state.normalMistakeUsed,false);reload.a.setDifficulty('invalid');reload.a.start(1);assert.equal(reload.a.state.difficulty,'normal');
+});
+test('scheduled NOMAL actually skips its win at move 30 or 31, then resumes strong play',async()=>{
+ for(const turn of [28,30,31]){const g=ui(),a=g.a;a.setCpu(true);a.setDifficulty('normal');a.start(2);a.state.turn=turn;a.state.b.splice(0,5,0,2,2,2,2);await g.tick();if(turn<30){assert.equal(a.state.result.win,2);assert.equal(a.state.normalMistakeUsed,false)}else{assert.notEqual(a.state.result?.win,2);assert.equal(a.state.normalMistakeUsed,true);a.state.p=2;a.state.result=null;a.state.b=Array(25).fill(0);a.state.b.splice(0,5,0,2,2,2,2);a.scheduleCpu();await g.tick();assert.equal(a.state.result.win,2)}}
+});
+test('undo restores the deliberate mistake flag and restarting clears it',async()=>{
+ const g=ui(),a=g.a;a.setCpu(true);a.setDifficulty('normal');a.start(1);await a.play(moves(a.state.b,1)[0]);a.state.turn=30;a.state.b.splice(0,5,0,2,2,2,2);await g.tick();assert.equal(a.state.normalMistakeUsed,true);a.undoTurn();assert.equal(a.state.normalMistakeUsed,false);assert.equal(a.state.p,1);assert.equal(g.timers.size,0);a.state.normalMistakeUsed=true;a.start(1);assert.equal(a.state.normalMistakeUsed,false);
 });
