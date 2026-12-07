@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.11.29-helper-counter-copy-source-names";
+const SW_VERSION = "2026.12.07-safi-lolo-banner";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [
@@ -9,7 +9,8 @@ const CORE_URLS = [
   "offline-manifest.json",
   "manifest.webmanifest",
   "icons/icon.svg",
-  "icons/maskable.svg"
+  "icons/maskable.svg",
+  "assets/waiting-game-banner.png"
 ];
 
 // Prefer the current bundle while retaining older saved games as a fallback.
