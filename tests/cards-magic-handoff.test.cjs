@@ -27,7 +27,7 @@ test('MAGIC at one life executes without life loss and still consumes one use',a
 test('turn summary retains the whole turn, groups repeats, and never uses transient popup queues',()=>{
  const {api:a,node}=setup();a.state.lastTurnPlayer=0;a.state.lastTurnEvents=['P1 のターン開始',...Array.from({length:14},(_,i)=>'公開イベント'+i),'P1 が罠をセット','P1 が罠をセット'];a.state.turnEvents=[];
  a.realShowHandoff(1);const text=node('handoffMsg').textContent;assert.match(text,/公開イベント0/);assert.match(text,/公開イベント13/);assert.match(text,/罠をセット（2回）/);assert.ok(!text.includes('のターン開始'));assert.equal(node('handoff').classList.contains('hidden'),false);
- node('readyBtn').onclick();assert.equal(node('handoff').classList.contains('hidden'),true);assert.match(node('turnDigestList').textContent,/公開イベント0/);assert.match(node('turnDigestList').textContent,/公開イベント13/);assert.equal(node('turnDigestBar').classList.contains('show'),true);
+ node('readyBtn').onclick();assert.equal(node('handoff').classList.contains('hidden'),true);assert.equal(node('turnDigestList').textContent,'');assert.equal(node('turnDigestBar').classList.contains('show'),false);
  a.realLog('貫通1が発動');assert.equal(node('eventToast').classList.contains('show'),false);assert.equal(node('effectFlash').classList.contains('show'),false);
 });
 test('handoff separates preceding turn events from current turn start effects',async()=>{
