@@ -29,12 +29,13 @@
 
 .meta{display:grid;gap:6px;margin:0 0 12px}.meta>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px;align-items:baseline}.meta dt{font-size:10px;color:var(--muted)}.meta dd{margin:0;font-size:12px;font-weight:750;overflow-wrap:anywhere}
 #modalText{white-space:pre-line}
+.brand{display:block}.brand-banner{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}.brand-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.brand-caption p{margin:0;font-size:12px}.hero-title{margin:0 0 4px;line-height:1.55}.hero-sub{margin:12px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
 <div class="shell">
-  <div class="brand"><div><h1>WAITING<br>GAMES</h1><p>2人の待ち時間を、ちょっと面白く。</p></div><div class="badge">LAUNCHER v0.1</div></div>
-  <section class="hero"><div class="hero-title">今、何分ありますか？</div><div class="hero-sub">空き時間から遊びやすいゲームを絞り込みます。もちろん、そのまま全部見ることもできます。</div><div class="quick"><button data-time="short">3〜5分</button><button data-time="mid">10分</button><button data-time="long">20分</button></div></section>
+  <header class="brand"><h1 class="sr-only">WAITING GAMES</h1><img class="brand-banner" src="assets/waiting-game-banner.png" width="2123" height="741" alt="Waiting Game。サフィ・ロロがウインクしているバナー" decoding="async" fetchpriority="high"><div class="brand-caption"><p>2人の待ち時間を、ちょっと面白く。</p><div class="badge">LAUNCHER v0.1</div></div></header>
+  <section class="hero" aria-labelledby="heroTitle"><h2 class="hero-title" id="heroTitle">こんにちはサフィ・ロロです！<br>ちょっと遊んでいかない？</h2><div class="quick"><button data-time="short">3〜5分</button><button data-time="mid">10分</button><button data-time="long">20分</button></div><p class="hero-sub">時間を選んだら、ぴったりのゲームを紹介するよ！</p></section>
   <section class="players" aria-label="プレイヤー名設定">
     <div class="players-head"><h2>PLAYER NAMES</h2><span>各ゲームで共通表示</span></div>
     <div class="player-inputs" id="playerInputs"></div>
