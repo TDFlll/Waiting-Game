@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#f4eedf" />
-<title>WAITING CARDS v0.6.14 / V1.3</title>
+<title>WAITING CARDS v0.6.15 / V1.3</title>
 <style>
 :root{--bg:#f4eedf;--ink:#292823;--muted:#726e63;--line:#b8ae98;--p1:#235f59;--p2:#9b4f45;--paper:#fffaf0;--gold:#aa7e2c;--danger:#a23b31;--shadow:0 5px 18px #2a241a18}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;min-height:100%;overscroll-behavior:none}button{font:inherit;color:inherit}.app{min-height:100dvh;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));gap:7px;max-width:620px;margin:auto}.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.brand{text-align:center;font-weight:900;letter-spacing:.08em;font-size:clamp(12px,3.3vw,15px)}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.15em}.score{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:6px 8px;box-shadow:var(--shadow);font-size:11px;line-height:1.25}.score.p2{text-align:right}.score b{font-size:18px}.p1c{color:var(--p1)}.p2c{color:var(--p2)}.status{background:#272720;color:#f6f0e3;border-radius:11px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px}.status strong{font-size:13px}.board{display:grid;grid-template-rows:auto auto auto;gap:5px}.sideLabel{text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}.field{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lane{display:grid;grid-template-rows:auto auto;gap:4px;background:#e8dfcd;border:1px solid var(--line);border-radius:12px;padding:5px}.slot{position:relative;min-height:clamp(70px,18vw,98px);border:1.5px dashed #a69a83;border-radius:9px;background:#f9f3e6;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow:hidden}.slot.magic{min-height:clamp(45px,11vw,60px)}.slot.empty::after{content:attr(data-empty);color:#aaa18f;font-size:9px}.card{width:100%;height:100%;min-height:inherit;border:1px solid #8e856f;border-radius:8px;background:#fffdf7;padding:5px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 6px #2a241a14;text-align:left}.card.monster{border-top:4px solid var(--gold)}.card.magiccard{border-top:4px solid #586b87}.card.trap{background:repeating-linear-gradient(135deg,#363630 0 8px,#44443c 8px 16px);color:#fff;border-color:#23231f;justify-content:center;align-items:center;text-align:center}.card .name{font-weight:900;font-size:clamp(9px,2.8vw,12px);line-height:1.1}.card .meta{font-size:9px;color:var(--muted)}.card.trap .meta{color:#ddd}.atk{position:absolute;right:5px;bottom:4px;background:#292823;color:#fff;padding:2px 5px;border-radius:99px;font-size:10px;font-weight:900}.sick{position:absolute;left:4px;bottom:4px;background:#d7c8a7;color:#55482f;padding:2px 4px;border-radius:99px;font-size:8px;font-weight:800}.activeOutline{outline:3px solid #d59b32;outline-offset:1px}.midline{height:1px;background:var(--line);position:relative;margin:1px 14px}.midline::after{content:"BATTLE LINE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 7px;font-size:8px;color:var(--muted);letter-spacing:.12em}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.btn{border:1px solid #958b76;background:var(--paper);border-radius:10px;padding:9px 6px;font-weight:800;font-size:11px;box-shadow:0 2px 5px #2a241a0d}.btn.primary{background:#282821;color:white;border-color:#282821}.btn.time{background:#5b5476;color:#fff;border-color:#4a4462}.btn:disabled{opacity:.35}.handWrap{background:#e9e0cf;border-radius:13px;padding:6px;border:1px solid var(--line)}.handHead{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;margin:0 2px 5px}.hand{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px}.handCard{flex:0 0 min(42vw,180px);min-height:104px;background:#fffaf0;border:1px solid #948a74;border-radius:10px;padding:7px;scroll-snap-align:start;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}.handCard.monster{border-top:5px solid var(--gold)}.handCard.magiccard{border-top:5px solid #586b87}.handCard .name{font-weight:900;font-size:12px}.handCard .type{font-size:9px;color:var(--muted)}.handCard .effect{font-size:9px;line-height:1.3;flex:1}.handCard .play{border:0;border-radius:8px;background:#292823;color:#fff;padding:6px;font-size:10px;font-weight:900}.foot{display:flex;gap:6px}.foot .btn{flex:1;padding:7px}.log{background:#fff8eb;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:9px;color:#5d594f;max-height:54px;overflow:auto}.overlay{position:fixed;inset:0;background:#1e1e1bdc;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}.overlay.hidden{display:none}.handoff{background:var(--paper);border-radius:18px;padding:24px 18px;width:min(92vw,420px);text-align:center;box-shadow:0 20px 50px #0006}.handoff h2{margin:0 0 8px;font-size:26px}.handoff p{font-size:12px;color:var(--muted);line-height:1.6}.bigReady{width:100%;border:0;background:#292823;color:#fff;border-radius:12px;padding:14px;font-weight:900;margin-top:10px}.modal{background:var(--paper);border-radius:17px;padding:16px;width:min(94vw,460px);max-height:82dvh;overflow:auto}.modal h3{margin:0 0 10px}.options{display:grid;gap:7px}.opt{border:1px solid var(--line);background:#fffdf7;border-radius:10px;padding:10px;text-align:left;font-size:12px}.opt small{display:block;color:var(--muted);margin-top:3px}.cancel{margin-top:10px;width:100%;border:0;background:#ddd4c4;border-radius:9px;padding:9px}.gameover h2{font-size:28px}.tag{display:inline-block;padding:2px 5px;border-radius:5px;background:#e2d8c5;font-size:8px;font-weight:800;margin-right:3px}.tiny{font-size:8px;color:var(--muted)}
@@ -46,6 +46,7 @@
 .decisionReviewTools{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.decisionReviewTools button,.reviewTabs button{flex:1;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:9px 8px;font-size:11px;font-weight:800}.decisionReviewTools.hidden{display:none}
 #fieldReviewTools{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);z-index:71;width:min(90vw,480px);background:var(--bg);padding:6px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 20px #0003}
 #decisionReview{z-index:220}#decisionReview .modal{display:flex;flex-direction:column;width:min(94vw,560px);max-height:88dvh;overflow:hidden}#decisionReviewTitle{margin:0 0 8px}.reviewTabs{display:flex;gap:6px;flex-shrink:0}.reviewTabs button[aria-pressed="true"]{background:#292823;color:white}#decisionReviewBody{overflow:auto;min-height:0;padding:8px 0;overscroll-behavior:contain}#decisionReviewBody h4{font-size:12px;margin:12px 0 6px}.reviewCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.reviewCard{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffdf7;font-size:11px;line-height:1.6;overflow-wrap:anywhere}.reviewCard b,.reviewCard small{display:block}.reviewCard small{color:var(--muted);font-size:10px}.reviewNote{font-size:11px;color:var(--muted);margin:8px 0}.reviewBack{flex-shrink:0;width:100%;padding:12px;border:0;border-radius:10px;background:#292823;color:white;font-weight:900}
+.cpuLevels{grid-template-columns:repeat(3,minmax(0,1fr))}.cpuLevels small{display:block;font-size:9px;margin-top:4px}.cpuLevels button{padding:12px 4px;min-height:44px}.cpuLevelHelp{font-size:11px;line-height:1.7;margin:8px 0 0;white-space:pre-line;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -53,7 +54,7 @@
 <div class="app">
   <div class="topbar">
     <div class="score p1score" id="score1"></div>
-    <div class="brand">WAITING CARDS<small>PROTOTYPE v0.6.14 / V1.3</small></div>
+    <div class="brand">WAITING CARDS<small>PROTOTYPE v0.6.15 / V1.3</small></div>
     <div class="score p2 p2score" id="score2"></div>
   </div>
   <div class="status"><span id="turnText"></span><strong id="actionText"></strong><span id="deckText"></span></div>
@@ -77,9 +78,10 @@
   <div class="foot"><button class="btn" id="rulesBtn">RULES</button><button class="btn" id="graveBtn">GRAVE</button><button class="btn" id="resetBtn">RESET</button></div>
 </div>
 <div class="overlay" id="titleScreen"><div class="titlePanel">
-  <div class="titleLogo">WAITING CARDS</div><div class="titleVer">PROTOTYPE v0.6.14 / V1.3</div>
+  <div class="titleLogo">WAITING CARDS</div><div class="titleVer">PROTOTYPE v0.6.15 / V1.3</div>
   <button class="ghostBtn" id="cardListBtn">カードリスト</button>
   <div class="titleSection"><h3>GAME MODE</h3><div class="seg"><button id="mode2p">2 PLAYER</button><button id="modeCpu">VS CPU</button></div></div>
+  <div class="titleSection" id="cpuDifficultySection" hidden><h3>CPU 難易度（複数選択可）</h3><div class="seg cpuLevels" role="group" aria-label="CPUの強化効果を複数選択"><button id="cpuAtkBtn" aria-label="星1 モンスターATKプラス1">★☆☆<small>ATK＋1</small></button><button id="cpuApBtn" aria-label="星2 APプラス1">★★☆<small>AP＋1</small></button><button id="cpuDrawBtn" aria-label="星3 ターン開始時ドロープラス1">★★★<small>ドロー＋1</small></button></div><p class="cpuLevelHelp" id="cpuDifficultyHelp"></p></div>
   <div class="titleSection"><h3>デッキ方式</h3><div class="seg"><button id="singleDeckBtn">シングル戦</button><button id="doubleDeckBtn">ダブル戦</button></div><p class="tiny" id="deckModeHelp"></p></div>
   <div class="titleSection"><h3>先攻 1ターン目 AP</h3><div class="seg"><button id="ap1Btn">AP 1</button><button id="ap2Btn">AP 2</button></div></div>
   <div class="titleSection"><h3>先攻 1ターン目 ドロー</h3><div class="seg"><button id="drawOnBtn">ドローあり</button><button id="drawOffBtn">ドローなし</button></div></div>
@@ -134,6 +136,13 @@ const BASE_CARDS=[
 let uid=1,S,busy=false,choiceResolve=null,fieldPickResolve=null,fieldPickFilter=null,toastQueue=[],toastShowing=false,effectQueue=[],effectShowing=false,decisionPlayer=null;
 let GAME_MODE='2P',CPU_PLAYER=1,cpuThinking=false,cpuDecisionContext=false,cpuCurrentCard=null;
 let OPENING_AP=1,FIRST_TURN_DRAW=true,DECK_MODE='single';
+const CPU_BONUSES_KEY='waitingCardsCpuBonusesV1';
+const CPU_BONUS_KEYS=['atk','ap','draw'];
+let CPU_BONUSES={atk:false,ap:false,draw:false};try{const saved=JSON.parse(localStorage.getItem(CPU_BONUSES_KEY)||'null');for(const key of CPU_BONUS_KEYS)CPU_BONUSES[key]=saved?.[key]===true}catch(e){}
+function setCpuBonus(key,enabled){if(!CPU_BONUS_KEYS.includes(key)||typeof enabled!=='boolean')return;CPU_BONUSES[key]=enabled;try{localStorage.setItem(CPU_BONUSES_KEY,JSON.stringify(CPU_BONUSES))}catch(e){}refreshTitleControls()}
+function cpuBonusText(bonuses){const lines=[];if(bonuses.atk)lines.push('★ CPUのモンスターすべてATK＋1');if(bonuses.ap)lines.push('★★ CPUのAP＋1（先攻1ターン目にも適用）');if(bonuses.draw)lines.push('★★★ CPUのターン開始時ドロー＋1（先攻ドローなしでも追加分は有効）');return (lines.length?lines.join('\n'):'すべてOFF：従来の強さです。')+'\n星は複数選択でき、選択した効果すべてが有効です。'}
+function cpuBonusFor(p,key){return GAME_MODE==='CPU'&&p===CPU_PLAYER&&S.cpuBonuses?.[key]===true}
+function cpuMonsterAtkBonus(c){if(!c||c.kind!=='monster'||!cpuBonusFor(CPU_PLAYER,'atk'))return 0;const player=S.players[CPU_PLAYER];return [...player.hand,...player.monster].some(x=>x&&x.uid===c.uid)?1:0}
 function graveFor(p){return S.deckMode==='double'?S.graves[p]:S.grave}
 function graveEntries(){return S.deckMode==='double'?S.graves.map((grave,p)=>({grave,p})):[{grave:S.grave,p:null}]}
 function locateGraveCard(test){for(const {grave,p} of graveEntries()){const i=grave.findIndex(test);if(i>=0)return{area:'grave',p,i,card:grave[i]}}return null}
@@ -159,7 +168,7 @@ function loadStats(){try{return normalizeStats(JSON.parse(localStorage.getItem(S
 function saveStats(st){try{localStorage.setItem(STATS_KEY,JSON.stringify(normalizeStats(st)));}catch(e){}}
 function renderStats(){const st=loadStats();const boxes=[['対戦数',st.games],['P1 勝利',st.p1],['P2 勝利',st.p2],['引き分け',st.draw],['先攻勝利',st.starterWins],['後攻勝利',st.secondWins],['CPU戦',st.cpuGames],['CPU勝利',st.cpuWins]];const grid=$('statsGrid');grid.innerHTML='';boxes.forEach(([label,value])=>{const box=document.createElement('div');box.className='statBox';box.append(document.createTextNode(label));const b=document.createElement('b');b.textContent=value;box.appendChild(b);grid.appendChild(box);});}
 function recordStats(winner){const st=loadStats();st.games++;if(winner===null)st.draw++;else{if(winner===0)st.p1++;else st.p2++;if(winner===S.starter)st.starterWins++;else st.secondWins++;}if(GAME_MODE==='CPU'){st.cpuGames++;if(winner===CPU_PLAYER)st.cpuWins++;}saveStats(st);}
-function refreshTitleControls(){if(!$('titleScreen'))return;$('mode2p').classList.toggle('on',GAME_MODE==='2P');$('modeCpu').classList.toggle('on',GAME_MODE==='CPU');$('singleDeckBtn').classList.toggle('on',DECK_MODE==='single');$('doubleDeckBtn').classList.toggle('on',DECK_MODE==='double');$('deckModeHelp').textContent=DECK_MODE==='double'?'各自が同じ24枚構成のデッキを持ち、別々にシャッフルします。墓地もプレイヤーごとに分かれます。':'従来どおり、1組の24枚デッキを2人で共有します。';$('ap1Btn').classList.toggle('on',OPENING_AP===1);$('ap2Btn').classList.toggle('on',OPENING_AP===2);$('drawOnBtn').classList.toggle('on',FIRST_TURN_DRAW);$('drawOffBtn').classList.toggle('on',!FIRST_TURN_DRAW);renderStats();}
+function refreshTitleControls(){if(!$('titleScreen'))return;$('cpuDifficultySection').hidden=GAME_MODE!=='CPU';for(const [key,id] of [['atk','cpuAtkBtn'],['ap','cpuApBtn'],['draw','cpuDrawBtn']]){const b=$(id);b.classList.toggle('on',CPU_BONUSES[key]);b.setAttribute('aria-pressed',String(CPU_BONUSES[key]))}$('cpuDifficultyHelp').textContent=cpuBonusText(CPU_BONUSES);$('mode2p').classList.toggle('on',GAME_MODE==='2P');$('modeCpu').classList.toggle('on',GAME_MODE==='CPU');$('singleDeckBtn').classList.toggle('on',DECK_MODE==='single');$('doubleDeckBtn').classList.toggle('on',DECK_MODE==='double');$('deckModeHelp').textContent=DECK_MODE==='double'?'各自が同じ24枚構成のデッキを持ち、別々にシャッフルします。墓地もプレイヤーごとに分かれます。':'従来どおり、1組の24枚デッキを2人で共有します。';$('ap1Btn').classList.toggle('on',OPENING_AP===1);$('ap2Btn').classList.toggle('on',OPENING_AP===2);$('drawOnBtn').classList.toggle('on',FIRST_TURN_DRAW);$('drawOffBtn').classList.toggle('on',!FIRST_TURN_DRAW);renderStats();}
 function showTitle(){cancelPendingGameover();clearDamageFeedback();stopBattleLogReplay();document.querySelector('.handWrap').classList.add('privacyHidden');$('titleScreen').classList.remove('hidden');refreshTitleControls();}
 function showCardList(){
  if($('titleScreen').classList.contains('hidden'))return;
@@ -218,7 +227,7 @@ function newState(){
  players[0].hand=dealOpeningHand(decks?decks[0]:deck);
  players[1].hand=dealOpeningHand(decks?decks[1]:deck);
  return{players,deck,decks,deckMode:DECK_MODE,grave:[],graves:DECK_MODE==='double'?[[],[]]:null,banished:[],turn:0,turnNo:1,starter:Math.random()<.5?0:1,actions:0,
- firstTurn:true,gameover:false,log:[],lifeEvents:[],pending:[],turnEvents:[],lastTurnEvents:[],lastTurnPlayer:null,mode:GAME_MODE};
+ firstTurn:true,gameover:false,log:[],lifeEvents:[],pending:[],turnEvents:[],lastTurnEvents:[],lastTurnPlayer:null,mode:GAME_MODE,cpuBonuses:GAME_MODE==='CPU'?{...CPU_BONUSES}:{atk:false,ap:false,draw:false}};
 }
 function pName(p){return GAME_MODE==='CPU'&&p===CPU_PLAYER?'CPU':sharedPlayerName(p);}
 function isEffectEvent(t){
@@ -266,7 +275,7 @@ window.addEventListener('pagehide',clearDamageFeedback);
 function clearTransientEffects(){clearDamageFeedback();toastQueue=[];effectQueue=[];toastShowing=false;effectShowing=false;const t=$('eventToast'),e=$('effectFlash');if(t)t.classList.remove('show');if(e)e.classList.remove('show');}
 function cardAtk(c){
  if(!c)return 0;
- const raw=Math.max(0,c.atk+(c.atkMod||0));
+ const raw=Math.max(0,c.atk+(c.atkMod||0)+cpuMonsterAtkBonus(c));
  const halves=Math.max(0,c.halfCount||0);
  return Math.max(0,Math.floor(raw/Math.pow(2,halves))+(c.bonusTurn===S.turnNo?(c.turnAtkBonus||0):0));
 }
@@ -380,13 +389,14 @@ async function startTurn(p,initial=false){
  if(S.gameover)return;
  S.turn=p;
  const opening=S.firstTurn&&p===S.starter;
- S.actions=opening?OPENING_AP:2;
+ S.actions=(opening?OPENING_AP:2)+(cpuBonusFor(p,'ap')?1:0);
  log(`${pName(p)} のターン開始`);
  await triggerStartTurnTraps(p);
  if(S.gameover)return;
  await faithStartOption(p);
  if(S.gameover)return;
- if(!opening||FIRST_TURN_DRAW)draw(p,1,false);
+ const turnDraw=(!opening||FIRST_TURN_DRAW?1:0)+(cpuBonusFor(p,'draw')?1:0);
+ if(turnDraw)draw(p,turnDraw,false);
  await resolvePending();
  render();
  if(!initial)showHandoff(p);
@@ -1092,6 +1102,7 @@ function showGrave(){
 }
 function showRules(){
  const txt=[
+ 'CPU難易度：★はCPUのモンスターすべてATK+1、★★はCPUのAP+1、★★★はCPUのターン開始時ドロー+1。星は複数選択でき、選択した効果を同時に適用。すべてOFFなら従来の強さ。APと追加ドローはCPUが先攻の1ターン目にも適用。2人対戦には適用しない。',
  deckModeName(S.deckMode)+' / '+(S.deckMode==='double'?'各自24枚の同じ構成・山札の順番は別々 / 墓地も個別':'共有24枚デッキ')+' / 初期ライフ4 / 初手4枚。P1・P2とも初期手札には必ずモンスター1枚以上を含む。先攻1ターン目はタイトルでAP1/AP2、ドローあり/なしを設定。その後はAP2。',
  'モンスターを手札から場に出す・即時カード・罠セット・攻撃は各AP1。ATTACKはモンスター1体につき1ターン1回。場に出たターンは原則攻撃不可。失笑ライダーは相手の伏せ罠と同列に場に出すと突撃＋AP+1。',
  '貫通X：戦闘で相手よりATKが高く勝利した場合のみ相手ライフ-X。脱力X：戦闘後も場に残っている相手のATKを、場を離れるまで-X。錆びたゴーレムは脱力による減少量が2倍。',
@@ -1122,13 +1133,13 @@ function showRules(){
  'ダブル戦の進化の書：交換先が複数ある場合、対象と同じ元デッキ由来の個体を優先し、両者の墓地も検索対象。憑依・信仰のエンブレム取得と憎悪の回数は個体ごとに判定する（信仰の使用は従来どおり1ターン1回）。',
  '場を対象にする効果は原則フィールドから直接タップ。VS CPUではP2をNORMAL CPUが担当し、CPUは相手の非公開手札や伏せ罠の正体を判断材料にしない。'
  ];
- choose('RULES / v0.6.14 / V1.3',txt.map((x,i)=>({label:`${i+1}. ${x}`,value:i})),true);
+ choose('RULES / v0.6.15 / V1.3',txt.map((x,i)=>({label:`${i+1}. ${x}`,value:i})),true);
 }
 async function startNewGame(){
  const choice=await window.wgChooseStarter(2,{cpu:GAME_MODE==='CPU'});if(!choice)return;
  cancelPendingGameover();clearDamageFeedback();stopBattleLogReplay();uid=1;cpuThinking=false;cpuDecisionContext=false;clearDigestBanners();S=newState();
  S.starter=choice.index;$('titleScreen').classList.add('hidden');S.turn=S.starter;
- log(`${deckModeName(S.deckMode)} / 先攻は ${pName(S.starter)} / 初回AP${OPENING_AP} / ${FIRST_TURN_DRAW?'先攻ドローあり':'先攻ドローなし'} / 初手モンスター1枚以上保証`);
+ log(`${deckModeName(S.deckMode)} / 先攻は ${pName(S.starter)} / 初回AP${OPENING_AP} / ${FIRST_TURN_DRAW?'先攻ドローあり':'先攻ドローなし'} / 初手モンスター1枚以上保証${GAME_MODE==='CPU'?' / CPU強化：'+(CPU_BONUS_KEYS.filter(key=>S.cpuBonuses[key]).map(key=>({atk:'ATK+1',ap:'AP+1',draw:'開始時ドロー+1'}[key])).join('・')||'なし'):''}`);
  await startTurn(S.starter,true);
  if(GAME_MODE==='CPU'&&S.starter===CPU_PLAYER){setHandPrivate(false);setTimeout(runCpuTurn,500);}
  else showHandoff(S.starter,GAME_MODE==='CPU'?'初手4枚（モンスター1枚以上保証）を確認してREADYを押してください。':'初手4枚（両プレイヤーともモンスター1枚以上保証）は相手に見せず、READYを押してください。');
@@ -1139,6 +1150,7 @@ $('decisionReviewBack').onclick=closeDecisionReview;
 $('decisionReview').onclick=e=>{if(e.target===$('decisionReview'))closeDecisionReview();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('decisionReview').classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();closeDecisionReview();}});
 $('attackBtn').onclick=attackFlow;$('magicBtn').onclick=useMagic;$('endBtn').onclick=endTurn;$('rulesBtn').onclick=showRules;$('graveBtn').onclick=showGrave;$('resetBtn').onclick=()=>{if(confirm('ゲームを終了してタイトルへ戻りますか？')){['handoff','modal','gameover','digest'].forEach(id=>$(id).classList.add('hidden'));showTitle();}};$('againBtn').onclick=()=>{$('gameover').classList.add('hidden');showTitle();};
+for(const [key,id] of [['atk','cpuAtkBtn'],['ap','cpuApBtn'],['draw','cpuDrawBtn']])$(id).onclick=()=>setCpuBonus(key,!CPU_BONUSES[key]);
 $('cardListBtn').onclick=showCardList;$('closeCardListBtn').onclick=closeCardList;
 $('singleDeckBtn').onclick=()=>{DECK_MODE='single';refreshTitleControls();};$('doubleDeckBtn').onclick=()=>{DECK_MODE='double';refreshTitleControls();};
 $('mode2p').onclick=()=>{GAME_MODE='2P';refreshTitleControls();};$('modeCpu').onclick=()=>{GAME_MODE='CPU';refreshTitleControls();};$('ap1Btn').onclick=()=>{OPENING_AP=1;refreshTitleControls();};$('ap2Btn').onclick=()=>{OPENING_AP=2;refreshTitleControls();};$('drawOnBtn').onclick=()=>{FIRST_TURN_DRAW=true;refreshTitleControls();};$('drawOffBtn').onclick=()=>{FIRST_TURN_DRAW=false;refreshTitleControls();};$('clearStatsBtn').onclick=()=>{if(confirm('対戦統計をリセットしますか？')){try{localStorage.removeItem(STATS_KEY);}catch(e){}renderStats();}};$('startGameBtn').onclick=startNewGame;
