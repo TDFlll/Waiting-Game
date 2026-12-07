@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#f4eedf" />
-<title>WAITING CARDS v0.6.15 / V1.3</title>
+<title>WAITING CARDS v0.6.16 / V1.3</title>
 <style>
 :root{--bg:#f4eedf;--ink:#292823;--muted:#726e63;--line:#b8ae98;--p1:#235f59;--p2:#9b4f45;--paper:#fffaf0;--gold:#aa7e2c;--danger:#a23b31;--shadow:0 5px 18px #2a241a18}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;min-height:100%;overscroll-behavior:none}button{font:inherit;color:inherit}.app{min-height:100dvh;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));gap:7px;max-width:620px;margin:auto}.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.brand{text-align:center;font-weight:900;letter-spacing:.08em;font-size:clamp(12px,3.3vw,15px)}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.15em}.score{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:6px 8px;box-shadow:var(--shadow);font-size:11px;line-height:1.25}.score.p2{text-align:right}.score b{font-size:18px}.p1c{color:var(--p1)}.p2c{color:var(--p2)}.status{background:#272720;color:#f6f0e3;border-radius:11px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px}.status strong{font-size:13px}.board{display:grid;grid-template-rows:auto auto auto;gap:5px}.sideLabel{text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}.field{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lane{display:grid;grid-template-rows:auto auto;gap:4px;background:#e8dfcd;border:1px solid var(--line);border-radius:12px;padding:5px}.slot{position:relative;min-height:clamp(70px,18vw,98px);border:1.5px dashed #a69a83;border-radius:9px;background:#f9f3e6;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow:hidden}.slot.magic{min-height:clamp(45px,11vw,60px)}.slot.empty::after{content:attr(data-empty);color:#aaa18f;font-size:9px}.card{width:100%;height:100%;min-height:inherit;border:1px solid #8e856f;border-radius:8px;background:#fffdf7;padding:5px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 6px #2a241a14;text-align:left}.card.monster{border-top:4px solid var(--gold)}.card.magiccard{border-top:4px solid #586b87}.card.trap{background:repeating-linear-gradient(135deg,#363630 0 8px,#44443c 8px 16px);color:#fff;border-color:#23231f;justify-content:center;align-items:center;text-align:center}.card .name{font-weight:900;font-size:clamp(9px,2.8vw,12px);line-height:1.1}.card .meta{font-size:9px;color:var(--muted)}.card.trap .meta{color:#ddd}.atk{position:absolute;right:5px;bottom:4px;background:#292823;color:#fff;padding:2px 5px;border-radius:99px;font-size:10px;font-weight:900}.sick{position:absolute;left:4px;bottom:4px;background:#d7c8a7;color:#55482f;padding:2px 4px;border-radius:99px;font-size:8px;font-weight:800}.activeOutline{outline:3px solid #d59b32;outline-offset:1px}.midline{height:1px;background:var(--line);position:relative;margin:1px 14px}.midline::after{content:"BATTLE LINE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 7px;font-size:8px;color:var(--muted);letter-spacing:.12em}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.btn{border:1px solid #958b76;background:var(--paper);border-radius:10px;padding:9px 6px;font-weight:800;font-size:11px;box-shadow:0 2px 5px #2a241a0d}.btn.primary{background:#282821;color:white;border-color:#282821}.btn.time{background:#5b5476;color:#fff;border-color:#4a4462}.btn:disabled{opacity:.35}.handWrap{background:#e9e0cf;border-radius:13px;padding:6px;border:1px solid var(--line)}.handHead{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;margin:0 2px 5px}.hand{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px}.handCard{flex:0 0 min(42vw,180px);min-height:104px;background:#fffaf0;border:1px solid #948a74;border-radius:10px;padding:7px;scroll-snap-align:start;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}.handCard.monster{border-top:5px solid var(--gold)}.handCard.magiccard{border-top:5px solid #586b87}.handCard .name{font-weight:900;font-size:12px}.handCard .type{font-size:9px;color:var(--muted)}.handCard .effect{font-size:9px;line-height:1.3;flex:1}.handCard .play{border:0;border-radius:8px;background:#292823;color:#fff;padding:6px;font-size:10px;font-weight:900}.foot{display:flex;gap:6px}.foot .btn{flex:1;padding:7px}.log{background:#fff8eb;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:9px;color:#5d594f;max-height:54px;overflow:auto}.overlay{position:fixed;inset:0;background:#1e1e1bdc;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}.overlay.hidden{display:none}.handoff{background:var(--paper);border-radius:18px;padding:24px 18px;width:min(92vw,420px);text-align:center;box-shadow:0 20px 50px #0006}.handoff h2{margin:0 0 8px;font-size:26px}.handoff p{font-size:12px;color:var(--muted);line-height:1.6}.bigReady{width:100%;border:0;background:#292823;color:#fff;border-radius:12px;padding:14px;font-weight:900;margin-top:10px}.modal{background:var(--paper);border-radius:17px;padding:16px;width:min(94vw,460px);max-height:82dvh;overflow:auto}.modal h3{margin:0 0 10px}.options{display:grid;gap:7px}.opt{border:1px solid var(--line);background:#fffdf7;border-radius:10px;padding:10px;text-align:left;font-size:12px}.opt small{display:block;color:var(--muted);margin-top:3px}.cancel{margin-top:10px;width:100%;border:0;background:#ddd4c4;border-radius:9px;padding:9px}.gameover h2{font-size:28px}.tag{display:inline-block;padding:2px 5px;border-radius:5px;background:#e2d8c5;font-size:8px;font-weight:800;margin-right:3px}.tiny{font-size:8px;color:var(--muted)}
@@ -15,7 +15,7 @@
 .digest{background:var(--paper);border-radius:18px;padding:20px 16px;width:min(92vw,430px);text-align:center;box-shadow:0 20px 50px #0006}.digest h2{margin:0 0 5px;font-size:22px}.digestList{margin-top:12px;display:grid;gap:7px;text-align:left}.digestItem{background:#eee4d2;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:11px;font-weight:800;opacity:0;transform:translateY(8px);animation:digestIn .3s ease forwards}.digestItem.current{background:#fffaf0;box-shadow:0 4px 12px #0001}@keyframes digestIn{to{opacity:1;transform:none}}
 
 
-.turnDigestBar{display:none;background:#efe4d0;border:1px solid var(--line);border-radius:11px;padding:6px 7px;box-shadow:var(--shadow)}.turnDigestBar.show{display:block}.turnDigestHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:8px;font-weight:950;letter-spacing:.12em;color:var(--muted)}.turnDigestList{display:flex;gap:5px;overflow-x:auto;padding-bottom:1px;scroll-snap-type:x proximity}.turnDigestChip{flex:0 0 auto;max-width:min(72vw,320px);background:#fffaf0;border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:9px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;scroll-snap-align:start}.turnDigestChip.effect{border-color:#8b6caa;background:#f4eef9}.effectFlash{position:fixed;left:50%;top:39%;transform:translate(-50%,-50%) scale(.88);z-index:68;width:min(86vw,390px);padding:13px 16px;border-radius:16px;background:#25231fee;color:#fff;text-align:center;box-shadow:0 18px 45px #0006;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .2s ease}.effectFlash.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.effectFlash::before{content:"✦ CARD EFFECT ✦";display:block;font-size:8px;letter-spacing:.18em;color:#e8d6ff;margin-bottom:5px}.effectFlash .effectName{font-size:13px;font-weight:950;line-height:1.35}.effectFlash.show::after{content:"";position:absolute;inset:-8px;border:2px solid #ffffff55;border-radius:22px;animation:effectRing .72s ease-out forwards}@keyframes effectRing{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.08)}}
+.effectFlash{position:fixed;left:50%;top:39%;transform:translate(-50%,-50%) scale(.88);z-index:68;width:min(86vw,390px);padding:13px 16px;border-radius:16px;background:#25231fee;color:#fff;text-align:center;box-shadow:0 18px 45px #0006;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .2s ease}.effectFlash.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.effectFlash::before{content:"✦ CARD EFFECT ✦";display:block;font-size:8px;letter-spacing:.18em;color:#e8d6ff;margin-bottom:5px}.effectFlash .effectName{font-size:13px;font-weight:950;line-height:1.35}.effectFlash.show::after{content:"";position:absolute;inset:-8px;border:2px solid #ffffff55;border-radius:22px;animation:effectRing .72s ease-out forwards}@keyframes effectRing{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.08)}}
 .cpuBadge{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:999px;background:#2d2c27;color:#fff;font-size:8px;font-weight:900;letter-spacing:.08em}.cpuThinking{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:64;background:#292823ee;color:#fff;border-radius:14px;padding:12px 18px;font-size:12px;font-weight:900;box-shadow:0 12px 35px #0005}.cpuThinking.hidden{display:none}
 @media(max-height:700px){.slot{min-height:60px}.slot.magic{min-height:38px}.handCard{min-height:86px}.log{max-height:38px}.btn{padding:7px 4px}.app{gap:5px}}
 .handWrap.privacyHidden{visibility:hidden}
@@ -36,7 +36,7 @@
 .wg-home{position:fixed;left:10px;top:max(10px,env(safe-area-inset-top));z-index:75;border:1px solid rgba(149,139,118,.85);border-radius:999px;background:rgba(255,250,240,.82);color:#292823;text-decoration:none;font:900 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.08em;padding:8px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cardListOverlay{z-index:80}.cardListPanel{width:min(94vw,600px);max-height:88dvh;background:var(--paper);border-radius:17px;padding:16px;display:flex;flex-direction:column;box-shadow:0 20px 50px #0006}.cardListHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.cardListHead h2{margin:0;font-size:20px}.cardListClose{flex-shrink:0;border:1px solid var(--line);background:#eee4d2;border-radius:9px;padding:10px 14px;font-weight:800}.cardListIntro{font-size:12px;line-height:1.6;color:var(--muted)}.cardListBody{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-right:3px}.cardListSection h3{font-size:15px;margin:14px 0 9px}.catalogCard{background:#fffdf7;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:12px;margin:0 0 9px}.catalogCard.magiccard{border-top-color:#586b87}.catalogCard h4{font-size:15px;margin:0 0 6px}.catalogCard .catalogType{font-size:11px;color:var(--muted);margin:0 0 7px}.catalogCard .catalogEffect{font-size:12px;line-height:1.65;margin:0}#cardListBtn{font-size:12px;padding:11px}
 
-.handoff{max-height:86dvh;overflow:auto}#handoffMsg{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}.turnDigestList{display:block;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:190px;font-size:11px;line-height:1.6}.eventToast,.effectFlash{display:none!important}
+.handoff{max-height:86dvh;overflow:auto}#handoffMsg{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}.eventToast,.effectFlash{display:none!important}
 .app{padding-top:46px}
 .damageFeedbackRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-shrink:0}.damageFeedback{height:44px;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid transparent;border-radius:10px;pointer-events:none}.damageFeedback.active{border-color:#bd5b43;background:#fbe1cd}.damageMessage{display:block;max-width:100%;padding:3px 6px;color:#982e22;font-size:clamp(11px,3.2vw,15px);font-weight:950;line-height:1.2;text-align:center;overflow-wrap:anywhere;animation:damageHitText .85s ease-out both}.score.damageHit{animation:damageLifeHit .85s ease-out}.score.damageHit b{color:#b1261d}
 @keyframes damageHitText{0%{opacity:0;transform:translateY(8px) scale(.92)}15%{opacity:1;transform:translateY(0) scale(1.05)}28%,75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-5px) scale(1)}}
@@ -54,11 +54,10 @@
 <div class="app">
   <div class="topbar">
     <div class="score p1score" id="score1"></div>
-    <div class="brand">WAITING CARDS<small>PROTOTYPE v0.6.15 / V1.3</small></div>
+    <div class="brand">WAITING CARDS<small>PROTOTYPE v0.6.16 / V1.3</small></div>
     <div class="score p2 p2score" id="score2"></div>
   </div>
   <div class="status"><span id="turnText"></span><strong id="actionText"></strong><span id="deckText"></span></div>
-  <div class="turnDigestBar" id="turnDigestBar"><div class="turnDigestHead"><span>PREVIOUS TURN</span><span id="turnDigestCount"></span></div><div class="turnDigestList" id="turnDigestList"></div></div>
   <div class="board">
     <div><div class="sideLabel" id="p2SideLabel">PLAYER 2 FIELD</div><div class="field" id="p2field"></div></div>
     <div class="midline"></div>
@@ -74,11 +73,11 @@
     <div class="handHead"><span id="handTitle">PRIVATE HAND</span><span id="graveText"></span></div>
     <div class="hand" id="hand"></div>
   </div>
-  <div class="log" id="log"></div>
+  <div class="log" id="log" role="log" aria-label="ゲームログ（古い順）"></div>
   <div class="foot"><button class="btn" id="rulesBtn">RULES</button><button class="btn" id="graveBtn">GRAVE</button><button class="btn" id="resetBtn">RESET</button></div>
 </div>
 <div class="overlay" id="titleScreen"><div class="titlePanel">
-  <div class="titleLogo">WAITING CARDS</div><div class="titleVer">PROTOTYPE v0.6.15 / V1.3</div>
+  <div class="titleLogo">WAITING CARDS</div><div class="titleVer">PROTOTYPE v0.6.16 / V1.3</div>
   <button class="ghostBtn" id="cardListBtn">カードリスト</button>
   <div class="titleSection"><h3>GAME MODE</h3><div class="seg"><button id="mode2p">2 PLAYER</button><button id="modeCpu">VS CPU</button></div></div>
   <div class="titleSection" id="cpuDifficultySection" hidden><h3>CPU 難易度（複数選択可）</h3><div class="seg cpuLevels" role="group" aria-label="CPUの強化効果を複数選択"><button id="cpuAtkBtn" aria-label="星1 モンスターATKプラス1">★☆☆<small>ATK＋1</small></button><button id="cpuApBtn" aria-label="星2 APプラス1">★★☆<small>AP＋1</small></button><button id="cpuDrawBtn" aria-label="星3 ターン開始時ドロープラス1">★★★<small>ドロー＋1</small></button></div><p class="cpuLevelHelp" id="cpuDifficultyHelp"></p></div>
@@ -227,26 +226,29 @@ function newState(){
  players[0].hand=dealOpeningHand(decks?decks[0]:deck);
  players[1].hand=dealOpeningHand(decks?decks[1]:deck);
  return{players,deck,decks,deckMode:DECK_MODE,grave:[],graves:DECK_MODE==='double'?[[],[]]:null,banished:[],turn:0,turnNo:1,starter:Math.random()<.5?0:1,actions:0,
- firstTurn:true,gameover:false,log:[],lifeEvents:[],pending:[],turnEvents:[],lastTurnEvents:[],lastTurnPlayer:null,mode:GAME_MODE,cpuBonuses:GAME_MODE==='CPU'?{...CPU_BONUSES}:{atk:false,ap:false,draw:false}};
+ firstTurn:true,gameover:false,log:[],logSequence:0,lifeEvents:[],pending:[],turnEvents:[],lastTurnEvents:[],lastTurnPlayer:null,mode:GAME_MODE,cpuBonuses:GAME_MODE==='CPU'?{...CPU_BONUSES}:{atk:false,ap:false,draw:false}};
 }
 function pName(p){return GAME_MODE==='CPU'&&p===CPU_PLAYER?'CPU':sharedPlayerName(p);}
 function isEffectEvent(t){
  return /発動|効果で|CHOICE|チョイス|貫通|脱力|コントロール|憑依|信仰|憎悪|踏破|特殊勝利|除去時効果/.test(t);
 }
-function log(t,publicEvent=true){S.log.push(t);if(S.log.length>80)S.log.shift();if(publicEvent)S.turnEvents.push(t);renderLog();}
-function renderLog(){$('log').innerHTML=S.log.slice(-7).map(x=>`<div>• ${x}</div>`).join('')||'ゲーム開始待ち';$('log').scrollTop=$('log').scrollHeight;}
+function log(t,publicEvent=true){S.logSequence=(S.logSequence||0)+1;S.log.push(t);if(S.log.length>80)S.log.shift();if(publicEvent)S.turnEvents.push(t);renderLog();}
+function renderLog(){$('log').innerHTML=S.log.map(x=>`<div>• ${x}</div>`).join('')||'ゲーム開始待ち';$('log').scrollTop=$('log').scrollHeight;}
 function showEventToast(t){toastQueue.push(t);if(toastShowing)return;const next=()=>{if(!toastQueue.length){toastShowing=false;return;}toastShowing=true;const el=$('eventToast');el.textContent=toastQueue.shift();el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(next,130);},800);};next();}
 function showCardEffect(t){effectQueue.push(t);if(effectShowing)return;const next=()=>{if(!effectQueue.length){effectShowing=false;return;}effectShowing=true;const el=$('effectFlash');$('effectFlashText').textContent=effectQueue.shift();el.classList.remove('show');void el.offsetWidth;el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(next,150);},1000);};next();}
 function summarizeTurn(events,player){
- const counts=new Map();
- for(const t of events||[]){if(/のターン開始$/.test(t))continue;counts.set(t,(counts.get(t)||0)+1);}
- const lines=[...counts].map(([t,n])=>'・'+t+(n>1?'（'+n+'回）':''));
+ const groups=[];
+ for(const t of events||[]){if(/のターン開始$/.test(t))continue;const last=groups[groups.length-1];if(last&&last.text===t)last.count++;else groups.push({text:t,count:1})}
+ const lines=groups.map(x=>'・'+x.text+(x.count>1?'（'+x.count+'回）':''));
  return (isPlayerIndex(player)?pName(player)+' のターンの記録\n':'')+(lines.length?lines.join('\n'):'行動はありませんでした。');
 }
-function showDigestBanners(events){
- const text=summarizeTurn(events,S.lastTurnPlayer);$('turnDigestList').textContent=text;$('turnDigestCount').textContent='';$('turnDigestBar').classList.toggle('show',isPlayerIndex(S.lastTurnPlayer));
+function markActionLog(){return {logs:S.log.slice(),sequence:S.logSequence||0,turnEventCount:S.turnEvents.length}}
+function logActionBeforeEffects(text,marker){
+ const count=(S.logSequence||0)-marker.sequence;
+ const effects=count>0?S.log.slice(-Math.min(count,S.log.length)):[];
+ S.log=[...marker.logs,text,...effects].slice(-80);S.logSequence=(S.logSequence||0)+1;
+ S.turnEvents.splice(marker.turnEventCount,0,text);renderLog();
 }
-function clearDigestBanners(){const bar=$('turnDigestBar');if(bar)bar.classList.remove('show');const list=$('turnDigestList');if(list)list.innerHTML='';}
 const DAMAGE_FEEDBACK_MS=900;
 let damageFeedbackQueues=[[],[]],damageFeedbackTimers=[null,null],damageFeedbackActive=[false,false],damageFeedbackGeneration=0,gameoverRevealTimer=null;
 function cancelPendingGameover(){if(gameoverRevealTimer!==null)clearTimeout(gameoverRevealTimer);gameoverRevealTimer=null;}
@@ -345,7 +347,7 @@ function cpuPickField(title,filter){const cand=[];for(let p=0;p<2;p++)for(let l=
 function chooseFieldSlot(msg,filter){if(cpuShouldAuto(msg)){return new Promise(res=>setTimeout(()=>res(cpuPickField(msg,filter)),260));}return new Promise(res=>{fieldPickResolve=res;fieldPickFilter=filter;$('pickHint').textContent=msg+' ｜ ここをタップでキャンセル';$('pickHint').classList.remove('hidden');$('pickHint').onclick=()=>{const r=fieldPickResolve;fieldPickResolve=null;fieldPickFilter=null;$('pickHint').classList.add('hidden');closeDecisionReview();syncDecisionReviewTools();render();r(null);};syncDecisionReviewTools();render();});}
 function choose(title,opts,cancel=true){if(cpuShouldAuto(title)){return new Promise(res=>setTimeout(()=>{const ix=cpuPickOption(title,opts);res(ix===null?null:opts[ix].value);},240));}return new Promise(res=>{choiceResolve=res;syncDecisionReviewTools();$('modalTitle').textContent=title;$('modalOptions').innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.label}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('');$('modalCancel').style.display=cancel?'block':'none';$('modalCancel').textContent='キャンセル';$('modal').classList.remove('hidden');document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=opts[+b.dataset.i].value;$('modal').classList.add('hidden');choiceResolve=null;closeDecisionReview();syncDecisionReviewTools();res(v);});$('modalCancel').onclick=()=>{$('modal').classList.add('hidden');choiceResolve=null;closeDecisionReview();syncDecisionReviewTools();res(null);};});}
 function showHandoff(next,msg='相手に画面を見せないように端末を渡してください。'){
- setHandPrivate(true);clearTransientEffects();showDigestBanners(S.lastTurnEvents);
+ setHandPrivate(true);clearTransientEffects();
  if(GAME_MODE==='CPU'&&next===CPU_PLAYER){setTimeout(()=>{setHandPrivate(false);runCpuTurn();},420);return;}
  $('handoffTitle').textContent=pName(next)+' の番です';
  const summary=isPlayerIndex(S.lastTurnPlayer)?summarizeTurn(S.lastTurnEvents,S.lastTurnPlayer)+'\n\n':'';
@@ -396,7 +398,7 @@ async function startTurn(p,initial=false){
  await faithStartOption(p);
  if(S.gameover)return;
  const turnDraw=(!opening||FIRST_TURN_DRAW?1:0)+(cpuBonusFor(p,'draw')?1:0);
- if(turnDraw)draw(p,turnDraw,false);
+ if(turnDraw)draw(p,turnDraw);
  await resolvePending();
  render();
  if(!initial)showHandoff(p);
@@ -464,13 +466,14 @@ async function summon(c,p,l,normal=false,fromHand=false){
  if(firstSummon)c.originalSummoner=p;
  c.summonCount=(c.summonCount||0)+1;
  if(fromHand)c.handSummonCount=(c.handSummonCount||0)+1;
+ log(`${pName(p)} が ${c.name} を${l===0?'左':'右'}列の場に出した`);
  if(c.possession&&firstSummon){S.players[p].possessionEmblem=true;log(`${pName(p)} が「憑依」エンブレムを獲得`);}
  if(c.faith&&firstSummon){S.players[p].faithEmblem=true;log(`${pName(p)} が「信仰」エンブレムを獲得`);}
  if(c.hatred&&c.summonCount>=2){c.atkMod+=(c.hatred||0);log(`${c.name}：憎悪が発動。ATK+${c.hatred}（場に出た回数 ${c.summonCount}回目）`);}
  const riderBonus=(c.id===8&&!!(S.players[1-p].magic[l]&&S.players[1-p].magic[l].faceDown));
  c.hasCharge=riderBonus;S.players[p].monster[l]=c;
  if(c.id===8&&S.players[1-p].monster[l]){c.pierceGranted=true;log(c.name+'：同列に相手モンスターがいるため貫通1')}
- log(`${pName(p)} が ${c.name} を${l===0?'左':'右'}列の場に出した`);
+
  if(riderBonus){addAP(p,1);log(`${c.name}：突撃 / AP+1`);}
  if(c.id===1&&!S.gameover)S.pending.push({type:'dragonSummon',owner:p,source:c});
  if(c.id===9&&!S.gameover)S.pending.push({type:'necromancerSummon',owner:p,source:c});
@@ -480,6 +483,7 @@ async function summon(c,p,l,normal=false,fromHand=false){
 
 async function activateInstant(c,p,handIdx){
  // カードは効果の選択が確定するまで手札に残す。キャンセル時はAPもカードも消費しない。
+ const actionLog=markActionLog();
  const ok=await resolveMagicEffect(c,p,p);
  if(!ok)return false;
  const idx=S.players[p].hand.findIndex(x=>x.uid===c.uid);
@@ -487,7 +491,7 @@ async function activateInstant(c,p,handIdx){
  S.players[p].hand.splice(idx,1);
  if(c.owner===null||c.owner===undefined)c.owner=p;
  c.controller=p;c.playedTurn=S.turnNo;
- log(`${pName(p)} が ${c.name} を発動`);
+ logActionBeforeEffects(`${pName(p)} が ${c.name} を発動`,actionLog);
  if(c.zone!=='monster'&&c.zone!=='magic'&&!locateGraveCard(x=>x.uid===c.uid))await sendGrave(c,'magic-resolve',false,false);
  return true;
 }
@@ -764,11 +768,11 @@ async function monsterBattle(p,l){
  const aAlive=!!findMonsterUid(a.uid),dAlive=!!findMonsterUid(d.uid);
  if(!S.gameover&&aAlive&&deadD){
   if(a.id===4){a.atkMod=(a.atkMod||0)+1;log('ドリルドリ：踏破 → ATK+1');}
-  if(a.id===7){draw(p,1);log('反魔の死人：踏破 → 1ドロー');}
+  if(a.id===7){log('反魔の死人：踏破 → 1ドロー');draw(p,1);}
  }
  if(!S.gameover&&dAlive&&deadA){
   if(d.id===4){d.atkMod=(d.atkMod||0)+1;log('ドリルドリ：踏破 → ATK+1');}
-  if(d.id===7){draw(1-p,1);log('反魔の死人：踏破 → 1ドロー');}
+  if(d.id===7){log('反魔の死人：踏破 → 1ドロー');draw(1-p,1);}
  }
  // 脱力は戦闘後、まだ場にいる相手へ適用。守護の儀は場に残っている同列の対象を守る。
  if(!S.gameover&&a.debilitate)await applyDebilitate(d,a.debilitate,a.name);
@@ -1133,11 +1137,11 @@ function showRules(){
  'ダブル戦の進化の書：交換先が複数ある場合、対象と同じ元デッキ由来の個体を優先し、両者の墓地も検索対象。憑依・信仰のエンブレム取得と憎悪の回数は個体ごとに判定する（信仰の使用は従来どおり1ターン1回）。',
  '場を対象にする効果は原則フィールドから直接タップ。VS CPUではP2をNORMAL CPUが担当し、CPUは相手の非公開手札や伏せ罠の正体を判断材料にしない。'
  ];
- choose('RULES / v0.6.15 / V1.3',txt.map((x,i)=>({label:`${i+1}. ${x}`,value:i})),true);
+ choose('RULES / v0.6.16 / V1.3',txt.map((x,i)=>({label:`${i+1}. ${x}`,value:i})),true);
 }
 async function startNewGame(){
  const choice=await window.wgChooseStarter(2,{cpu:GAME_MODE==='CPU'});if(!choice)return;
- cancelPendingGameover();clearDamageFeedback();stopBattleLogReplay();uid=1;cpuThinking=false;cpuDecisionContext=false;clearDigestBanners();S=newState();
+ cancelPendingGameover();clearDamageFeedback();stopBattleLogReplay();uid=1;cpuThinking=false;cpuDecisionContext=false;S=newState();
  S.starter=choice.index;$('titleScreen').classList.add('hidden');S.turn=S.starter;
  log(`${deckModeName(S.deckMode)} / 先攻は ${pName(S.starter)} / 初回AP${OPENING_AP} / ${FIRST_TURN_DRAW?'先攻ドローあり':'先攻ドローなし'} / 初手モンスター1枚以上保証${GAME_MODE==='CPU'?' / CPU強化：'+(CPU_BONUS_KEYS.filter(key=>S.cpuBonuses[key]).map(key=>({atk:'ATK+1',ap:'AP+1',draw:'開始時ドロー+1'}[key])).join('・')||'なし'):''}`);
  await startTurn(S.starter,true);
