@@ -30,7 +30,7 @@ function game(mode='double',seed=1){
  realChoose,realChooseFieldSlot,openDecisionReview,closeDecisionReview,reviewCardHTML,setDecisionPlayer(p){decisionPlayer=p},get selectionPending(){return !!(choiceResolve||fieldPickResolve)},
  damage,finish,formatLifeEvent,startBattleLogReplay,stopBattleLogReplay,showTitle,
  showDamageFeedback,clearDamageFeedback,cancelPendingGameover,
- choices(...v){scriptedChoices=v},pick(v){fieldChoice=v},picks(...v){fieldChoices=v},setCpu(){GAME_MODE='CPU'},
+ choices(...v){scriptedChoices=v},pick(v){fieldChoice=v},picks(...v){fieldChoices=v},setCpu(bonuses={}){GAME_MODE='CPU';for(const key of CPU_BONUS_KEYS)setCpuBonus(key,bonuses[key]===true);S.cpuBonuses={...CPU_BONUSES}},setHuman(){GAME_MODE='2P'},setCpuBonus,newState,refreshTitleControls,get configuredCpuBonuses(){return {...CPU_BONUSES}},setOpening(ap,draw){OPENING_AP=ap;FIRST_TURN_DRAW=draw},
  card(id,p){const c=cloneCard(BASE_CARDS.find(b=>b.id===id));c.originalDeck=p;return c}
  };
  `,context);

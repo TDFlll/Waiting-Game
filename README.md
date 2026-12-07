@@ -36,7 +36,7 @@ waiting-games/
 
 - `games/shapes.html` from `waiting_shapes_v0_8_1_c1.html`
 - `games/dice.html` v0.4.0 (large pip dice, unified per-throw actual/declared results, four-line outcome explanations, full match history, RESET to title, optional private once-per-player CHEAT, default-ON three-ones score of 20)
-- `games/cards.html` v0.6.14 / V1.3 (unified field-entry effects, permanent banishing, graveyard evolution and necromancer ATK boost, faith recovery to hand, free MAGIC at one life, hand/field/grave inspection during choices, field-exit ATK and golem counter resets, escape ritual returning both lane monsters with conditional draws, reserved damage-hit feedback, timed life-loss result log, persistent turn handoff summary, individual decks and graves, card catalog)
+- `games/cards.html` v0.6.15 / V1.3 (independently toggled and combinable CPU bonuses: one star monster ATK +1, two stars AP +1, three stars turn-start draw +1, unified field-entry effects, permanent banishing, graveyard evolution and necromancer ATK boost, faith recovery to hand, free MAGIC at one life, hand/field/grave inspection during choices, field-exit ATK and golem counter resets, escape ritual returning both lane monsters with conditional draws, reserved damage-hit feedback, timed life-loss result log, persistent turn handoff summary, individual decks and graves, card catalog)
 - `games/auction.html` from `waiting_auction_v0.1_UI16.html`
 - `games/robots.html` v4.9 (shared player-count-plus-two ability offers, duplicate abilities with stacked effects and charges, final-result title return with retained settings)
 - `games/escape.html` from `waiting_escape_prototype_v0_20.html`
