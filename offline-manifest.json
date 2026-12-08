@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.08-cards-magic-draw-ap",
+  "version": "2026.12.08-game-descriptions",
   "generatedAt": "2026-12-08",
   "core": [
     "./",
@@ -16,7 +16,7 @@
       "id": "shapes",
       "title": "WAITING SHAPES",
       "type": "game",
-      "version": "v0.8.2 c1",
+      "version": "v0.8.2 c1 / 説明改訂2026-12-08",
       "url": "games/shapes.html",
       "files": [
         "games/shapes.html"
@@ -26,7 +26,7 @@
       "id": "dice",
       "title": "WAITING DICE",
       "type": "game",
-      "version": "v0.4.0",
+      "version": "v0.4.0 / 説明改訂2026-12-08",
       "url": "games/dice.html",
       "files": [
         "games/dice.html"
@@ -36,7 +36,7 @@
       "id": "cards",
       "title": "WAITING CARDS",
       "type": "game",
-      "version": "v0.6.18 v13",
+      "version": "v0.6.18 v13 / 説明改訂2026-12-08",
       "url": "games/cards.html",
       "files": [
         "games/cards.html"
@@ -46,7 +46,7 @@
       "id": "auction",
       "title": "WAITING AUCTION",
       "type": "game",
-      "version": "v0.1 UI-16",
+      "version": "v0.1 UI-16 / 説明改訂2026-12-08",
       "url": "games/auction.html",
       "files": [
         "games/auction.html"
@@ -56,7 +56,7 @@
       "id": "robots",
       "title": "WAITING ROBOTS",
       "type": "game",
-      "version": "v4.9",
+      "version": "v4.9 / 説明改訂2026-12-08",
       "url": "games/robots.html",
       "files": [
         "games/robots.html"
@@ -66,7 +66,7 @@
       "id": "escape",
       "title": "WAITING ESCAPE",
       "type": "game",
-      "version": "v0.20",
+      "version": "v0.20 / 説明改訂2026-12-08",
       "url": "games/escape.html",
       "files": [
         "games/escape.html"
@@ -76,7 +76,7 @@
       "id": "line",
       "title": "WAITING LINE",
       "type": "game",
-      "version": "v2.3.2",
+      "version": "v2.3.2 / 説明改訂2026-12-08",
       "url": "games/line.html",
       "files": [
         "games/line.html"
@@ -86,7 +86,7 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.06",
+      "version": "v1.06 / 説明改訂2026-12-08",
       "url": "games/helper.html",
       "files": [
         "games/helper.html"
@@ -96,7 +96,7 @@
       "id": "draw",
       "title": "WAITING DRAW",
       "type": "tool",
-      "version": "v0.2.5",
+      "version": "v0.2.5 / 説明改訂2026-12-08",
       "url": "games/draw.html",
       "files": [
         "games/draw.html"
@@ -106,7 +106,7 @@
       "id": "derby",
       "title": "WAITING DERBY",
       "type": "game",
-      "version": "v0.13",
+      "version": "v0.13 / 説明改訂2026-12-08",
       "url": "games/derby.html",
       "files": [
         "games/derby.html"
@@ -116,7 +116,7 @@
       "id": "memory-line",
       "title": "WAITING MEMORY LINE",
       "type": "game",
-      "version": "v0.5.1",
+      "version": "v0.5.1 / 説明改訂2026-12-08",
       "url": "games/memory-line.html",
       "files": [
         "games/memory-line.html"
@@ -126,7 +126,7 @@
       "id": "shift",
       "title": "WAITING SHIFT",
       "type": "game",
-      "version": "v0.11.0",
+      "version": "v0.11.0 / 説明改訂2026-12-08",
       "url": "games/shift.html",
       "files": [
         "games/shift.html"
@@ -136,7 +136,7 @@
       "id": "words",
       "title": "WAITING WORDS",
       "type": "tool",
-      "version": "v1.2",
+      "version": "v1.2 / 説明改訂2026-12-08",
       "url": "games/words.html",
       "files": [
         "games/words.html"

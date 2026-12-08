@@ -181,6 +181,14 @@ h1{font-size:20px;margin:0}.badge{padding:7px 10px;border-radius:999px;backgroun
 .scoreRow small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:3px}
 .wg-home{left:10px;right:auto}.app{padding-top:46px}
 </style>
+<style data-wg-rule-style>
+/* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
+#wgTextRulesButton{position:fixed;left:100px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
+#wgTextRules{box-sizing:border-box;width:min(94%,640px);max-height:86dvh;overflow:auto;border:1px solid #cfc8ba;border-radius:18px;padding:18px;background:#fffaf1;color:#202522;font:14px/1.7 system-ui,sans-serif;text-align:left;box-shadow:0 16px 60px #0005}
+#wgTextRules::backdrop{background:#0009}#wgTextRules .wgRulesHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;margin:-18px -18px 16px;padding:16px 18px;background:#fffaf1;border-bottom:1px solid #d7d0c2;z-index:1}
+#wgTextRules h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere;color:#202522}#wgTextRules .wgRulesClose{flex-shrink:0;width:auto;min-height:44px;border:1px solid #958b76;border-radius:10px;padding:8px 12px;background:#202522;color:#fffaf1;font:700 13px system-ui,sans-serif;cursor:pointer}
+#wgTextRules section+section{border-top:1px solid #ded7c9;padding-top:12px;margin-top:16px}#wgTextRules h3{margin:0 0 8px;font-size:16px;color:#233b50}#wgTextRules p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#343b37}
+</style>
 </head>
 <body>
 <a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a>
@@ -1029,6 +1037,32 @@ showScreen("titleScreen");
 })();
 </script>
 
+<script data-wg-rule-sections>
+(function(){
+ 'use strict';
+ const content={"name":"WAITING LINE","sections":[{"heading":"目的","text":"共有道路を4色のゴールにつなぎ、自分の色倍率に最も有利な到達順を作ることです。"},{"heading":"勝利条件","text":"3ラウンドの合計得点が高い方が勝利です。到達順の基礎点は2・3・5・−3点で、それぞれに各自の色倍率（×2・×1.5・×1・×0）を掛けて最終得点を算出します。"},{"heading":"進行手順","text":"2人で道路を共有し、中央から4色のゴールへ接続していきます。4隅または4壁の配置を選べます。\n交互に公開されている5枚のタイルから1枚を選び、中央につながる道路に最低1本接続するように配置します。\n回転Pを使ってタイルを90°回転させたり、ドラフトを入れ替えたりできます。\n到達順は基礎点に色倍率を掛けて計算。全色到達、または残りのゴールが到達不能になったらラウンド終了です。\nCPU戦もありますよ。"},{"heading":"攻略のポイント","text":"自分の色の倍率と到達順を計算しながら高倍率の色を3番目に、低倍率の色を4番目にできるよう狙うと良いですね。得点差と回転Pを意識しながらプレイしましょう。"}],"selectors":"#openRules"};
+ let dialog=null,previous=null,notifiedOpen=false;
+ function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
+ function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
+ function openRules(){
+  if(dialog?.open)return;
+  previous=document.activeElement;
+  if(!dialog){
+   dialog=document.createElement('dialog');dialog.id='wgTextRules';dialog.setAttribute('aria-labelledby','wgTextRulesTitle');
+   const header=document.createElement('div');header.className='wgRulesHeader';
+   const title=document.createElement('h2');title.id='wgTextRulesTitle';title.textContent=content.name+' のルール';
+   const close=document.createElement('button');close.type='button';close.className='wgRulesClose';close.textContent='閉じる';close.onclick=closeRules;header.append(title,close);dialog.append(header);
+   for(const item of content.sections){const section=document.createElement('section'),heading=document.createElement('h3'),text=document.createElement('p');heading.textContent=item.heading;text.textContent=item.text;section.append(heading,text);dialog.append(section)}
+   dialog.addEventListener('close',notifyClosed);dialog.addEventListener('cancel',event=>{event.preventDefault();closeRules()});
+   dialog.addEventListener('keydown',event=>event.stopPropagation());document.body.append(dialog);
+  }
+  dialog.showModal();dialog.scrollTop=0;notifiedOpen=true;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:true}}));dialog.querySelector('button').focus();
+ }
+ window.WGTextRules={open:openRules,get isOpen(){return !!dialog?.open}};
+ document.addEventListener('click',event=>{if(!content.selectors||!event.target.closest?.(content.selectors))return;event.preventDefault();event.stopImmediatePropagation();openRules()},true);
+ if(!content.selectors){const button=document.createElement('button');button.type='button';button.id='wgTextRulesButton';button.textContent='ルール';button.setAttribute('aria-haspopup','dialog');button.onclick=openRules;document.body.append(button)}
+})();
+</script>
 <script data-wg-home-confirm>
 (function(){
   let pending=null;
