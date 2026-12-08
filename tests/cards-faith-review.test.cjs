@@ -39,12 +39,12 @@ test('CPU faith recovers to hand even with full monster slots and spends no AP',
  putOnField(a,a.card(8,1),1,0);putOnField(a,a.card(2,1),1,1);await a.faithStartOption(1);
  assert.ok(a.state.players[1].hand.includes(c));assert.equal(a.state.actions,2);assert.equal(a.state.players[1].faithUsedTurn,a.state.turnNo);
 });
-test('MAGIC is free at one life for either effect, remains limited to two uses and preserves AP',async()=>{
+test('MAGIC is free at one life, limited to two uses and grants AP only for draw',async()=>{
  for(const mode of ['single','double'])for(const effect of ['destroy','draw']){
   const {api:a}=setup(mode);a.state.players[0].life=2;
   for(let i=0;i<3;i++){
    const enemy=a.card(8,1);putOnField(a,enemy,1);a.choices(effect,opts=>opts[0].value);a.pick({p:1,l:0,zone:'monster'});await a.useMagic();
-   assert.equal(a.state.players[0].life,1);assert.equal(a.state.players[0].magicUses,Math.min(i+1,2));assert.equal(a.state.actions,2);assert.equal(a.state.gameover,false);
+   assert.equal(a.state.players[0].life,1);assert.equal(a.state.players[0].magicUses,Math.min(i+1,2));assert.equal(a.state.actions,effect==='draw'?Math.min(4,3+i):2);assert.equal(a.state.gameover,false);
    if(effect==='destroy')assert.equal(a.graveFor(1).includes(enemy),i<2);
   }
  }
