@@ -987,6 +987,14 @@ body{padding-top:40px}
   @media(hover:hover){.counter-copy-select:hover{background:#6fd3ff0c}}
 
 </style>
+<style data-wg-rule-style>
+/* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
+#wgTextRulesButton{position:fixed;left:100px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
+#wgTextRules{box-sizing:border-box;width:min(94%,640px);max-height:86dvh;overflow:auto;border:1px solid #cfc8ba;border-radius:18px;padding:18px;background:#fffaf1;color:#202522;font:14px/1.7 system-ui,sans-serif;text-align:left;box-shadow:0 16px 60px #0005}
+#wgTextRules::backdrop{background:#0009}#wgTextRules .wgRulesHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;margin:-18px -18px 16px;padding:16px 18px;background:#fffaf1;border-bottom:1px solid #d7d0c2;z-index:1}
+#wgTextRules h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere;color:#202522}#wgTextRules .wgRulesClose{flex-shrink:0;width:auto;min-height:44px;border:1px solid #958b76;border-radius:10px;padding:8px 12px;background:#202522;color:#fffaf1;font:700 13px system-ui,sans-serif;cursor:pointer}
+#wgTextRules section+section{border-top:1px solid #ded7c9;padding-top:12px;margin-top:16px}#wgTextRules h3{margin:0 0 8px;font-size:16px;color:#233b50}#wgTextRules p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#343b37}
+</style>
 </head>
 <body>
 <a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a>
@@ -2902,6 +2910,32 @@ body{padding-top:40px}
   renderTimerList();
   renderTimerDisplay();
   renderCounters();
+})();
+</script>
+<script data-wg-rule-sections>
+(function(){
+ 'use strict';
+ const content={"name":"BOARD GAME HELPER","sections":[{"heading":"目的","text":"卓上ゲームの進行や数値管理を、1台の端末でスムーズに補助することです。プレイ中の集計負担を減らして、ゲームをより楽しむためのサポートツールですね。"},{"heading":"勝利条件","text":"（対象外：補助ツールのため勝利条件はありません）"},{"heading":"進行手順","text":"ダイスの追加・振り直し、スコアの設定とスコア表の管理、進行タイマーの設定と時間計測、各種カウント管理、電卓機能などが使えます。SCOREの初期プレイヤー名には、PLAYER NAMESの設定が反映されるので、スムーズに準備ができますよ。"},{"heading":"攻略のポイント","text":"ダイス・スコア・タイマー・カウンターを用途別に使い、プレイ中の集計負担を減らすのがポイントです。こんなツールが欲しかったです。"}],"selectors":""};
+ let dialog=null,previous=null,notifiedOpen=false;
+ function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
+ function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
+ function openRules(){
+  if(dialog?.open)return;
+  previous=document.activeElement;
+  if(!dialog){
+   dialog=document.createElement('dialog');dialog.id='wgTextRules';dialog.setAttribute('aria-labelledby','wgTextRulesTitle');
+   const header=document.createElement('div');header.className='wgRulesHeader';
+   const title=document.createElement('h2');title.id='wgTextRulesTitle';title.textContent=content.name+' のルール';
+   const close=document.createElement('button');close.type='button';close.className='wgRulesClose';close.textContent='閉じる';close.onclick=closeRules;header.append(title,close);dialog.append(header);
+   for(const item of content.sections){const section=document.createElement('section'),heading=document.createElement('h3'),text=document.createElement('p');heading.textContent=item.heading;text.textContent=item.text;section.append(heading,text);dialog.append(section)}
+   dialog.addEventListener('close',notifyClosed);dialog.addEventListener('cancel',event=>{event.preventDefault();closeRules()});
+   dialog.addEventListener('keydown',event=>event.stopPropagation());document.body.append(dialog);
+  }
+  dialog.showModal();dialog.scrollTop=0;notifiedOpen=true;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:true}}));dialog.querySelector('button').focus();
+ }
+ window.WGTextRules={open:openRules,get isOpen(){return !!dialog?.open}};
+ document.addEventListener('click',event=>{if(!content.selectors||!event.target.closest?.(content.selectors))return;event.preventDefault();event.stopImmediatePropagation();openRules()},true);
+ if(!content.selectors){const button=document.createElement('button');button.type='button';button.id='wgTextRulesButton';button.textContent='ルール';button.setAttribute('aria-haspopup','dialog');button.onclick=openRules;document.body.append(button)}
 })();
 </script>
 <script data-wg-home-confirm>

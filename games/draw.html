@@ -20,7 +20,15 @@ header{flex:0 0 auto;flex-wrap:nowrap;padding:5px 8px;min-height:43px}header str
 .backup-json-text{width:100%;min-height:130px;max-height:34vh;resize:vertical;user-select:text;-webkit-user-select:text;font:12px/1.45 ui-monospace,monospace;background:#0b1525;color:#e7f0ff;border:1px solid #657c99;border-radius:8px;padding:9px}.backup-json-text::placeholder{color:#aebcd0}
 .wg-home{display:block;background:#26354b;color:#eef4ff;border:1px solid #40516b;border-radius:9px;padding:11px;text-decoration:none;min-height:42px}
 header{padding-top:46px}
-</style></head><body><header><button id="mainMenuBtn" title="メインメニュー（左端からスワイプ）">☰</button><strong>🎨 Waiting Draw　<span id="notebookTitle"></span></strong><button id="undoBtn" title="戻る">↶</button><button id="redoBtn" title="進む">↷</button><button id="subMenuBtn" title="ツール（右端からスワイプ）">☷</button></header>
+</style><style data-wg-rule-style>
+/* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
+#wgTextRulesButton{position:fixed;left:100px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
+#wgTextRules{box-sizing:border-box;width:min(94%,640px);max-height:86dvh;overflow:auto;border:1px solid #cfc8ba;border-radius:18px;padding:18px;background:#fffaf1;color:#202522;font:14px/1.7 system-ui,sans-serif;text-align:left;box-shadow:0 16px 60px #0005}
+#wgTextRules::backdrop{background:#0009}#wgTextRules .wgRulesHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;margin:-18px -18px 16px;padding:16px 18px;background:#fffaf1;border-bottom:1px solid #d7d0c2;z-index:1}
+#wgTextRules h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere;color:#202522}#wgTextRules .wgRulesClose{flex-shrink:0;width:auto;min-height:44px;border:1px solid #958b76;border-radius:10px;padding:8px 12px;background:#202522;color:#fffaf1;font:700 13px system-ui,sans-serif;cursor:pointer}
+#wgTextRules section+section{border-top:1px solid #ded7c9;padding-top:12px;margin-top:16px}#wgTextRules h3{margin:0 0 8px;font-size:16px;color:#233b50}#wgTextRules p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#343b37}
+</style>
+</head><body><header><button id="mainMenuBtn" title="メインメニュー（左端からスワイプ）">☰</button><strong>🎨 Waiting Draw　<span id="notebookTitle"></span></strong><button id="undoBtn" title="戻る">↶</button><button id="redoBtn" title="進む">↷</button><button id="subMenuBtn" title="ツール（右端からスワイプ）">☷</button></header>
 <div id="toolRow"><div id="fixedSelect"><button data-tool="select">選択</button></div><div id="toolbar"><button data-tool="pen" class="active">✏️ ペン</button><button data-tool="eraser">消しゴム</button><select id="shapeTool" title="図形"><option value="">▱ 図形</option><option value="line">直線</option><option value="rect">四角</option><option value="roundrect">角丸</option><option value="ellipse">円・楕円</option><option value="triangle">三角</option><option value="arrow">矢印</option></select><button data-tool="text">文字</button><label>色 <input id="color" type="color" value="#2563eb"></label><label>太さ <input id="width" type="range" min="1" max="30" value="4"><span id="widthLabel">4</span></label><span id="brushPreview" title="ペン・消しゴムのサイズプレビュー"><svg viewBox="0 0 34 34"><circle id="brushPreviewCircle" cx="17" cy="17" r="4" fill="#2563eb" fill-opacity=".35" stroke="#2563eb" stroke-width="1.4"/></svg></span><button id="copyBtn">コピー</button><button id="cutBtn">切取</button><button id="pasteBtn">貼付</button><button id="deleteBtn">削除</button><button id="groupBtn">グループ</button><button id="ungroupBtn">グループ解除</button><button id="editBtn">編集</button><button id="imageBtn">🖼️ 画像</button><label>透明度 <input id="opacity" type="range" min="0" max="100" value="100"><span id="opacityLabel">100%</span></label></div></div>
 <div id="drawerShade"></div>
 <aside class="drawer left" id="mainDrawer" aria-label="メインメニュー"><div class="drawerHead">📚 メインメニュー <button id="closeMain">✕</button></div><div class="drawerContent" id="mainDrawerContent"><a class="wg-home" href="../index.html">← GAMESへ戻る</a></div></aside>
@@ -332,7 +340,33 @@ document.querySelector('.wg-home').addEventListener('click',async e=>{
 });
 try{const d=window.WaitingDrawDiagnostics();if(d.tests.some(x=>x.startsWith('FAIL'))||d.missingControls.length)console.error('Waiting Draw diagnostics:',d)}catch(e){console.error('Diagnostics failed',e)}
 (async()=>{try{await openDB();const saved=await dbGet();if(saved?.notes?.length){safeLibrary(saved)}if(saved?.notes?.length){notes=saved.notes;activeId=notes.some(n=>n.id===saved.activeId)?saved.activeId:notes[0].id}else{notes=[note('マイノート')];activeId=notes[0].id;await save()}}catch(e){notes=[note('マイノート')];activeId=notes[0].id;db=null;alert('保存データを読み込めませんでした。既存データは上書きしません。JSONバックアップをご利用ください。\n'+e.message)}resetHistory();setTool('pen');fit()})();
-})();</script><script data-wg-home-confirm>
+})();</script><script data-wg-rule-sections>
+(function(){
+ 'use strict';
+ const content={"name":"WAITING DRAW","sections":[{"heading":"目的","text":"作戦やアイデアを、手書き・図形・文字・画像で自由に整理することです。ゲームの作戦会議にも、普段のメモ書きにも使えますね。"},{"heading":"勝利条件","text":"（対象外：補助ツールのため勝利条件はありません）"},{"heading":"進行手順","text":"手書きで自由に描いたり、図形や文字を配置したり、画像を貼り付けたりできます。ノートとページは自動保存されるので、途中で消える心配はありません。JSONでバックアップ・復元もできるので、大切なデータはしっかり保管できます。左上のメニューからGAMESへ戻れるので、ゲームとの行き来もスムーズですよ。"},{"heading":"攻略のポイント","text":"ノートとページを用途別に分け、重要なデータはJSONでバックアップしておくと安心です。"}],"selectors":""};
+ let dialog=null,previous=null,notifiedOpen=false;
+ function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
+ function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
+ function openRules(){
+  if(dialog?.open)return;
+  previous=document.activeElement;
+  if(!dialog){
+   dialog=document.createElement('dialog');dialog.id='wgTextRules';dialog.setAttribute('aria-labelledby','wgTextRulesTitle');
+   const header=document.createElement('div');header.className='wgRulesHeader';
+   const title=document.createElement('h2');title.id='wgTextRulesTitle';title.textContent=content.name+' のルール';
+   const close=document.createElement('button');close.type='button';close.className='wgRulesClose';close.textContent='閉じる';close.onclick=closeRules;header.append(title,close);dialog.append(header);
+   for(const item of content.sections){const section=document.createElement('section'),heading=document.createElement('h3'),text=document.createElement('p');heading.textContent=item.heading;text.textContent=item.text;section.append(heading,text);dialog.append(section)}
+   dialog.addEventListener('close',notifyClosed);dialog.addEventListener('cancel',event=>{event.preventDefault();closeRules()});
+   dialog.addEventListener('keydown',event=>event.stopPropagation());document.body.append(dialog);
+  }
+  dialog.showModal();dialog.scrollTop=0;notifiedOpen=true;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:true}}));dialog.querySelector('button').focus();
+ }
+ window.WGTextRules={open:openRules,get isOpen(){return !!dialog?.open}};
+ document.addEventListener('click',event=>{if(!content.selectors||!event.target.closest?.(content.selectors))return;event.preventDefault();event.stopImmediatePropagation();openRules()},true);
+ if(!content.selectors){const button=document.createElement('button');button.type='button';button.id='wgTextRulesButton';button.textContent='ルール';button.setAttribute('aria-haspopup','dialog');button.onclick=openRules;document.body.append(button)}
+})();
+</script>
+<script data-wg-home-confirm>
 (function(){
   let pending=null;
   window.wgConfirmHome=function(message){
