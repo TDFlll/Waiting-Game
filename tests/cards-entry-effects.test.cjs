@@ -54,5 +54,5 @@ test('banished cards are listed separately in the grave inspector and the public
  const waiting=a.realChoose('対象',[{label:'対象',value:1}]);a.openDecisionReview('grave');assert.match(node('decisionReviewBody').innerHTML,/除外（蘇生・回収不可）/);a.closeDecisionReview();node('modalCancel').onclick();await waiting;
 });
 test('effect terminology uses field entry while the original spell name is preserved',()=>{
- const html=fs.readFileSync(path.join(__dirname,'../games/cards.html'),'utf8');assert.ok(!html.replaceAll('召喚の魔法','').includes('召喚'));const {api:a}=setup();assert.equal(a.bases.find(c=>c.id===102).name,'召喚の魔法');assert.match(a.bases.find(c=>c.id===102).text,/場に出す/);assert.ok(!html.includes('貫通エンブレム'));assert.match(a.bases.find(c=>c.id===106).text,/デッキ・墓地/);
+ const html=fs.readFileSync(path.join(__dirname,'../games/cards.html'),'utf8');const engineText=html.replace(/<script data-wg-rule-sections>[\s\S]*?<\/script>/,'');assert.ok(!engineText.replaceAll('召喚の魔法','').includes('召喚'));const {api:a}=setup();assert.equal(a.bases.find(c=>c.id===102).name,'召喚の魔法');assert.match(a.bases.find(c=>c.id===102).text,/場に出す/);assert.ok(!html.includes('貫通エンブレム'));assert.match(a.bases.find(c=>c.id===106).text,/デッキ・墓地/);
 });

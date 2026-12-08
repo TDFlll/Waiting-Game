@@ -142,6 +142,14 @@
 .btn.secondary{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:none}.btn:disabled{opacity:.45;cursor:default;box-shadow:none}.option-heading{font-size:22px;margin:22px 0 12px}.cheat-toggle{display:flex;gap:12px;margin:14px 0 20px}.cheat-toggle button{flex:1;min-height:52px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:900;font-size:20px}.cheat-toggle button[aria-pressed="true"]{border-color:var(--p1);background:var(--p1);color:#fff}.cheat-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}.cheat-face{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:12px 4px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}.cheat-face[aria-pressed="true"]{border-color:var(--p1);background:#e5f3ec;box-shadow:0 0 0 2px var(--p1)}.cheat-face b{font-size:20px}.cheat-face .die{width:52px;height:52px}
 
 </style>
+<style data-wg-rule-style>
+/* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
+#wgTextRulesButton{position:fixed;left:100px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
+#wgTextRules{box-sizing:border-box;width:min(94%,640px);max-height:86dvh;overflow:auto;border:1px solid #cfc8ba;border-radius:18px;padding:18px;background:#fffaf1;color:#202522;font:14px/1.7 system-ui,sans-serif;text-align:left;box-shadow:0 16px 60px #0005}
+#wgTextRules::backdrop{background:#0009}#wgTextRules .wgRulesHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;margin:-18px -18px 16px;padding:16px 18px;background:#fffaf1;border-bottom:1px solid #d7d0c2;z-index:1}
+#wgTextRules h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere;color:#202522}#wgTextRules .wgRulesClose{flex-shrink:0;width:auto;min-height:44px;border:1px solid #958b76;border-radius:10px;padding:8px 12px;background:#202522;color:#fffaf1;font:700 13px system-ui,sans-serif;cursor:pointer}
+#wgTextRules section+section{border-top:1px solid #ded7c9;padding-top:12px;margin-top:16px}#wgTextRules h3{margin:0 0 8px;font-size:16px;color:#233b50}#wgTextRules p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#343b37}
+</style>
 </head>
 <body>
 <a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a>
@@ -269,6 +277,32 @@
 })();
 </script>
 
+<script data-wg-rule-sections>
+(function(){
+ 'use strict';
+ const content={"name":"WAITING DICE","sections":[{"heading":"目的","text":"ダイスの実際の合計と相手の宣言を読み合い、先に3ポイントを獲得することです。相手の心理を推測して、賢くポイントを稼ぎましょう。"},{"heading":"勝利条件","text":"3ポイント先取したプレイヤーが勝者です。DOUBTで相手の嘘を見抜くか、CHALLENGEで相手より大きい実合計を示すとポイントがもらえます。\nただし、CHALLENGEで同点だった場合は、仕掛けた側の負けになってしまうので注意してくださいね。"},{"heading":"進行手順","text":"お互いにダイスを振り、宣言を行います。先攻の1投目→後攻の1投目→先攻の2投目までは、順番に進行します。\n自分の番では、CALLでサイコロを1個追加して続行するか、DOUBTで相手の直前の宣言と現在の実合計を比較するか、CHALLENGEで双方の実合計を比較するかを選べます。\nピンゾロ設定では、3個すべてが1の目なら合計が20になる特別ルールがあります。\nCHEATオプションをONにすると、1試合に1回だけROLLの代わりに出目を選べるので、絶体絶命の時の切り札として使えますよ。"},{"heading":"攻略のポイント","text":"相手のダイスの個数から可能な合計を推測することが重要です。正直な宣言とブラフを混ぜて、ピンゾロの設定も考慮しながらプレイすると勝率が上がりますよ。"}],"selectors":"#rulesBtn"};
+ let dialog=null,previous=null,notifiedOpen=false;
+ function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
+ function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
+ function openRules(){
+  if(dialog?.open)return;
+  previous=document.activeElement;
+  if(!dialog){
+   dialog=document.createElement('dialog');dialog.id='wgTextRules';dialog.setAttribute('aria-labelledby','wgTextRulesTitle');
+   const header=document.createElement('div');header.className='wgRulesHeader';
+   const title=document.createElement('h2');title.id='wgTextRulesTitle';title.textContent=content.name+' のルール';
+   const close=document.createElement('button');close.type='button';close.className='wgRulesClose';close.textContent='閉じる';close.onclick=closeRules;header.append(title,close);dialog.append(header);
+   for(const item of content.sections){const section=document.createElement('section'),heading=document.createElement('h3'),text=document.createElement('p');heading.textContent=item.heading;text.textContent=item.text;section.append(heading,text);dialog.append(section)}
+   dialog.addEventListener('close',notifyClosed);dialog.addEventListener('cancel',event=>{event.preventDefault();closeRules()});
+   dialog.addEventListener('keydown',event=>event.stopPropagation());document.body.append(dialog);
+  }
+  dialog.showModal();dialog.scrollTop=0;notifiedOpen=true;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:true}}));dialog.querySelector('button').focus();
+ }
+ window.WGTextRules={open:openRules,get isOpen(){return !!dialog?.open}};
+ document.addEventListener('click',event=>{if(!content.selectors||!event.target.closest?.(content.selectors))return;event.preventDefault();event.stopImmediatePropagation();openRules()},true);
+ if(!content.selectors){const button=document.createElement('button');button.type='button';button.id='wgTextRulesButton';button.textContent='ルール';button.setAttribute('aria-haspopup','dialog');button.onclick=openRules;document.body.append(button)}
+})();
+</script>
 <script data-wg-home-confirm>
 (function(){
   let pending=null;
