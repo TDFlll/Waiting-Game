@@ -5,9 +5,9 @@ const {game,putOnField,emptyHands}=require('./cards-harness.cjs');
 
 test('single mode retains one shared 24-card deck and guaranteed monster opening hands',()=>{
  const {api,all}=game('single');assert.equal(all().length,24);assert.equal(api.deckFor(0),api.deckFor(1));
- assert.equal(api.deckFor(0).length,16);assert.equal(api.state.decks,null);
- api.state.players.forEach(p=>{assert.equal(p.hand.length,4);assert.ok(p.hand.some(c=>c.kind==='monster'))});
- api.draw(1);assert.equal(api.deckFor(0).length,15);
+ assert.equal(api.deckFor(0).length,14);assert.equal(api.state.decks,null);
+ api.state.players.forEach(p=>{assert.equal(p.hand.length,5);assert.ok(p.hand.some(c=>c.kind==='monster'))});
+ api.draw(1);assert.equal(api.deckFor(0).length,13);
 });
 
 test('double mode has two independent identical compositions with globally unique card instances',()=>{
@@ -19,7 +19,7 @@ test('double mode has two independent identical compositions with globally uniqu
    const own=[...api.deckFor(p),...api.state.players[p].hand];
    assert.equal(own.length,24);assert.equal(new Set(own.map(c=>c.id)).size,24);
    assert.ok(own.every(c=>c.originalDeck===p));assert.ok(api.state.players[p].hand.some(c=>c.kind==='monster'));
-   assert.equal(api.deckFor(p).length,20);
+   assert.equal(api.deckFor(p).length,19);
   }
  }
 });
@@ -27,32 +27,41 @@ test('double mode has two independent identical compositions with globally uniqu
 test('title buttons select modes and game rendering shows both deck counts',()=>{
  const {api,node}=game('single');node('doubleDeckBtn').onclick();
  assert.equal(node('doubleDeckBtn').classList.contains('on'),true);assert.match(node('deckModeHelp').textContent,/墓地もプレイヤーごと/);
- api.init('double');api.realRender();assert.match(node('deckText').textContent,/P1:20.*P2:20/);
+ api.init('double');api.realRender();assert.match(node('deckText').textContent,/P1:19.*P2:19/);
  node('singleDeckBtn').onclick();assert.equal(node('singleDeckBtn').classList.contains('on'),true);
 });
 
 test('drawing from an exhausted deck never borrows the opponent deck',()=>{
  const {api}=game();api.deckFor(0).length=0;
- assert.equal(api.draw(0,3),0);assert.equal(api.deckFor(1).length,20);
- assert.equal(api.draw(1,2),2);assert.equal(api.deckFor(1).length,18);
+ assert.equal(api.draw(0,3),0);assert.equal(api.deckFor(1).length,19);
+ assert.equal(api.draw(1,2),2);assert.equal(api.deckFor(1).length,17);
 });
 
 test('opening turn draw setting works with the current player deck',async()=>{
  const {api}=game();api.state.starter=1;await api.startTurn(1,true);
- assert.equal(api.deckFor(1).length,19);assert.equal(api.deckFor(0).length,20);
+ assert.equal(api.deckFor(1).length,18);assert.equal(api.deckFor(0).length,19);
+});
+
+test('five-card opening hands combine with turn draw settings and the optional CPU extra draw',async()=>{
+ for(const mode of ['single','double'])for(const draw of [false,true])for(const cpuDraw of [false,true]){
+  const {api}=game(mode);api.setCpu({draw:cpuDraw});api.setOpening(1,draw);api.state.starter=1;
+  assert.equal(api.state.players[0].hand.length,5);assert.equal(api.state.players[1].hand.length,5);
+  assert.ok(api.state.players[0].hand.some(c=>c.kind==='monster'));assert.ok(api.state.players[1].hand.some(c=>c.kind==='monster'));
+  await api.startTurn(1,true);assert.equal(api.state.players[1].hand.length,5+(draw?1:0)+(cpuDraw?1:0));assert.equal(api.state.players[0].hand.length,5);
+ }
 });
 
 test('hand limit returns even an opponent-origin card to the hand holder deck',async()=>{
  const {api}=game();const c=api.state.players[1].hand.pop();api.state.players[0].hand.push(c);
- api.draw(0,1);assert.equal(api.state.players[0].hand.length,6);api.choices(c.uid);
- await api.handLimit(0);assert.equal(api.deckFor(0)[0],c);assert.equal(api.deckFor(1).length,20);
+ assert.equal(api.state.players[0].hand.length,6);api.choices(c.uid);
+ await api.handLimit(0);assert.equal(api.deckFor(0)[0],c);assert.equal(api.deckFor(1).length,19);
 });
 
 test('swap pot redraws only from its player deck and preserves every card',async()=>{
  for(const mode of ['single','double']){
   const {api,all}=game(mode);const before=all().map(c=>c.uid).sort((a,b)=>a-b);
   const opponentDeck=api.deckFor(1).map(c=>c.uid).join(',');
-  await api.swapPotEffect(0);assert.equal(api.state.players[0].hand.length,4);
+  await api.swapPotEffect(0);assert.equal(api.state.players[0].hand.length,5);
   assert.deepEqual(all().map(c=>c.uid).sort((a,b)=>a-b),before);
   if(mode==='double')assert.equal(api.deckFor(1).map(c=>c.uid).join(','),opponentDeck);
  }
@@ -88,7 +97,7 @@ test('snapshot returns a newly summoned card to the correct original deck locati
 test('MAGIC draws and returns only through the current player deck',async()=>{
  const {api}=game();api.state.turn=1;api.state.actions=2;
  api.choices('draw');await api.useMagic();assert.equal(api.state.players[1].magicUses,1);
- assert.equal(api.deckFor(1).length,19);assert.equal(api.deckFor(0).length,20);
+ assert.equal(api.deckFor(1).length,18);assert.equal(api.deckFor(0).length,19);
 });
 
 test('individual graves hold each copy and summoning tracks emblems and hatred per UID',async()=>{
