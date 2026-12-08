@@ -33,6 +33,10 @@ jobs:
         with:
           path: .
 
+      # Artifact upload can finish before the Pages metadata endpoint sees it.
+      - name: Wait for artifact availability
+        run: sleep 15
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
