@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),entries=JSON.parse(fs.readFileSync(path.join(root,'content/game-descriptions.json'),'utf8'));
 const decode=s=>s.replace(/&#10;/g,'\n').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-test('all fourteen TOP descriptions and info dialogs preserve the edited text and line breaks',()=>{
- const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),cards=[...html.matchAll(/<article class="game-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(entries.length,14);
+test('all fifteen TOP descriptions and info dialogs preserve the edited text and line breaks',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),cards=[...html.matchAll(/<article class="game-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(entries.length,15);
  for(const e of entries){const card=cards.find(h=>h.includes('data-url="games/'+e.id+'.html"'));assert.ok(card,e.id);assert.equal(decode(card.match(/<div class="desc">([\s\S]*?)<\/div>/)[1].replace(/<br>/g,'\n')),e.overview);assert.equal(decode(card.match(/data-info="([^"]*)"/)[1]),e.name+'|'+e.summary)}
 });
 test('every standalone game embeds four matching rule sections without an external rules dependency',()=>{

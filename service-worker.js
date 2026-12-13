@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.12.13-aquarium-v1-4";
+const SW_VERSION = "2026.12.13-toybox";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [

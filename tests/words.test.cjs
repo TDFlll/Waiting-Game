@@ -30,5 +30,5 @@ test('each expanded category supplies exactly 50 different topics before exhaust
 });
 test('Words is registered as a standalone offline tool and launcher card with common navigation',()=>{
  const root=path.join(__dirname,'..'),m=JSON.parse(fs.readFileSync(path.join(root,'offline-manifest.json'),'utf8')),entry=m.items.find(x=>x.id==='words');assert.equal(entry.type,'tool');assert.equal(entry.url,'games/words.html');assert.deepEqual(entry.files,['games/words.html']);
- const index=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(index,/data-url="games\/words.html"/);assert.match(index,/>14 items</);assert.match(html,/class="wg-home"/);assert.match(html,/data-wg-home-confirm/);assert.match(html,/data-wg-display/);assert.doesNotMatch(html,/<script[^>]+src=/);
+ const index=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.match(index,/data-url="games\/words.html"/);assert.match(index,/>15 items</);assert.match(html,/class="wg-home"/);assert.match(html,/data-wg-home-confirm/);assert.match(html,/data-wg-display/);assert.doesNotMatch(html,/<script[^>]+src=/);
 });
