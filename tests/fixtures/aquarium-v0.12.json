@@ -1,0 +1,199 @@
+{
+  "format": "waiting-aquarium",
+  "schema": 1,
+  "savedAt": "2026-12-13T00:00:00.000Z",
+  "settings": {
+    "speed": 2,
+    "background": "deep",
+    "currentLevel": 1,
+    "currentDir": -1,
+    "lightMode": "warm",
+    "bubblesOn": true,
+    "bubbleX": 440.00333985140657,
+    "fpsEnabled": false,
+    "photoMode": false,
+    "paused": false
+  },
+  "sandType": "natural",
+  "originals": [
+    {
+      "id": 1,
+      "base": "hermit",
+      "parts": {
+        "body": 3,
+        "tail": 2,
+        "dorsal": 1,
+        "pectoral": 3
+      },
+      "addons": [
+        {
+          "source": "neon",
+          "kind": "fin",
+          "scale": 1
+        },
+        {
+          "source": "gourami",
+          "kind": "fin",
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "terrain": {
+    "a": 2,
+    "b": 1.6,
+    "p": 0,
+    "q": 0,
+    "base": 239
+  },
+  "decor": [
+    {
+      "id": 1,
+      "type": "grass",
+      "multiplier": 2,
+      "x": 433.0090293943017,
+      "flip": -1,
+      "phase": 2.3844391283433573
+    },
+    {
+      "id": 2,
+      "type": "leaf",
+      "multiplier": 3,
+      "x": 62.49125525436871,
+      "flip": 1,
+      "phase": 5.6703679743217394
+    },
+    {
+      "id": 3,
+      "type": "redplant",
+      "multiplier": 3,
+      "x": 217.59029508418465,
+      "flip": -1,
+      "phase": 3.408740671785821
+    },
+    {
+      "id": 4,
+      "type": "stone",
+      "multiplier": 3,
+      "x": 129.5679255701142,
+      "flip": -1,
+      "phase": 1.5081782686001644
+    },
+    {
+      "id": 5,
+      "type": "wood",
+      "multiplier": 2,
+      "x": 322.17825425471324,
+      "flip": 1,
+      "phase": 6.056695447691777
+    },
+    {
+      "id": 6,
+      "type": "cave",
+      "multiplier": 1,
+      "x": 384.27079692330426,
+      "flip": 1,
+      "phase": 1.3813541721468028
+    }
+  ],
+  "fish": [
+    {
+      "id": 1,
+      "type": "goldfish",
+      "parts": {
+        "body": 1,
+        "tail": 1,
+        "dorsal": 1,
+        "pectoral": 1
+      },
+      "x": 245.89103973624856,
+      "y": 115.09973475815474,
+      "dir": 1,
+      "lane": 1,
+      "size": 1,
+      "depth": 0.9338397919942841,
+      "cruise": 1.08647308679131,
+      "phase": 5.9014994631002695
+    },
+    {
+      "id": 2,
+      "type": "cray",
+      "parts": {
+        "body": 1,
+        "tail": 3,
+        "dorsal": 4,
+        "pectoral": 2
+      },
+      "x": 130.36883902649677,
+      "y": 228.177862080301,
+      "dir": -1,
+      "lane": 0,
+      "size": 0.922194369371211,
+      "depth": 1,
+      "cruise": 1.0633167948464672,
+      "phase": 6.060969353363748
+    },
+    {
+      "id": 3,
+      "type": "moon",
+      "parts": {
+        "body": 1,
+        "tail": 4,
+        "dorsal": 2,
+        "pectoral": 2
+      },
+      "x": 176.32744266425604,
+      "y": 85.51192111513659,
+      "dir": -1,
+      "lane": 0,
+      "size": 0.9637766329523347,
+      "depth": 0.9822328168874751,
+      "cruise": 0.9704631170022902,
+      "phase": 3.9827062848452037,
+      "jellyAngle": -2.157431146181624
+    },
+    {
+      "id": 4,
+      "type": "hermit",
+      "parts": {
+        "body": 3,
+        "tail": 2,
+        "dorsal": 1,
+        "pectoral": 3
+      },
+      "x": 348.3403465124674,
+      "y": 218.8136061458888,
+      "dir": 1,
+      "lane": 0,
+      "size": 1,
+      "depth": 1,
+      "cruise": 1.0556231554083828,
+      "phase": 5.583138370876429,
+      "original": {
+        "id": 1,
+        "base": "hermit",
+        "parts": {
+          "body": 3,
+          "tail": 2,
+          "dorsal": 1,
+          "pectoral": 3
+        },
+        "addons": [
+          {
+            "source": "neon",
+            "kind": "fin",
+            "scale": 1
+          },
+          {
+            "source": "gourami",
+            "kind": "fin",
+            "scale": 1
+          }
+        ]
+      }
+    }
+  ],
+  "nextId": 5,
+  "decorId": 7,
+  "eatenCount": 0
+}

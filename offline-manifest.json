@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.13-aquarium",
+  "version": "2026.12.13-aquarium-v1-4",
   "generatedAt": "2026-12-13",
   "core": [
     "./",
@@ -146,7 +146,7 @@
       "id": "aquarium",
       "title": "Waiting Aquarium",
       "type": "game",
-      "version": "v0.12 / 説明改訂2026-12-13",
+      "version": "v1.4 / 説明改訂2026-12-13",
       "url": "games/aquarium.html",
       "files": [
         "games/aquarium.html"

@@ -3,17 +3,27 @@ const {chromium}=require(process.env.WG_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../..'),mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){res.writeHead(404);return res.end()}res.setHeader('Content-Type',(mime[path.extname(file)]||'text/plain')+'; charset=utf-8');res.end(fs.readFileSync(file))});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({channel:'msedge',headless:true});try{
- const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});const page=await context.newPage();page.on('pageerror',e=>console.error('PAGEERROR',e.message));await page.goto(url+'/games/aquarium.html');await page.waitForTimeout(500);
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url+'/games/aquarium.html');await page.waitForTimeout(500);
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('waiting-aquarium.tank.v1')));
  const click=s=>page.locator(s).click();const confirm=async(s,yes)=>{page.once('dialog',d=>yes?d.accept():d.dismiss());await click(s)};
+ // A real v0.12 export covers legacy fish, an original creature, all six old decorations and nondefault settings.
+ const legacy=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/aquarium-v0.12.json'),'utf8'));
+ await page.addInitScript(d=>{if(!sessionStorage.getItem('legacySeeded')){localStorage.setItem('waiting-aquarium.tank.v1',JSON.stringify(d));sessionStorage.setItem('legacySeeded','1')}},legacy);await page.reload();let migrated=await saved();
+ assert.deepEqual(migrated.fish.map(f=>({id:f.id,type:f.type,parts:f.parts,original:f.original})),legacy.fish.map(f=>({id:f.id,type:f.type,parts:f.parts,original:f.original})));
+ assert.deepEqual(migrated.originals,legacy.originals);assert.deepEqual(migrated.decor.map(o=>[o.id,o.type,o.multiplier]),legacy.decor.map(o=>[o.id,o.type,o.multiplier]));
+ for(const k of ['speed','background','currentDir','lightMode'])assert.equal(migrated.settings[k],legacy.settings[k]);
+ assert.equal(migrated.settings.density,'normal');assert.equal(migrated.settings.rareEnabled,true);assert(migrated.fish.every(f=>Number.isInteger(f.personality)));assert(migrated.decor.every(o=>Number.isFinite(o.z)&&o.sizeBoost===1));
+ await page.reload();assert.deepEqual((await saved()).decor,migrated.decor);
+ await click('#tab-settings');await confirm('#resetTank',true);await page.reload();
  assert.equal((await saved()).fish.length,1);
  for(const [tab,n]of [['fishTab',12],['crustTab',10],['otherTab',6]]){await click('#'+tab);assert.equal(await page.locator('[data-creature]').count(),n);for(const b of await page.locator('[data-creature]').all())await b.click()}
  assert.equal((await saved()).fish.length,29);await click('[data-creature="snail"]');assert.equal((await saved()).fish.length,30);assert(await page.locator('[data-creature="snail"]').isDisabled());
  await page.reload();assert.equal((await saved()).fish.length,30);
  await page.selectOption('#fishSelect','1');await click('#remove');assert.equal((await saved()).fish.length,29);
  await click('#originalTab');await click('#originalBirth');await click('#originalRegister');await click('[data-original-add]');await click('#tab-settings');await click('#saveNow');let state=await saved();assert.equal(state.originals.length,1);assert.equal(state.fish.length,30);
- await click('#tab-water');for(const b of await page.locator('[data-sand]').all())await b.click();for(let i=0;i<24;i++)await page.locator('[data-decor]').nth(i%6).click();assert.equal((await saved()).decor.length,24);assert(await page.locator('[data-decor]').first().isDisabled());
+ await click('#tab-water');assert.equal(await page.locator('[data-decor]').count(),18);for(const category of ['plant','nature','structure']){await page.selectOption('#decorFilter',category);assert.equal(await page.locator('[data-decor]:visible').count(),6)}await page.selectOption('#decorFilter','all');
+ for(const b of await page.locator('[data-sand]').all())await b.click();for(let i=0;i<24;i++)await page.locator('[data-decor]').nth(i%18).click();assert.equal((await saved()).decor.length,24);assert(await page.locator('[data-decor]').first().isDisabled());
+ await click('#tab-settings');await click('[data-density="spacious"]');await click('#rareToggle');await page.reload();assert.equal((await saved()).settings.density,'spacious');assert.equal((await saved()).settings.rareEnabled,false);assert.equal((await saved()).decor.length,24);
  await click('#tab-watch');await click('#observe');assert(await page.locator('#exitObserve').isVisible());assert(await page.locator('.main-tabs').isHidden());await click('#exitObserve');assert(await page.locator('.main-tabs').isVisible());await click('#pause');
  await click('#wgTextRulesButton');assert.equal(await page.locator('#wgTextRules h3').count(),4);await page.locator('#wgTextRules .wgRulesClose').click();
  await click('a.wg-home');await page.getByRole('button',{name:'NO',exact:true}).click();assert(page.url().endsWith('aquarium.html'));
@@ -27,6 +37,6 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>WGDisplay.set({mode:'manual',percent:100}));await click('#tab-living');
  // Save the bundle with the real Service Worker, then navigate and play offline.
  await page.goto(url+'/');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await page.waitForFunction(()=>navigator.serviceWorker.controller);await page.evaluate(async()=>{const c=await caches.open('aquarium-browser-check');await c.add('games/aquarium.html')});await context.setOffline(true);await page.goto(url+'/games/aquarium.html');await click('[data-creature="medaka"]');assert.equal((await saved()).fish.length,2);await context.setOffline(false);
- assert.deepEqual(errors,[]);console.log('PASS: all 28 species; 30-fish/24-decor caps; originals; observe; rules; home NO; JSON export/import/invalid; clear/reset confirmations; empty reload; photo fallback; six viewports/scales; offline play.');
+ assert.deepEqual(errors,[]);console.log('PASS: v0.12 migration; all 28 species; 18 decor/filtering; density/rare settings persistence; 30-fish/24-decor caps; originals; observe; rules; home NO; JSON export/import/invalid; clear/reset confirmations; empty reload; photo fallback; six viewports/scales; offline play.');
  await context.close();
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
