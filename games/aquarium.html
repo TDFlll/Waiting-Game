@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142e38">
-<title>Waiting Aquarium v0.12</title>
+<title>Waiting Aquarium v1.4</title>
 <style>
 :root{color-scheme:dark;--ink:#e9f4f1;--muted:#9fb9b8;--line:#34515a;--panel:#1b343e;--accent:#a1e1cf}*{box-sizing:border-box}body{margin:0;background:#102630;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.5}button,select{font:inherit;color:inherit}button,select{min-height:44px;border:1px solid var(--line);background:#24434c;border-radius:10px;padding:9px 14px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #f6c687;outline-offset:3px}button[aria-pressed=true]{background:#a1e1cf;color:#17363a;border-color:#a1e1cf;font-weight:bold}.wrap{max-width:1050px;margin:auto;padding:clamp(12px,3vw,30px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-size:clamp(22px,5vw,35px);letter-spacing:.035em;margin:0;line-height:1.15;font-weight:650}.eyebrow{font-size:10px;letter-spacing:.23em;color:#a1e1cf;margin:0 0 6px}.sub{font-size:12px;color:var(--muted);margin:7px 0 0}.badge{white-space:nowrap;font-size:11px;color:var(--accent);border:1px solid var(--line);padding:6px 10px;border-radius:20px}.tankframe{position:relative;border:1px solid #67878a;border-radius:14px;padding:6px;background:#2b4449;box-shadow:0 12px 38px #07191e80;overflow:hidden}canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#215b75;image-rendering:pixelated;border-radius:8px;touch-action:manipulation;cursor:pointer}.tanklabel{position:absolute;left:16px;top:15px;pointer-events:none;background:#0c2638ba;border:1px solid #ffffff28;border-radius:5px;padding:4px 8px;font-size:11px;letter-spacing:.07em;color:#e1f3ef}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 16px}.toolbar .group{display:flex;flex-wrap:wrap;gap:8px}.quiet{font-size:12px;color:var(--muted)}.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.sectionlabel{font-size:10px;letter-spacing:.16em;color:var(--accent);margin:0 0 8px}.panel h2{font-size:16px;margin:0 0 12px}.species{display:flex;align-items:center;gap:12px;margin-bottom:12px}.species canvas{width:112px;height:76px;flex-shrink:0;aspect-ratio:auto;background:#112c37;cursor:default}.species strong{display:block}.species small{color:var(--muted)}.primary{background:var(--accent);color:#17363a;border-color:var(--accent);font-weight:bold}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button{flex:1}.field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.field label,.field .label{font-size:13px;color:#c0d3d2}.field select{max-width:70%;min-width:0}.speed{display:flex;gap:5px;flex-wrap:wrap}.speed button{padding:8px 10px;font-size:13px}.hint{margin:12px 0 0;font-size:12px;color:var(--muted)}.status{margin:10px 0 0;font-size:13px;min-height:20px;color:#c7dfd8}.footer{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}.observe .panels,.observe .quiet,.observe header,.observe .footer{display:none}.observe .toolbar{justify-content:center}.observe .toolbar #pause,.observe .toolbar #clearSelection{display:none}.observe .tanklabel{display:none}.observe.wrap{max-width:1500px}.observe .tankframe{margin-top:0}@media(max-width:650px){.panels{grid-template-columns:1fr}.panel{padding:12px}.toolbar button{padding:8px 10px;font-size:13px}.tanklabel{font-size:10px;left:12px;top:11px}.badge{font-size:10px}.field{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
@@ -10,7 +10,7 @@
 
 .layout-panel{grid-column:1/-1}.layout-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:8px;margin:10px 0 14px}.layout-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px;background:#142e38}.layout-card canvas{width:100%;height:auto;aspect-ratio:2/1;pointer-events:none;background:#215367;border-radius:6px}.layout-card span{font-size:13px;font-weight:bold}.layout-card small{font-size:11px;color:var(--accent)}.layout-panel h3{font-size:14px;margin:14px 0 0;color:#c0d3d2}.layout-panel .row button{flex:1 1 110px}.layout-panel .hint{margin-top:6px}
 
-/* v0.12: keep the aquarium visible while operating the four tool tabs. */
+/* v1.4: keep the aquarium visible while operating the four tool tabs. */
 .wrap{height:100vh;height:100dvh;min-height:340px;max-width:1050px;display:flex;flex-direction:column;gap:9px;padding:clamp(8px,1.5vw,16px);overflow:hidden}
 header{flex:0 0 auto;margin:0;gap:8px}.brand{font-size:clamp(19px,3.4vw,28px)}.eyebrow{margin:0 0 2px}.sub{margin:2px 0 0}
 .tankframe{flex:0 0 auto;width:min(100%,max(210px,83vh));width:min(100%,max(210px,83dvh));align-self:center;padding:5px}
@@ -43,6 +43,7 @@ header{flex:0 0 auto;margin:0;gap:8px}.brand{font-size:clamp(19px,3.4vw,28px)}.e
 #originalTools[hidden],#catalog[hidden],.photo-controls[hidden],.photo-credits[hidden]{display:none!important}
 .original-lab{display:grid;grid-template-columns:minmax(105px,160px) 1fr;gap:10px;align-items:center;background:#142e38;border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0}.original-lab canvas{width:100%;aspect-ratio:4/3;background:#123e50;cursor:default}.original-lab .row button{min-width:80px}.original-lab p{margin:4px 0}.original-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:7px;margin:7px 0 12px}.original-item{display:flex;flex-direction:column;gap:3px;min-width:0}.original-item .creature-card{width:100%}.original-item .original-delete{font-size:11px;min-height:40px;padding:4px;background:#382f37;border-color:#79515a}.original-item canvas{aspect-ratio:4/3}.original-title{font-size:13px;color:var(--accent);font-weight:bold;margin:4px 0}.original-empty{font-size:12px;color:var(--muted);grid-column:1/-1}
 @media(max-width:360px){.catalog-tabs button{font-size:10px}.original-lab{grid-template-columns:100px 1fr;gap:6px}.original-lab .row button{min-width:65px;padding:5px}}
+[data-decor][hidden]{display:none!important}
 </style>
 <style data-wg-aquarium-layout>
 /* Reserve room for the site's navigation without changing the tank canvas. */
@@ -60,18 +61,18 @@ header{flex:0 0 auto;margin:0;gap:8px}.brand{font-size:clamp(19px,3.4vw,28px)}.e
 </style>
 </head>
 <body><a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a><main class="wrap" id="app">
-<header><div><p class="eyebrow">WAITING SERIES / PIXEL AQUARIUM</p><h1 class="brand">Waiting Aquarium</h1><p class="sub">小さな水槽、ゆっくり流れる時間。</p></div><span class="badge">v0.12 · OFFLINE</span></header>
+<header><div><p class="eyebrow">WAITING SERIES / PIXEL AQUARIUM</p><h1 class="brand">Waiting Aquarium</h1><p class="sub">小さな水槽、ゆっくり流れる時間。</p></div><span class="badge">v1.4 · OFFLINE</span></header>
 <div class="tankframe"><canvas aria-label="魚が泳ぐドット絵の水槽。魚をタップして選択できます" height="270" id="tank" tabindex="0" width="480"></canvas><span class="tanklabel" id="tanklabel">金魚 1匹</span><span class="tanklabel" id="fpsLabel" style="left:auto;right:16px;display:none;font-variant-numeric:tabular-nums">-- FPS</span></div>
 <nav aria-label="水槽の操作" class="toolbar main-tabs" role="tablist"><button aria-controls="pane-living" aria-selected="true" id="tab-living" role="tab" type="button">🐟 <span>いきもの</span></button><button aria-controls="pane-water" aria-selected="false" id="tab-water" role="tab" tabindex="-1" type="button">🌿 <span>すいそう</span></button><button aria-controls="pane-watch" aria-selected="false" id="tab-watch" role="tab" tabindex="-1" type="button">👁 <span>かんさつ</span></button><button aria-controls="pane-settings" aria-selected="false" id="tab-settings" role="tab" tabindex="-1" type="button">⚙ <span>せってい</span></button></nav><div class="observe-exit"><button id="exitObserve" type="button">もどる / 観察モードを終了</button></div>
 <div class="panels"><section aria-labelledby="tab-living" class="panel" id="pane-living" role="tabpanel"><p class="sectionlabel">01 / FISH</p><h2>生きもの</h2><div aria-label="生きもののなかま" class="catalog-tabs" role="group"><button aria-pressed="true" id="fishTab" type="button">🐟 さかな</button><button aria-pressed="false" id="crustTab" type="button">🦐 えび・かに</button><button aria-pressed="false" id="otherTab" type="button">🪼 そのほか</button><button aria-pressed="false" id="originalTab" type="button">✨ おりじなる</button><button aria-pressed="false" id="foodTab" type="button">🍽 えさ</button></div><div id="creatureTools"><p aria-live="polite" class="status" id="status" role="status">金魚が1匹泳いでいます。</p><p class="hint" style="margin:0">すきな いきものを タップして すいそうに いれよう！</p><div class="photo-controls"><button aria-pressed="false" id="photoToggle" type="button">📷 しゃしんを みる</button><span aria-live="polite" class="quiet" id="photoStatus">オフライン：ドット絵</span></div><div aria-label="追加する生きもの" class="catalog-grid" id="catalog"></div><div id="originalTools" hidden><p class="hint">いろんな いきものの からだや ひれ・はさみ・しょくしゅが くっつくよ！</p><div class="original-lab"><canvas id="originalPreview" width="160" height="120" aria-label="うまれた いきもの"></canvas><div><p id="originalDescription" class="hint">「うむ」で ふしぎな いきものを つくろう。</p><div class="row"><button type="button" id="originalBirth" class="primary">✨ うむ</button><button type="button" id="originalRegister" disabled>とうろく</button></div><p id="originalStatus" class="status" role="status" aria-live="polite"></p></div></div><p class="original-title">とうろくした いきもの <span id="originalCount">0 / 10</span></p><div id="originalList" class="original-grid"></div><p class="hint">カードを タップして すいそうへ。とうろくは 10しゅるいまで。カードを けしても、すいそうの いきものは のこるよ。</p></div><details class="photo-credits"><summary>写真の出典・ライセンス</summary><p>写真表示をONにすると Wikimedia Commons から写真を読み込みます。取得できないときはドット絵を表示します。写真には各作者のライセンスが適用されます。追加種は現在ドット絵のみです。</p><div id="photoCredits"></div></details><div class="row"><button disabled="" id="remove" type="button">選択した生きものを削除</button><button disabled="" id="clearSelection" type="button">選択解除</button></div><div class="field"><label for="fishSelect">選択中の生きもの</label><select id="fishSelect"><option value="">選択なし</option></select></div><p class="hint" id="partsInfo">追加するたび、各部位が独立に1〜4倍に変化します。</p><p class="hint">登録：魚12種類・甲殻類10種類・その他6種類 / 合計最大30匹</p></div><div id="foodTools" hidden><p class="hint">すきな えさを タップ！ ちかくの いきものが たべに くるよ。</p><div class="food-cards" id="foodCards" aria-label="えさを えらぶ"></div><div class="food-summary"><span class="food-count" id="foodCount">えさ 0こ ／ たべた 0こ</span><button type="button" id="foodClear" disabled>のこった えさを かたづける</button></div><p class="status" id="foodStatus" role="status" aria-live="polite">えさの ばしょは おまかせ。</p><p class="hint">えさは じかんが たつと なくなるよ。あげなくても げんきに およぐよ。</p></div></section><section aria-labelledby="tab-water" class="panel layout-panel" hidden="" id="pane-water" role="tabpanel"><p class="sectionlabel">02 / AQUASCAPE</p><h2>すいそう</h2><p class="hint">すきな すなや かざりを えらぼう！ ばしょは おまかせ。</p>
 <h3>すな</h3><div aria-label="砂の種類" class="layout-cards" id="sandCards" role="group"></div><div class="row"><button id="sandShuffle" type="button">すなの かたちを かえる</button></div>
-<h3>かざり</h3><div aria-label="追加する飾り" class="layout-cards" id="decorCards"></div><div class="row"><button disabled="" id="decorShuffle" type="button">ならべなおす</button><button disabled="" id="decorUndo" type="button">ひとつ もどす</button><button disabled="" id="decorClear" type="button">ぜんぶ かたづける</button></div><p aria-live="polite" class="status" id="layoutStatus" role="status">すきな かざりを いれてみよう！</p><p class="hint">かざりは最大24個。水草・葉は高さ1〜4倍、石・流木・隠れ家は面積1〜3倍。位置と大きさは自動で決まり、追加しても既存の飾りは動きません。たくさん入れると、かざりが重なることがあります。</p></section><section aria-labelledby="tab-watch" class="panel" hidden="" id="pane-watch" role="tabpanel"><p class="sectionlabel">03 / OBSERVATION</p><h2>かんさつ</h2><p class="hint watch-hint">ゆっくり いきものを ながめよう。観察モードではメニューを隠して、水槽を大きく表示します。</p><div class="row watch-actions"><button id="pause" type="button">Ⅱ 一時停止</button><button aria-pressed="false" id="observe" type="button">観察モード</button></div><div class="water-env" aria-label="水のながれと光">
+<h3>かざり</h3><div class="field"><label for="decorFilter">かざりの なかま</label><select id="decorFilter"><option value="all">すべて</option><option value="plant">みずくさ・さんご</option><option value="nature">いし・き・かいがら</option><option value="structure">たてもの・たからもの</option></select></div><div aria-label="追加する飾り" class="layout-cards" id="decorCards"></div><div class="row"><button disabled="" id="decorShuffle" type="button">ならべなおす</button><button disabled="" id="decorUndo" type="button">ひとつ もどす</button><button disabled="" id="decorClear" type="button">ぜんぶ かたづける</button></div><div class="field"><label for="decorPick">かざりを えらんで かたづける</label><select id="decorPick"><option value="">えらんでね</option></select></div><div class="row"><button id="decorRemove" type="button" disabled>えらんだ かざりを けす</button></div><p aria-live="polite" class="status" id="layoutStatus" role="status">すきな かざりを いれてみよう！</p><p class="hint">かざりは最大24個。水草・葉は高さ1〜4倍、石・流木などは面積1〜3倍。隠れ家・くぐり門はさらに1〜2倍（画面内に収まるよう補正）。どかんや貝がらにも いきものが あそびにくるよ。位置と大きさは自動で決まり、追加しても既存の飾りは動きません。たくさん入れると、かざりが重なることがあります。</p></section><section aria-labelledby="tab-watch" class="panel" hidden="" id="pane-watch" role="tabpanel"><p class="sectionlabel">03 / OBSERVATION</p><h2>かんさつ</h2><p class="hint watch-hint">ゆっくり いきものを ながめよう。観察モードではメニューを隠して、水槽を大きく表示します。</p><div class="row watch-actions"><button id="pause" type="button">Ⅱ 一時停止</button><button aria-pressed="false" id="observe" type="button">観察モード</button></div><div class="water-env" aria-label="水のながれと光">
 <div class="field"><span class="label">みずの ながれ</span><div class="speed" role="group" aria-label="水流"><button type="button" data-current="0" aria-pressed="false">なし</button><button type="button" data-current="1" aria-pressed="true">よわい</button><button type="button" data-current="2" aria-pressed="false">つよい</button></div></div>
 <div class="field"><span class="label">ながれる むき</span><div class="speed" role="group" aria-label="水流の向き"><button type="button" data-flowdir="-1" aria-pressed="false">← ひだり</button><button type="button" data-flowdir="1" aria-pressed="true">みぎ →</button></div></div>
 <div class="field"><span class="label">ぶくぶく</span><button id="bubbleToggle" type="button" aria-pressed="true">🫧 ON</button></div>
 <div class="field"><span class="label">あかり</span><div class="speed" role="group" aria-label="照明"><button type="button" data-light="day" aria-pressed="true">☀ ひる</button><button type="button" data-light="warm" aria-pressed="false">🌅 ゆうがた</button><button type="button" data-light="night" aria-pressed="false">☾ よる</button><button type="button" data-light="off" aria-pressed="false">けす</button></div></div>
-<p class="hint">みずの ながれで えさや みずくさが ゆれるよ。ぶくぶくは ON にするたび、ばしょが かわるよ。</p><div class="field"><label for="bg">はいけい</label><select id="bg"><option value="blue">水色の水槽</option><option value="deep">濃紺の水槽</option><option value="black">黒の水槽</option></select></div></div><p class="hint">無音で楽しめます。観察モード中は生きものの選択はできません。</p></section><section aria-labelledby="tab-settings" class="panel" hidden="" id="pane-settings" role="tabpanel"><p class="sectionlabel">04 / SETTINGS</p><h2>せってい</h2><div class="field"><span class="label">遊泳速度</span><div aria-label="遊泳速度" class="speed" role="group"><button aria-pressed="false" data-speed="0.5" type="button">0.5倍</button><button aria-pressed="true" data-speed="1" type="button">1倍</button><button aria-pressed="false" data-speed="2" type="button">2倍</button></div></div><p class="hint">魚種ごとに姿・泳ぐ速さ・活動する水深が異なります。エビ・カニは砂の上を歩きます。斜め45°を通る立体的な反転とヒレの揺れを楽しめます。生きものは方向転換のときに、手前と奥をランダムに行き来します。砂や飾りは「すいそう」で変更できます。</p><div class="field"><span class="label">描画計測</span><button aria-pressed="false" id="fpsToggle" type="button">FPS表示 OFF</button></div><p class="hint">自由に混泳できる架空の水槽です。実際の飼育・混泳条件とは異なります。エサやりは「いきもの」の「えさ」から。水槽はこの端末・ブラウザに自動保存されます。</p><section class="save-box" aria-labelledby="saveHeading"><h3 id="saveHeading">💾 すいそうの きろく</h3><p class="hint">ブラウザを とじても、いきもの・かざり・せっていを おぼえているよ。</p><p id="saveStatus" class="status" role="status">保存を確認しています…</p><div class="row"><button type="button" id="saveNow" class="primary">いま ほぞん</button><button type="button" id="backupOut">バックアップを だす</button><button type="button" id="backupIn">バックアップを よむ</button></div><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="hint">バックアップ（JSON）は別の端末にも移せます。読み込みは今の水槽を置き換えます。ブラウザのデータを消すと自動保存も消えます。</p><div class="row"><button type="button" id="clearTank" style="background:#382f37;border-color:#79515a;color:#f2cdce">すべてをきれいにする</button></div><p class="hint">いきもの・かざり・すな・えさを ぜんぶ なくします。とうろくした おりじなる・せってい・たべたえさの きろくは のこります（ぶくぶくは OFF）。</p><div class="row"><button type="button" id="resetTank">さいしょから（きろくを リセット）</button></div></section></section></div>
-<p class="footer">WAITING AQUARIUM v0.12 / 2D PIXEL ENGINE · ゲーム本体はオフライン / 写真表示のみ通信</p>
+<p class="hint">みずの ながれで えさや みずくさが ゆれるよ。ぶくぶくは ON にするたび、ばしょが かわるよ。</p><div class="field"><label for="bg">はいけい</label><select id="bg"><option value="blue">水色の水槽</option><option value="deep">濃紺の水槽</option><option value="black">黒の水槽</option></select></div></div><p class="hint">無音で楽しめます。観察モード中は生きものの選択はできません。</p></section><section aria-labelledby="tab-settings" class="panel" hidden="" id="pane-settings" role="tabpanel"><p class="sectionlabel">04 / SETTINGS</p><h2>せってい</h2><div class="field"><span class="label">かざりの ならべかた</span><div class="speed" role="group" aria-label="装飾の配置"><button type="button" data-density="normal" aria-pressed="true">おまかせ</button><button type="button" data-density="spacious" aria-pressed="false">すっきり</button></div></div><p class="hint">すっきり：重なりを避けて配置し、空きがなければ追加をお休みします。「ならべなおす」で今のかざりを整理できます。大きさは変えません。</p><div class="field"><span class="label">めずらしい こうどう</span><button id="rareToggle" type="button" aria-pressed="true">ON</button></div><div class="field"><span class="label">遊泳速度</span><div aria-label="遊泳速度" class="speed" role="group"><button aria-pressed="false" data-speed="0.5" type="button">0.5倍</button><button aria-pressed="true" data-speed="1" type="button">1倍</button><button aria-pressed="false" data-speed="2" type="button">2倍</button></div></div><p class="hint">魚種ごとに姿・泳ぐ速さ・活動する水深が異なります。エビ・カニは砂の上を歩きます。斜め45°を通る立体的な反転とヒレの揺れを楽しめます。生きものは方向転換のときに、手前と奥をランダムに行き来します。砂や飾りは「すいそう」で変更できます。</p><div class="field"><span class="label">描画計測</span><button aria-pressed="false" id="fpsToggle" type="button">FPS表示 OFF</button></div><p class="hint">自由に混泳できる架空の水槽です。実際の飼育・混泳条件とは異なります。エサやりは「いきもの」の「えさ」から。水槽はこの端末・ブラウザに自動保存されます。</p><section class="save-box" aria-labelledby="saveHeading"><h3 id="saveHeading">💾 すいそうの きろく</h3><p class="hint">ブラウザを とじても、いきもの・かざり・せっていを おぼえているよ。</p><p id="saveStatus" class="status" role="status">保存を確認しています…</p><div class="row"><button type="button" id="saveNow" class="primary">いま ほぞん</button><button type="button" id="backupOut">バックアップを だす</button><button type="button" id="backupIn">バックアップを よむ</button></div><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="hint">バックアップ（JSON）は別の端末にも移せます。読み込みは今の水槽を置き換えます。ブラウザのデータを消すと自動保存も消えます。</p><div class="row"><button type="button" id="clearTank" style="background:#382f37;border-color:#79515a;color:#f2cdce">すべてをきれいにする</button></div><p class="hint">いきもの・かざり・すな・えさを ぜんぶ なくします。とうろくした おりじなる・せってい・たべたえさの きろくは のこります（ぶくぶくは OFF）。</p><div class="row"><button type="button" id="resetTank">さいしょから（きろくを リセット）</button></div></section></section></div>
+<p class="footer">WAITING AQUARIUM v1.4 / 2D PIXEL ENGINE · ゲーム本体はオフライン / 写真表示のみ通信</p>
 </main>
 <script>
 'use strict';
@@ -125,10 +126,11 @@ let currentLevel=1,currentDir=1,lightMode='day',bubblesOn=true,flowNow=2.2,bubbl
 function relocateBubbles(){const lo=24,hi=W-24,span=hi-lo; bubbleX=lo+((bubbleX-lo+rand(40,span-40))%span);}
 const flowTarget=()=>currentDir*[0,2.2,6.5][currentLevel];
 function waterFlow(y){return flowNow*(.55+.45*(1-clamp(y/FLOOR,0,1)));}
+function compact(a,keep){let n=0;for(let i=0;i<a.length;i++)if(keep(a[i]))a[n++]=a[i];a.length=n;}
 function updateEnvironment(dt){flowNow=mix(flowNow,flowTarget(),1-Math.exp(-dt*2.5));
  if(bubblesOn){bubbleClock-=dt;if(bubbleClock<=0){bubbleClock=rand(.25,.65);if(bubbles.length<36){const x=bubbleX+rand(-5,5);bubbles.push({x,y:surfaceY(x)-3,r:rand(1.4,3.4),rate:rand(13,26),phase:rand(0,TAU),age:0});}}}
  for(const b of bubbles){b.age+=dt;b.y-=b.rate*dt;b.x=clamp(b.x+(waterFlow(b.y)*.75+Math.sin(b.age*2.2+b.phase)*3)*dt,4,W-4);}
- bubbles=bubbles.filter(b=>b.y>7);
+ compact(bubbles,b=>b.y>7);
 }
 function drawBubbles(c){c.save();for(const b of bubbles){const x=Math.round(b.x),y=Math.round(b.y),r=Math.round(b.r);c.globalAlpha=.52*Math.min(1,(b.y-7)/9,b.age*3);c.strokeStyle='#b4e9ee';c.lineWidth=1;c.beginPath();c.moveTo(x-r,y-r+1);c.lineTo(x-r+1,y-r);c.lineTo(x+r-1,y-r);c.lineTo(x+r,y-r+1);c.lineTo(x+r,y+r-1);c.lineTo(x+r-1,y+r);c.lineTo(x-r+1,y+r);c.lineTo(x-r,y+r-1);c.closePath();c.stroke();rect(c,x-r+1,y-r+1,1,1,'#efffff');}c.restore();}
 function drawWaterLight(c){if(lightMode==='off')return;const night=lightMode==='night',warm=lightMode==='warm',t=clock*.32;
@@ -150,7 +152,10 @@ function poly(c,pts,color){c.fillStyle=color;c.beginPath();pts.forEach(([x,y],i)
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
 // Layout is generated only on explicit actions; positions never jump between frames.
 const sands={none:{name:'すな なし',colors:['#233e49','#355b68','#4a7783']},natural:{name:'ちゃいろの すな',colors:['#6c6858','#9b8971','#c6ae88']},white:{name:'しろい すな',colors:['#8e9fa2','#d3d4c8','#f2ecda']},black:{name:'くろい すな',colors:['#29363e','#49535b','#798187']},gravel:{name:'いろいろ じゃり',colors:['#80746a','#b4a193','#d5c4a5','#9aa7a5','#bb8d83']}};
-const decorations={grass:{name:'ほそい みずくさ',width:25,height:55,plant:true},leaf:{name:'おおきな はっぱ',width:34,height:48,plant:true},redplant:{name:'あかい みずくさ',width:28,height:49,plant:true},stone:{name:'いし',width:36,height:21},wood:{name:'りゅうぼく',width:53,height:30},cave:{name:'かくれが',width:43,height:32}};
+const decorations={grass:{name:'ほそい みずくさ',width:25,height:55,plant:true},leaf:{name:'おおきな はっぱ',width:34,height:48,plant:true},redplant:{name:'あかい みずくさ',width:28,height:49,plant:true},stone:{name:'いし',width:36,height:21},wood:{name:'りゅうぼく',width:80,height:45},cave:{name:'かくれが',width:65,height:48},gate:{name:'くぐりもん',width:88,height:88},coral:{name:'さんご',width:53,height:66},anemone:{name:'いそぎんちゃく',width:54,height:56},pipe:{name:'どかん',width:92,height:56},shell:{name:'かいがら',width:66,height:47},ruin:{name:'いせきの いしばしら',width:54,height:99},wreck:{name:'ちんぼつせん',width:112,height:72},treasure:{name:'たからばこ',width:48,height:31},bridge:{name:'いしの はし',width:91,height:54},boulder:{name:'おおきな いわ',width:77,height:61},brain:{name:'まるい さんご',width:56,height:37},crystal:{name:'すいしょう',width:52,height:57}};
+const extraDecor=new Set(['ruin','wreck','treasure','bridge','boulder','brain','crystal']);
+const decorCategory=t=>['grass','leaf','redplant','coral','anemone','brain'].includes(t)?'plant':['stone','wood','cave','shell','boulder','crystal'].includes(t)?'nature':'structure';
+let density='normal',rareEnabled=true;
 let sandType='natural', terrain={a:2,b:1.6,p:0,q:0,base:FLOOR},decor=[],decorId=1;const DECOR_LIMIT=24;
 function surfaceY(x,t=terrain){if(sandType==='none')return H-3;return Math.round(t.base+t.a*Math.sin(x*.017+t.p)+t.b*Math.sin(x*.048+t.q));}
 function randomTerrain(){terrain={base:rand(230,239),a:rand(3,12),b:rand(1,5),p:rand(0,TAU),q:rand(0,TAU)};}
@@ -158,43 +163,186 @@ function drawSand(c,type,points,w=W,h=H){if(type==='none'){c.fillStyle='#284b59'
 function buildBackdrop(){const t=themes[background];const grad=bc.createLinearGradient(0,0,0,H);grad.addColorStop(0,t[0]);grad.addColorStop(.58,t[1]);grad.addColorStop(1,t[2]);bc.fillStyle=grad;bc.fillRect(0,0,W,H);
 
 if(sandType==='none')return;const ridge=[];for(let x=0;x<=W;x+=2)ridge.push([x,surfaceY(x)]);drawSand(bc,sandType,ridge);const colors=sands[sandType].colors;grains.forEach(g=>{if(g.y>=surfaceY(g.x))rect(bc,g.x,g.y,sandType==='gravel'?g.w+1:g.w,sandType==='gravel'?2:1,colors[(g.tone+g.x)%colors.length]);});}
+
+// Decoration depth is independent of the species of decoration. A stable seed also
+// keeps old layouts reproducible when importing a pre-v1.3 save.
+function ornamentSeed(id,salt=0){let n=(Math.imul(id,0x9e3779b1)^salt)>>>0;n=Math.imul(n^(n>>>16),0x7feb352d)>>>0;n=Math.imul(n^(n>>>15),0x846ca68b)>>>0;return (n^(n>>>16))>>>0;}
+function seededOrnament(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
+const sharedStoneSprites=new Map();
+// Weak keys avoid retaining deleted or replaced pieces of driftwood.
+const woodSprites=new WeakMap();
+function woodArt(c,w,h,seed){
+ const r=seededOrnament(seed),between=(a,b)=>mix(a,b,r());
+ const root=[-w*.89,-3],joint=[-w*.27,-h*.29],perch=[w*.36,-h*.61];
+ // Every shape keeps a continuous trunk to the climbing anchor, but its roots,
+ // crown, fork positions, bark colours and contours vary per piece.
+ const form=Math.floor(r()*4);
+ const crown=form===0?[w*between(.42,.78),-h*between(.82,.94)]:form===1?[w*between(.76,.91),-h*between(.52,.72)]:form===2?[w*between(.03,.22),-h*between(.83,.94)]:[w*between(.65,.88),-h*between(.76,.91)];
+ const trunk=[root,[-w*.60,-h*between(.10,.22)],joint,[w*.04,-h*between(.39,.49)],perch,crown];
+ const branches=[{p:trunk,t:[7,7,6,5,3.5,1.4]}];
+ if(form===0||form===2)branches.push({p:[joint,[-w*between(.36,.52),-h*between(.44,.58)],[-w*between(.40,.85),-h*between(.64,.89)]],t:[5,3.4,1.2]});
+ if(form===1)branches.push({p:[joint,[-w*.55,-h*.31],[-w*between(.78,.91),-h*between(.40,.58)]],t:[4,2.8,1]});
+ if(form===3)branches.push({p:[joint,[-w*.20,-h*.63],[-w*.41,-h*between(.83,.94)]],t:[5,3.8,1.1]},{p:[[-w*.20,-h*.63],[-w*.58,-h*.72],[-w*.83,-h*.66]],t:[3,2,1]});
+ if(form===2)branches.push({p:[perch,[w*.62,-h*.38],[w*.83,-h*.14],[w*.93,-2]],t:[4.5,4,3,1.2]});
+ else branches.push({p:[joint,[w*.10,-h*between(.12,.23)],[w*between(.55,.78),-h*between(.05,.16)],[w*.93,-2]],t:[6,5,3,1.2]});
+ const extras=1+Math.floor(r()*3);
+ for(let i=0;i<extras;i++){
+  const a=trunk[2+Math.floor(r()*3)],sign=r()<.5?-1:1;
+  const bx=clamp(a[0]+sign*w*between(.14,.40),-w*.89,w*.89),by=clamp(a[1]-h*between(.13,.35),-h*.94,-3);
+  branches.push({p:[a,[mix(a[0],bx,.53),mix(a[1],by,.49)+between(-3,3)],[bx,by]],t:[3.3,2.1,.85]});
+ }
+ const palettes=[['#3c2926','#70503b','#9a7150','#be9364'],['#40302d','#795b48','#ac8360','#d1a779'],['#352b28','#625044','#90765a','#b29a77']];
+ const pal=palettes[Math.floor(r()*palettes.length)];
+ // Tapered, faceted sections with a darker underside and narrow bark ridges.
+ for(const b of branches){for(let i=0;i<b.p.length-1;i++){
+  const a=b.p[i],z=b.p[i+1],dx=z[0]-a[0],dy=z[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,t=b.t[i],u=b.t[i+1];
+  const ax=a[0]+nx*t,ay=a[1]+ny*t,zx=z[0]+nx*u,zy=z[1]+ny*u;
+  poly(c,[[ax,ay],[zx,zy],[z[0]-nx*u,z[1]-ny*u],[a[0]-nx*t,a[1]-ny*t]],pal[0]);
+  poly(c,[[a[0]+nx*t*.55,a[1]+ny*t*.55],[z[0]+nx*u*.55,z[1]+ny*u*.55],[z[0]-nx*u*.78,z[1]-ny*u*.78],[a[0]-nx*t*.78,a[1]-ny*t*.78]],pal[1]);
+  pixelLine(c,[[a[0]-nx*t*.55,a[1]-ny*t*.55],[mix(a[0],z[0],.55)-nx*mix(t,u,.55)*.66,mix(a[1],z[1],.55)-ny*mix(t,u,.55)*.66],[z[0]-nx*u*.55,z[1]-ny*u*.55]],pal[2],Math.max(1,Math.min(2,t*.31)));
+  for(let j=0;j<2;j++){const k=between(.12,.65),k2=Math.min(.94,k+between(.13,.34)),off=between(-.35,.45);pixelLine(c,[[mix(a[0],z[0],k)+nx*t*off,mix(a[1],z[1],k)+ny*t*off],[mix(a[0],z[0],k2)+nx*u*off,mix(a[1],z[1],k2)+ny*u*off]],j?pal[0]:pal[3],1);}
+ }}
+ for(const a of [joint,perch]){pixelLine(c,[[a[0]-3,a[1]+1],[a[0]-2,a[1]-2],[a[0]+1,a[1]-2],[a[0]+2,a[1]+1],[a[0],a[1]+2]],pal[0],1);rect(c,a[0]-1,a[1]-1,1,1,pal[3]);}
+ // Fine roots meet the substrate without a large rectangular base.
+ pixelLine(c,[[root[0],-3],[-w*.98,-1]],pal[0],3);pixelLine(c,[[joint[0],joint[1]],[-w*.14,-3],[w*.02,0]],pal[1],3);
+}
+function caveArt(c,w,h){
+ const outer=[[-w,0],[-w*.96,-h*.32],[-w*.81,-h*.64],[-w*.55,-h*.87],[-w*.10,-h],[w*.31,-h*.94],[w*.72,-h*.79],[w*.94,-h*.43],[w,0]];
+ poly(c,outer,'#3d4948');
+ poly(c,[[-w*.96,-h*.30],[-w*.81,-h*.64],[-w*.55,-h*.87],[-w*.10,-h],[w*.31,-h*.94],[w*.65,-h*.77],[w*.19,-h*.64],[-w*.33,-h*.67],[-w*.63,-h*.40]],'#8b9183');
+ poly(c,[[-w*.94,0],[-w*.94,-h*.32],[-w*.63,-h*.40],[-w*.34,-h*.66],[-w*.23,-h*.48],[-w*.45,-h*.23],[-w*.48,0]],'#626b61');
+ poly(c,[[w*.19,-h*.64],[w*.65,-h*.77],[w*.94,-h*.43],[w,0],[w*.43,0],[w*.36,-h*.45]],'#53645e');
+ poly(c,[[-w*.55,-h*.86],[-w*.10,-h*.97],[w*.25,-h*.92],[w*.13,-h*.82],[-w*.22,-h*.80],[-w*.61,-h*.70]],'#c1b49a');
+ poly(c,[[-w*.72,-h*.51],[-w*.55,-h*.69],[-w*.20,-h*.73],[-w*.31,-h*.58],[-w*.53,-h*.47]],'#a39d88');
+ pixelLine(c,[[-w*.90,-h*.35],[-w*.66,-h*.43],[-w*.52,-h*.41]],'#343f40',2);
+ pixelLine(c,[[w*.30,-h*.89],[w*.18,-h*.74],[w*.45,-h*.69],[w*.58,-h*.51],[w*.84,-h*.44]],'#3c4a47',2);
+ pixelLine(c,[[w*.61,-h*.25],[w*.83,-h*.31],[w*.95,-h*.27]],'#899287',1);
+ // Recessed chamber with a thick, uneven lip and a dark interior.
+ poly(c,[[-w*.58,0],[-w*.58,-h*.35],[-w*.43,-h*.55],[-w*.16,-h*.66],[w*.22,-h*.64],[w*.48,-h*.49],[w*.58,-h*.29],[w*.58,0]],'#a59a83');
+ poly(c,[[-w*.49,0],[-w*.49,-h*.34],[-w*.34,-h*.51],[-w*.10,-h*.58],[w*.21,-h*.57],[w*.40,-h*.44],[w*.49,-h*.28],[w*.49,0]],'#263a3b');
+ poly(c,[[-w*.38,0],[-w*.38,-h*.30],[-w*.24,-h*.44],[w*.10,-h*.51],[w*.31,-h*.41],[w*.38,-h*.24],[w*.38,0]],'#162a30');
+ pixelLine(c,[[-w*.49,-h*.32],[-w*.32,-h*.51],[-w*.10,-h*.58],[w*.20,-h*.57]],'#d1bfa0',1);
+ for(const [x,y] of [[-.82,-.18],[-.68,-.29],[.75,-.16],[.64,-.21],[-.40,-.78],[.42,-.80]]){rect(c,w*x,h*y,3,2,'#9b9d84');rect(c,w*x+2,h*y+2,2,1,'#404c48');}
+}
+function gateArt(c,w,h){
+ // Carved stone arch. The opening is actually transparent, not a painted fill.
+ const colors=['#8e9991','#a4ab9c','#7c918e','#b3b39e','#8c9d99'];
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);
+  for(let i=0;i<4;i++){
+   const y=-h*.62+i*h*.143,hh=h*.143-1;
+   poly(c,[[w*.57,y+hh],[w*.57,y+2],[w*.61,y],[w*.89,y],[w*.94,y+3],[w*.94,y+hh]],colors[(i+(side>0?2:0))%colors.length]);
+   rect(c,w*.61,y+1,w*.26,2,'#c0c5b5');rect(c,w*.87,y+3,w*.07,hh-3,'#4e6669');
+   rect(c,w*.68,y+hh-2,4,1,'#617775');
+  }
+  poly(c,[[w*.53,0],[w*.53,-h*.07],[w*.59,-h*.11],[w*.96,-h*.11],[w,-h*.06],[w,0]],'#647b7d');
+  rect(c,w*.57,-h*.09,w*.37,2,'#c0c1ad');c.restore();
+ }
+ const outer=a=>[Math.cos(a)*w*.94,-h*.62-Math.sin(a)*h*.38],inner=a=>[Math.cos(a)*w*.59,-h*.62-Math.sin(a)*h*.19];
+ for(let i=0;i<9;i++){
+  const a=Math.PI*i/9+.012,b=Math.PI*(i+1)/9-.012,m=(a+b)/2;
+  const A=outer(a),B=outer(b),M=outer(m),I=inner(a),J=inner(b),K=inner(m);
+  poly(c,[A,M,B,J,K,I],i===4?'#bfc1aa':colors[(i+1)%colors.length]);
+  pixelLine(c,[A,M,B],'#c8cbbc',1);pixelLine(c,[I,K,J],'#465e63',2);
+  const x=mix(M[0],K[0],.45),y=mix(M[1],K[1],.45);rect(c,x-1,y,2,1,'#677e7b');
+ }
+}
+function ornamentSprite(o){
+ const cache=o.type==='wood'?woodSprites:sharedStoneSprites,key=o.type==='wood'?o:o.type;
+ let cv=cache.get(key);if(cv)return cv;
+ const d=decorations[o.type];cv=document.createElement('canvas');cv.width=d.width+2;cv.height=d.height+2;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.translate(cv.width/2,d.height+1);
+ if(o.type==='wood')woodArt(c,d.width/2,d.height,o.shapeSeed??ornamentSeed(o.id??1,0x4b1d));else if(o.type==='cave')caveArt(c,d.width/2,d.height);else if(o.type==='gate')gateArt(c,d.width/2,d.height);else extraArt(c,o.type,d.width/2,d.height);
+ cache.set(key,cv);return cv;
+}
+
+function extraArt(c,type,w,h){
+ const stone='#52686d',mid='#83928d',light='#b8bbae',dark='#344b50';
+ if(type==='ruin'){for(const x of [-w*.62,w*.30]){const ht=x<0?h:h*.71;rect(c,x-w*.17,-ht,w*.34,ht,stone);rect(c,x-w*.13,-ht+3,w*.08,ht-6,light);rect(c,x+w*.06,-ht+3,w*.08,ht-6,dark);for(let y=-ht+8;y<0;y+=12)rect(c,x-w*.17,y,w*.34,1,dark);rect(c,x-w*.23,-ht,w*.46,5,mid);rect(c,x-w*.23,-5,w*.46,5,mid);}rect(c,-w,-5,2*w,5,stone);}
+ else if(type==='wreck'){poly(c,[[-w,-h*.36],[-w*.79,-h*.13],[-w*.48,0],[w*.65,0],[w,-h*.31],[w*.86,-h*.56],[w*.33,-h*.40],[-w*.39,-h*.50]],'#573e35');poly(c,[[-w*.83,-h*.34],[-w*.46,-h*.12],[w*.63,-h*.08],[w*.89,-h*.35],[w*.36,-h*.32],[-w*.39,-h*.42]],'#9b7151');for(let i=0;i<4;i++)pixelLine(c,[[-w*.65,-h*.34+i*5],[0,-h*.25+i*5],[w*.72,-h*.37+i*5]],i%2?'#6d4939':'#c09161',1);rect(c,-w*.36,-h*.34,w*.32,h*.32,'#253b42');rect(c,-w*.39,-h*.35,w*.38,4,'#b78b62');pixelLine(c,[[w*.03,-h*.35],[w*.19,-h]],'#78553c',5);pixelLine(c,[[w*.16,-h*.87],[w*.60,-h*.73]],'#a67f57',3);}
+ else if(type==='treasure'){poly(c,[[-w,0],[-w,-h*.68],[-w*.70,-h],[w*.70,-h],[w,-h*.68],[w,0]],'#60433b');rect(c,-w+2,-h*.63,w*2-4,h*.58,'#996745');poly(c,[[-w+2,-h*.68],[-w*.65,-h+2],[w*.65,-h+2],[w-2,-h*.68]],'#c28e55');for(const x of [-w*.70,w*.56])rect(c,x,-h*.83,4,h*.83,'#c4a15e');rect(c,-w,-h*.50,w*2,3,'#4f3934');rect(c,-4,-h*.55,8,8,'#e5bd63');rect(c,-1,-h*.43,2,3,'#463d39');}
+ else if(type==='bridge'){const arch=[];for(let i=0;i<=16;i++){const a=Math.PI+i*Math.PI/16;arch.push([Math.cos(a)*w*.61,Math.sin(a)*h*.63]);}poly(c,[[-w,0],[-w,-h*.58],[-w*.54,-h*.83],[0,-h],[w*.54,-h*.83],[w,-h*.58],[w,0],...arch.slice().reverse()],stone);for(let i=0;i<9;i++){const a=Math.PI+(i+.5)*Math.PI/9;pixelLine(c,[[Math.cos(a)*w*.67,Math.sin(a)*h*.69],[Math.cos(a)*w*.88,Math.sin(a)*h*.92]],dark,1);}pixelLine(c,[[-w,-h*.58],[-w*.54,-h*.83],[0,-h],[w*.54,-h*.83],[w,-h*.58]],light,3);}
+ else if(type==='boulder'){caveArt(c,w,h);pixelLine(c,[[-w*.8,-h*.28],[-w*.5,-h*.42],[-w*.44,-h*.72]],mid,2);}
+ else if(type==='brain'){poly(c,[[-w,0],[-w*.91,-h*.45],[-w*.63,-h*.82],[0,-h],[w*.65,-h*.85],[w*.94,-h*.42],[w,0]],'#836c5f');for(let row=0;row<5;row++){const y=-h*.13-row*h*.16,lim=w*(.91-row*.12);for(let i=0;i<5;i++){const x=-lim+(i+.5)*lim*2/5;pixelLine(c,[[x-4,y],[x-4,y-3],[x+3,y-3],[x+3,y+1]],row%2?'#e4b58b':'#c89470',2);}}}
+ else if(type==='crystal'){for(let i=0;i<5;i++){const x=(i-2)*w*.35,ht=h*(.45+.55*Math.cos((i-2)*.55)),a=w*.24,lean=(i-2)*4;poly(c,[[x-a,0],[x-a+lean,-ht*.78],[x+lean,-ht],[x+a+lean,-ht*.78],[x+a,0]],'#426e83');poly(c,[[x-a+1,0],[x-a+lean+1,-ht*.78],[x+lean,-ht],[x+lean,0]],'#8cd4d4');poly(c,[[x+lean,-ht],[x+a+lean,-ht*.78],[x+lean,-ht*.68],[x-a+lean,-ht*.78]],'#d5f1e5');} }
+}
 function drawDecor(c,o,time=0,ground=surfaceY(o.x)){const def=decorations[o.type],w=def.width/2,h=def.height; c.save();c.translate(Math.round(o.x),Math.round(ground));c.scale(o.flip*(o.scaleX??o.scale),o.scaleY??o.scale);const wave=(u,k=0)=>{const flow=c===ctx?waterFlow(ground-h*u*(o.scaleY??o.scale)):0;return u*u*(Math.sin(time*(.85+Math.abs(flow)*.12)+o.phase+k-u*2.6)*(5+Math.abs(flow)*.55)+flow*o.flip*1.05);};
 if(o.type==='grass'){for(let i=0;i<7;i++){const x=(i-3)*2.8,ht=h*(.62+.38*Math.sin((i+1)*.64)),lean=(i-3)*3;const points=[];for(let j=0;j<=6;j++){const u=j/6;points.push([x+lean*u+wave(u,i*.6),-ht*u]);}const ww=2.1;poly(c,[...points.map(([x,y],j)=>[x-ww*(1-j/7),y]),...points.map(([x,y],j)=>[x+ww*(1-j/7),y]).reverse()],i%2?'#347c58':'#67a965');}}
 else if(o.type==='leaf'||o.type==='redplant'){const red=o.type==='redplant',base=red?'#a44f5f':'#397d56',light=red?'#e08a82':'#81b879',dark=red?'#743e55':'#265c4c';for(let i=0;i<3;i++){const lean=(i-1)*9,ht=h*(i===1?1:.8);const stem=[];for(let j=0;j<=6;j++){const u=j/6;stem.push([lean*u+wave(u,i),-ht*u]);}poly(c,[...stem.map(([x,y])=>[x-1,y]),...stem.map(([x,y])=>[x+1,y]).reverse()],dark);for(let j=1;j<5;j++){const u=j/5,x=lean*u+wave(u,i),y=-ht*u,side=(j+i)%2?1:-1,l=(red?8:13)*(1-u*.4);poly(c,[[x,y],[x+side*l*.55,y-6],[x+side*l,y-9],[x+side*l*.86,y-2],[x+side*l*.35,y+2]],j%2?light:base);}}}
 else if(o.type==='stone'){poly(c,[[-w,0],[-w*.92,-h*.55],[-w*.52,-h*.88],[w*.15,-h],[w*.78,-h*.70],[w,0]],'#4b646c');poly(c,[[-w*.82,-h*.48],[-w*.49,-h*.8],[w*.10,-h*.91],[w*.57,-h*.65],[w*.18,-h*.29],[-w*.45,-h*.24]],'#9aa9a5');poly(c,[[w*.18,-h*.29],[w*.57,-h*.65],[w*.87,-h*.42],[w*.9,0],[0,0]],'#6f8588');}
-else if(o.type==='wood'){poly(c,[[-w,0],[-w*.75,-h*.22],[-w*.31,-h*.35],[w*.21,-h*.76],[w*.37,-h],[w*.56,-h*.88],[w*.31,-h*.43],[w*.75,-h*.57],[w*.85,-h*.42],[w*.45,-h*.23],[w,0]],'#503f39');poly(c,[[-w*.83,-3],[-w*.30,-h*.25],[w*.36,-h*.88],[w*.43,-h*.86],[w*.18,-h*.33],[w*.71,-h*.48],[w*.73,-h*.43],[w*.23,-h*.18],[w*.72,-3]],'#987455');rect(c,-w*.55,-5,12,2,'#c19467');}
-else {poly(c,[[-w,0],[-w,-h*.55],[-w*.70,-h*.86],[0,-h],[w*.66,-h*.86],[w,-h*.55],[w,0]],'#786b60');poly(c,[[-w*.85,-h*.51],[-w*.58,-h*.78],[0,-h*.91],[w*.58,-h*.75],[w*.83,-h*.52],[w*.64,-h*.37],[0,-h*.66],[-w*.64,-h*.37]],'#bb9c80');poly(c,[[-w*.49,0],[-w*.49,-h*.37],[-w*.25,-h*.58],[w*.25,-h*.58],[w*.49,-h*.37],[w*.49,0]],'#20343b');}c.restore();}
+else if(o.type==='wood'||o.type==='gate'||o.type==='cave'||extraDecor.has(o.type)){const sprite=ornamentSprite(o);c.imageSmoothingEnabled=false;c.drawImage(sprite,-sprite.width/2,-def.height-1);}
+ else if(o.type==='pipe'){
+ // Ceramic tunnel, with two recessed openings and a curved, ribbed outer wall.
+ poly(c,[[-w,0],[-w,-h*.78],[-w*.79,-h], [w*.79,-h],[w,-h*.78],[w,0]],'#664a43');
+ poly(c,[[-w*.79,-h], [w*.79,-h],[w*.97,-h*.78],[-w*.97,-h*.78]],'#d9a17c');
+ poly(c,[[-w*.91,-h*.76],[w*.91,-h*.76],[w*.91,-h*.12],[-w*.91,-h*.12]],'#ab7258');
+ rect(c,-w*.72,-h*.64,w*1.44,h*.12,'#c58a68');rect(c,-w*.70,-h*.20,w*1.4,h*.09,'#805448');
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);
+  poly(c,[[w*.55,0],[w*.46,-h*.22],[w*.46,-h*.67],[w*.62,-h*.91],[w*.85,-h*.91],[w,-h*.70],[w,-h*.16],[w*.87,0]],'#e0ad85');
+  poly(c,[[w*.64,-h*.08],[w*.57,-h*.25],[w*.57,-h*.64],[w*.68,-h*.79],[w*.82,-h*.79],[w*.91,-h*.63],[w*.91,-h*.22],[w*.82,-h*.08]],'#26363a');
+  poly(c,[[w*.65,-h*.10],[w*.60,-h*.23],[w*.85,-h*.23],[w*.82,-h*.10]],'#684e43');
+  c.restore();
+ }
+ }
+ else if(o.type==='shell'){
+ // A spiral shell lying on the sand, with a shaded opening at the wide end.
+ poly(c,[[-w,0],[-w,-h*.22],[-w*.72,-h*.54],[-w*.45,-h*.81],[-w*.05,-h],[w*.34,-h*.90],[w*.66,-h*.62],[w*.84,-h*.37],[w,0]],'#a67b65');
+ poly(c,[[-w*.91,-h*.22],[-w*.67,-h*.49],[-w*.39,-h*.76],[-w*.05,-h*.91],[w*.30,-h*.81],[w*.50,-h*.56],[w*.34,-h*.39],[-w*.03,-h*.36],[-w*.48,-h*.22]],'#ead2a4');
+ pixelLine(c,[[-w*.70,-h*.20],[-w*.49,-h*.40],[-w*.35,-h*.65],[-w*.04,-h*.79],[w*.23,-h*.69],[w*.31,-h*.51],[w*.16,-h*.43],[-w*.05,-h*.50],[-w*.03,-h*.61]],'#bb9277',3);
+ poly(c,[[w*.10,0],[w*.02,-h*.22],[w*.22,-h*.47],[w*.55,-h*.48],[w*.78,-h*.29],[w*.95,0]],'#f5d9b2');
+ poly(c,[[w*.23,0],[w*.17,-h*.20],[w*.32,-h*.35],[w*.52,-h*.35],[w*.68,-h*.20],[w*.78,0]],'#3f3a3d');
+ rect(c,-w*.76,-h*.10,w*.65,2,'#d1ad87');
+ }
+ else if(o.type==='coral'){
+ for(let i=0;i<7;i++){const x=(i-3)*w*.24,top=-h*(.62+.32*Math.cos(i-3)),lean=(i-3)*w*.16;pixelLine(c,[[x,0],[x+lean*.55,top*.52],[x+lean,top]],'#a54f64',5);pixelLine(c,[[x+lean*.55,top*.52],[x+lean-8,top*.76],[x+lean-10,top*.89]],'#e78c88',3);pixelLine(c,[[x+lean*.7,top*.65],[x+lean+7,top*.82]],'#e8a39c',3);rect(c,x+lean-2,top-2,4,4,'#f6b6a0');}
+ poly(c,[[-w*.8,0],[-w*.45,-7],[w*.45,-8],[w*.85,0]],'#8b5361');
+ }
+ else if(o.type==='anemone'){
+ poly(c,[[-w*.72,0],[-w*.51,-h*.20],[-w*.61,-h*.31],[w*.61,-h*.31],[w*.51,-h*.20],[w*.72,0]],'#9a706e');
+ for(let i=0;i<11;i++){const u=(i-5)/5,xx=u*w*.61,ht=h*(.52+.36*Math.cos(u*1.4));const xx2=xx+u*w*.28+wave(1,i*.7);pixelLine(c,[[xx,-h*.22],[xx+u*w*.13+wave(.45,i*.7),-ht*.68],[xx2,-ht]],i%2?'#d7a8b4':'#a881b2',4);rect(c,xx2-1,-ht-1,3,3,i%2?'#f6d4bd':'#e8c2e3');}
+ }
+c.restore();}
 // Use the previous random scale midpoint as the reference size. Plants grow only vertically;
 // solid decor uses sqrt(area factor) in both dimensions, not the area factor on each axis.
 const DECOR_BASE=.825;
+const boostedDecor=type=>type==='cave'||type==='gate';
+function decorScales(type,multiplier,sizeBoost=1){
+ const d=decorations[type],plant=!!d.plant;
+ // Extra linear scale for cave/gate; keep a safe top margin on every valid sand profile.
+ const scale=DECOR_BASE*Math.sqrt(multiplier)*(boostedDecor(type)?sizeBoost:1);
+ const safe=boostedDecor(type)?Math.min(scale,202/d.height):scale;
+ return {scaleX:plant?DECOR_BASE:safe,scaleY:plant?DECOR_BASE*multiplier:safe};
+}
 function decorHalfWidth(o){const d=decorations[o.type];return (d.plant?Math.max(28,d.width/2):d.width/2)*o.scaleX+2;}
 function placement(o,others){
- const w=decorHalfWidth(o),lo=w+3,hi=W-w-3;
+ const w=decorHalfWidth(o),margin=['gate','bridge'].includes(o.type)?96:['pipe','wreck'].includes(o.type)?90:3,lo=Math.min(W/2,w+margin),hi=Math.max(W/2,W-w-margin);
  let best=lo,bestScore=Infinity;
  for(let i=0;i<160;i++){
-  const x=rand(lo,hi);let score=0;
+  const x=density==='spacious'?mix(lo,hi,i/159):rand(lo,hi);let score=0;
   for(const p of others){const pw=decorHalfWidth(p),dist=Math.abs(x-p.x),span=w+pw+3;
-   const overlap=Math.max(0,1-dist/span),sameLayer=!!decorations[p.type].plant===!!decorations[o.type].plant;
-   score+=overlap*overlap*(sameLayer?1:.6)+Math.max(0,1-dist/9)*3;
+   const overlap=Math.max(0,1-dist/span),sameLayer=Math.abs(p.z-o.z)<.33;
+   score+=overlap*overlap*(density==='spacious'?10:sameLayer?1:.6)+Math.max(0,1-dist/9)*3;
   }
   // Prefer a clean gap when available. At higher density, accept the least crowded location.
-  if(score===0)return x;
-  score+=rand(0,.035);
+  if(score===0&&density!=='spacious')return x;
+  score+=density==='spacious'?rand(0,.00001):rand(0,.035);
   if(score<bestScore){best=x;bestScore=score;}
  }
  return best;
 }
 function makeDecor(type){
  const plant=!!decorations[type].plant,multiplier=1+Math.floor(Math.random()*(plant?4:3));
- const scaleX=DECOR_BASE*(plant?1:Math.sqrt(multiplier)),scaleY=DECOR_BASE*(plant?multiplier:Math.sqrt(multiplier));
- const o={id:decorId++,type,multiplier,scaleX,scaleY,flip:Math.random()<.5?-1:1,phase:rand(0,TAU)};
+ const sizeBoost=boostedDecor(type)?(10+Math.floor(Math.random()*11))/10:1;
+ const o={id:decorId++,type,multiplier,sizeBoost,...decorScales(type,multiplier,sizeBoost),flip:Math.random()<.5?-1:1,phase:rand(0,TAU),z:Math.random(),...(type==='wood'?{shapeSeed:Math.floor(Math.random()*4294967296)}:{})};
  o.x=placement(o,decor);return o;
 }
-function layoutRefresh(msg){$('layoutStatus').textContent=msg+'（'+decor.length+' / '+DECOR_LIMIT+'こ）';for(const b of document.querySelectorAll('[data-sand]'))b.setAttribute('aria-pressed',String(b.dataset.sand===sandType));for(const b of document.querySelectorAll('[data-decor]'))b.disabled=decor.length>=DECOR_LIMIT;$('sandShuffle').disabled=sandType==='none';for(const id of ['decorUndo','decorClear','decorShuffle'])$(id).disabled=!decor.length;render();}
-function terrainChanged(){for(const p of food){if(p.settled)p.y=surfaceY(p.x)-2;else if(p.type!=='float'&&p.y>=surfaceY(p.x)-2){p.y=surfaceY(p.x)-2;p.settled=true;}}buildBackdrop();for(const f of fish){if(onFloor(species[f.type])){f.y=groundY(f);f.hop=0;}else f.y=Math.min(f.y,swimBottom(f));}}
+function clearGap(o,others){return others.every(p=>Math.abs(p.x-o.x)>=decorHalfWidth(p)+decorHalfWidth(o)+3);}
+function rearrangeDecor(){for(const f of fish)endDecorAction(f);const next=[];const order=density==='spacious'?decor.slice().sort((a,b)=>decorHalfWidth(b)-decorHalfWidth(a)):decor;for(const o of order){const moved={...o,z:Math.random()};moved.x=placement(moved,next);if(woodSprites.has(o))woodSprites.set(moved,woodSprites.get(o));next.push(moved);}const map=new Map(next.map(o=>[o.id,o]));decor=decor.map(o=>map.get(o.id));const crowded=density==='spacious'&&decor.some(o=>!clearGap(o,decor.filter(p=>p!==o)));layoutRefresh(crowded?'かざりが おおいよ。すきなものを のこしてね。':'あたらしい ばしょに ならべたよ！');}
+function layoutRefresh(msg){const pick=$('decorPick'),old=pick.value;pick.replaceChildren(new Option('えらんでね',''));for(const o of decor)pick.add(new Option(decorations[o.type].name+' #'+o.id+'（'+(o.z<.5?'おく':'てまえ')+'）',String(o.id)));pick.value=old;$('decorRemove').disabled=!pick.value;$('layoutStatus').textContent=msg+'（'+decor.length+' / '+DECOR_LIMIT+'こ）';for(const b of document.querySelectorAll('[data-sand]'))b.setAttribute('aria-pressed',String(b.dataset.sand===sandType));for(const b of document.querySelectorAll('[data-decor]'))b.disabled=decor.length>=DECOR_LIMIT;$('sandShuffle').disabled=sandType==='none';for(const id of ['decorUndo','decorClear','decorShuffle'])$(id).disabled=!decor.length;render();}
+function terrainChanged(){for(const f of fish)endDecorAction(f);for(const p of food){if(p.settled)p.y=surfaceY(p.x)-2;else if(p.type!=='float'&&p.y>=surfaceY(p.x)-2){p.y=surfaceY(p.x)-2;p.settled=true;}}buildBackdrop();for(const f of fish){if(onFloor(species[f.type])){f.y=groundY(f);f.hop=0;}else f.y=Math.min(f.y,swimBottom(f));}}
 function setupLayout(){for(const [type,d] of Object.entries(sands)){const b=document.createElement('button');b.type='button';b.className='layout-card';b.dataset.sand=type;const cv=document.createElement('canvas');cv.width=100;cv.height=50;const c=cv.getContext('2d');drawSand(c,type,[[0,15],[22,13],[50,18],[75,11],[100,15]],100,50);if(type!=='none')for(let i=0;i<120;i++){const x=(i*37)%100,y=19+(i*17)%31;rect(c,x,y,2,1,d.colors[i%d.colors.length]);}const name=document.createElement('span');name.textContent=d.name;b.append(cv,name);b.addEventListener('click',()=>{sandType=type;randomTerrain();terrainChanged();layoutRefresh(d.name+'に したよ！');});$('sandCards').append(b);}
-for(const [type,d] of Object.entries(decorations)){const b=document.createElement('button');b.type='button';b.className='layout-card';b.dataset.decor=type;const cv=document.createElement('canvas');cv.width=100;cv.height=50;drawDecor(cv.getContext('2d'),{type,x:50,scale:.72,flip:1,phase:1},0,45);const name=document.createElement('span');name.textContent=d.name;const plus=document.createElement('small');plus.textContent='＋ いれる';b.append(cv,name,plus);b.addEventListener('click',()=>{if(decor.length>=DECOR_LIMIT)return;const o=makeDecor(type);decor.push(o);layoutRefresh(d.name+'を いれたよ！');});$('decorCards').append(b);}
-$('sandShuffle').addEventListener('click',()=>{randomTerrain();terrainChanged();layoutRefresh('すなの かたちが かわったよ！');});$('decorUndo').addEventListener('click',()=>{if(decor.length)decor.pop();layoutRefresh('ひとつ かたづけたよ。');});$('decorClear').addEventListener('click',()=>{decor=[];layoutRefresh('かざりを かたづけたよ。');});$('decorShuffle').addEventListener('click',()=>{const next=[];for(const o of decor)next.push({...o,x:placement(o,next)});decor=next;layoutRefresh('あたらしい ばしょに ならべたよ！');});layoutRefresh('すきな かざりを いれてみよう！');}
+for(const [type,d] of Object.entries(decorations)){const b=document.createElement('button');b.type='button';b.className='layout-card';b.dataset.decor=type;const cv=document.createElement('canvas');cv.width=100;cv.height=50;drawDecor(cv.getContext('2d'),{type,x:50,scale:Math.min(.72,90/d.width,42/d.height),flip:1,phase:1},0,45);const name=document.createElement('span');name.textContent=d.name;const plus=document.createElement('small');plus.textContent='＋ いれる';b.append(cv,name,plus);b.addEventListener('click',()=>{if(decor.length>=DECOR_LIMIT)return;const o=makeDecor(type);if(density==='spacious'&&!clearGap(o,decor)){layoutRefresh('あきが ないよ。かざりを かたづけてね。');return;}decor.push(o);layoutRefresh(d.name+'を いれたよ！');});$('decorCards').append(b);}
+$('sandShuffle').addEventListener('click',()=>{randomTerrain();terrainChanged();layoutRefresh('すなの かたちが かわったよ！');});$('decorUndo').addEventListener('click',()=>{if(decor.length){const removed=decor.pop();for(const f of fish)if(f.action?.id===removed.id)endDecorAction(f);}layoutRefresh('ひとつ かたづけたよ。');});$('decorClear').addEventListener('click',()=>{for(const f of fish)endDecorAction(f);decor=[];layoutRefresh('かざりを かたづけたよ。');});$('decorShuffle').addEventListener('click',rearrangeDecor);$('decorFilter').addEventListener('change',()=>{const v=$('decorFilter').value;for(const b of document.querySelectorAll('[data-decor]'))b.hidden=v!=='all'&&decorCategory(b.dataset.decor)!==v;});$('decorPick').addEventListener('change',()=>{$('decorRemove').disabled=!$('decorPick').value;render();});$('decorRemove').addEventListener('click',()=>{const id=Number($('decorPick').value);if(!decor.some(o=>o.id===id))return;for(const f of fish)if(f.action?.id===id)endDecorAction(f);decor=decor.filter(o=>o.id!==id);layoutRefresh('えらんだ かざりを かたづけたよ。');persist();});layoutRefresh('かざりの ちかくで いきものが あそぶよ！');}
 // Each fish has its own motion state. No image or rendering logic is used here.
 const STANDARD=Object.freeze({body:1,tail:1,dorsal:1,pectoral:1});
 function makeParts(standard=false){return standard?{...STANDARD}:Object.fromEntries(Object.keys(STANDARD).map(k=>[k,1+Math.floor(Math.random()*4)]));}
@@ -223,7 +371,7 @@ function fitParts(parts,type="goldfish"){
  const fit=Math.min(1,56/x,34/y);return {fit,x:x*fit,y:y*fit};
 }
 function targetDepth(f){const sp=species[f.type];return rand(...(sp.zone||[48,FLOOR-45]));}
-function makeFish(type='goldfish'){const id=nextId++,parts=makeParts(id===1),sp=species[type];const f={id,parts,bounds:fitParts(parts,type),type,x:id===1?W*.48:rand(85,W-85),y:id===1?H*.44:rand(...(sp.zone||[60,FLOOR-47])),dir:id===1?1:(Math.random()<.5?-1:1),vx:0,vy:0,phase:rand(0,TAU),size:id===1?1:rand(.90,1.12),cruise:rand(.85,1.13),state:'swim',timer:rand(3,8),targetY:0,turnTime:0,turnFrom:1,turnTo:1,turnFlip:false,turnDuration:1.45,turnFace:1,turnArc:1,turnV:0,tailFlow:0,depth:rand(.86,1.04),pitch:0,lane:id===1?1:(Math.random()<.5?0:1),laneTurnDone:false,foodScan:rand(.35,1.6)};f.targetY=targetDepth(f);if(type!=='goldfish'){const extent=creatureExtent(f);f.y=clamp(f.y,extent+5,FLOOR-extent-4);}if(!onFloor(sp))f.y=Math.min(f.y,swimBottom(f));if(onFloor(sp)){f.depth=1;f.y=groundY(f);f.targetY=f.y;f.hop=0;f.hopTimer=rand(5,13);}return f;}
+function makeFish(type='goldfish'){const id=nextId++,parts=makeParts(id===1),sp=species[type];const f={id,parts,bounds:fitParts(parts,type),type,x:id===1?W*.48:rand(85,W-85),y:id===1?H*.44:rand(...(sp.zone||[60,FLOOR-47])),dir:id===1?1:(Math.random()<.5?-1:1),vx:0,vy:0,phase:rand(0,TAU),size:id===1?1:rand(.90,1.12),cruise:rand(.85,1.13),state:'swim',timer:rand(3,8),targetY:0,turnTime:0,turnFrom:1,turnTo:1,turnFlip:false,turnDuration:1.45,turnFace:1,turnArc:1,turnV:0,tailFlow:0,depth:rand(.86,1.04),pitch:0,lane:id===1?1:(Math.random()<.5?0:1),laneTurnDone:false,foodScan:rand(.35,1.6)};f.personality=Math.floor(Math.random()*6);f.targetY=targetDepth(f);if(type!=='goldfish'){const extent=creatureExtent(f);f.y=clamp(f.y,extent+5,FLOOR-extent-4);}if(!onFloor(sp))f.y=Math.min(f.y,swimBottom(f));if(onFloor(sp)){f.depth=1;f.y=groundY(f);f.targetY=f.y;f.hop=0;f.hopTimer=rand(5,13);}return f;}
 // lane 0 = behind the decorations, lane 1 = in front. Keep depth (sprite scale) separate.
 function decorCovers(f){
  const a=(f.bounds.radius!=null?f.bounds.radius+5:f.bounds.x+f.bounds.y*.2+5)*f.size*f.depth,b=(f.bounds.radius!=null?f.bounds.radius+5:f.bounds.y+f.bounds.x*.18+5)*f.size*f.depth;
@@ -292,7 +440,7 @@ function updateJelly(f,dt){steerJelly(f,dt);}
 function updateFish(f,dt){const sp=species[f.type];if(sp.other==='jelly'){updateJelly(f,dt);return;}if(onFloor(sp)){updateCrust(f,dt);return;}f.timer-=dt;const nearWall=(f.dir===1&&f.x>W-86)||(f.dir===-1&&f.x<86);if(f.state!=='turn'&&nearWall)beginTurn(f);
 if(f.state==='swim'&&f.timer<=0){const r=Math.random();if(r<.38)beginTurn(f);else if(r<.56){f.state='hover';f.timer=rand(1,2.8);}else{f.targetY=targetDepth(f);f.timer=rand(3,7);}}
 if(f.state==='hover'&&f.timer<=0){f.state='swim';f.timer=rand(3,7);f.targetY=targetDepth(f);}
-let desired=sp.speed*f.cruise*f.dir;let vertical=clamp((f.targetY-f.y)*.16,-9,9)+Math.sin(f.phase*.38)*1.6;
+let desired=sp.speed*f.cruise*f.dir*(temperament(f)===0?.78:temperament(f)===1?1.17:1);let vertical=clamp((f.targetY-f.y)*.16,-9,9)+Math.sin(f.phase*.38)*1.6;
 if(f.state==='hover'){desired=f.dir*1.4;vertical=Math.sin(f.phase*.6)*1.3;}
 if(f.state==='turn'){f.turnTime+=dt;const pose=turnPose(f),{p,side,front}=pose;turnLane(f,pose);desired=f.turnFrom*side*sp.speed*f.cruise*(.62+.38*Math.abs(side));vertical=mix(f.turnV,vertical,smooth(p))*(1-front*.65)+f.turnArc*front*7.5;if(side<=0&&!f.turnFlip){f.dir=f.turnTo;f.turnFlip=true;}if(p>=1){f.state='swim';f.timer=rand(3,8);f.targetY=sp.zone?targetDepth(f):clamp(f.y+rand(-55,55),48,FLOOR-45);}}
 const ease=1-Math.exp(-dt*3.5);f.vx=mix(f.vx,desired,ease);f.vy=mix(f.vy,vertical,ease);f.x=clamp(f.x+f.vx*dt,76,W-76);const extent=creatureExtent(f);f.y=clamp(f.y+f.vy*dt,f.type==='goldfish'?Math.max(45,extent+5):extent+5,swimBottom(f));f.pitch=mix(f.pitch,clamp(f.vy/38,-.18,.18),ease);f.tailFlow=mix(f.tailFlow,clamp(Math.abs(f.vx)/sp.speed,0,1.4),1-Math.exp(-dt*2));f.phase=(f.phase+dt*(1.9+f.tailFlow*2.3)*(sp.rate||1))% (TAU*200);}
@@ -318,8 +466,8 @@ function updateFood(dt){const before=food.length;for(const p of food){p.age+=dt;
  if(p.type==='float'){p.x=clamp(p.x+(p.vx*.18+Math.sin(p.age*1.4+p.phase)*1.8+waterFlow(p.y))*dt,85,W-85);p.y=mix(p.y,p.baseY+Math.sin(p.age*1.6+p.phase)*1.7,1-Math.exp(-dt*2));}
  else if(p.settled){p.y=floor;}
  else{p.x=clamp(p.x+((p.type==='flake'?Math.sin(p.age*2+p.phase)*5+p.vx*.4:p.vx*.22)+waterFlow(p.y)*(p.type==='flake'?1:.55))*dt,85,W-85);p.y=Math.min(surfaceY(p.x)-2,p.y+p.rate*dt);p.settled=p.y>=surfaceY(p.x)-2-.01;}}
- food=food.filter(p=>p.age<FOOD[p.type].life);if(food.length!==before)foodDirty=true;
- for(const e of foodEffects){e.age+=dt;}foodEffects=foodEffects.filter(e=>e.age<.32);
+ compact(food,p=>p.age<FOOD[p.type].life);if(food.length!==before)foodDirty=true;
+ for(const e of foodEffects){e.age+=dt;}compact(foodEffects,e=>e.age<.32);
 }
 function edible(f,p){const sp=species[f.type];if(onFloor(sp))return p.type!=='float'&&p.y>=surfaceY(p.x)-13;if(sp.other==='jelly')return p.type==='flake'&&!p.settled;if(p.type==='tablet')return f.type==='cory'&&p.settled;if(p.settled)return f.type==='cory';return true;}
 function mouth(f){const sp=species[f.type],sc=f.size*f.depth,b=f.parts.body*f.bounds.fit*sc,w=sp.bodyWidth*b/2,h=sp.bodyHeight*b/2;
@@ -353,8 +501,71 @@ function feedMove(f,p,dt){const sp=species[f.type];if(sp.other==='jelly'){steerJ
  const reachY=crust?Math.max(8,f.bounds.bottom*f.size+4):p.settled&&bottomFeeder?Math.max(8,swimBottom(f)<p.y?p.y-swimBottom(f)+5:8):Math.max(6,Math.abs(ty-(p.y-offY))+5);
  if(Math.abs(p.x-a.x)<Math.max(5,crab?m.w+6:6)&&Math.abs(p.y-a.y)<reachY&&Math.abs(f.y-ty)<7){eatFood(f,p,a);}
 }
+// Environmental actions use local perception, a bounded state machine and normalized waypoints.
+const actionClaimed=new Map(),foodClaimed=new Map(),foodAvailable=new Map();
+function endDecorAction(f){if(!f.action)return;f.action=null;f.actionWait=rand(12,27);f.state='swim';f.timer=rand(3,7);f.targetY=targetDepth(f);if(onFloor(species[f.type])){f.hop=0;f.hopTimer=rand(5,13);}}
+function decorActionKind(f,o){const sp=species[f.type];if(sp.other==='jelly')return null;
+ if(['cave','boulder'].includes(o.type)&&sp.crust)return 'hide';
+ if(o.type==='wood'&&(sp.crust==='shrimp'||sp.other==='snail'))return 'climb';
+ if(['gate','bridge'].includes(o.type)&&!onFloor(sp))return 'pass';
+ if(o.type==='pipe'&&(!onFloor(sp)||sp.crust==='shrimp'))return 'pipe';
+ if(o.type==='shell'&&sp.crust==='crab')return 'hide';
+ if(o.type==='anemone'&&f.type==='clown')return 'home';
+ if(['coral','brain'].includes(o.type)&&['clown','tang','yellowTang','neon','guppy'].includes(f.type))return 'hideCoral';
+ if(o.type==='wreck'&&!onFloor(sp))return 'hideCoral';
+ if(o.type==='ruin'&&!onFloor(sp))return 'hideCoral';
+ if(o.type==='treasure'&&sp.crust)return 'explore';
+ if(o.type==='crystal'&&!onFloor(sp))return 'hideCoral';
+ return null;
+}
+function actionGeometry(f,o,kind){const d=decorations[o.type],w=d.width*o.scaleX/2,h=d.height*o.scaleY,g=surfaceY(o.x),extent=creatureExtent(f),floor=onFloor(species[f.type]);
+ let y=kind==='pass'?g-h*(o.type==='bridge'?.27:.40):kind==='pipe'&&!floor?g-h*.44:kind==='home'||kind==='hideCoral'?g-h*.60:g-(f.bounds.bottom||0)*f.size;
+ const xPad=Math.max(7,(f.bounds.x||0)*f.size*f.depth*.62),yPad=(f.bounds.y||0)*f.size*f.depth;
+ if(kind==='pass'&&(yPad+2>h*(o.type==='bridge'?.23:.29)||xPad>w*.59||o.x-w-xPad<76||o.x+w+xPad>W-76))return null;
+ const through=kind==='pass'||kind==='pipe',lo=floor?56:76,hi=W-lo;
+ if(kind==='pipe'&&(yPad+1>h*(floor?.45:.34)||xPad>w*.85||o.x-w-xPad<lo||o.x+w+xPad>hi))return null;
+ if(o.type==='shell'&&(xPad>w*.7||yPad>h*.65))return null;
+ if(!floor){const min=f.type==='goldfish'?Math.max(45,extent+5):extent+5, max=swimBottom(f);if(through&&(y<min||y>max))return null;y=clamp(y,min,max);if(!through&&y>g-h*.20)return null;}
+ const side=o.type==='shell'?o.flip:(f.x<o.x?-1:1),reach=through?w+xPad+3:o.type==='shell'?w+xPad*.45:Math.min(w*.8+5,36);
+ return {x:o.x,y,entry:clamp(o.x+side*reach,lo,hi),exit:clamp(o.x-side*reach,lo,hi),g,h,w,side};
+}
+function tryDecorAction(f,dt){f.actionWait=(f.actionWait??rand(1,5))-dt;if(f.actionWait>0||f.state==='turn'||!decor.length)return;f.actionWait=rand(2,5);let best=null,bestG=null,bestKind=null,bestD=Infinity;
+ for(const o of decor){if(actionClaimed.has(o.id))continue;const kind=decorActionKind(f,o);if(!kind)continue;const g=actionGeometry(f,o,kind);if(!g)continue;const d=Math.hypot(f.x-g.entry,f.y-g.y);if(d<(kind==='home'?105:83)&&d<bestD){best=o;bestG=g;bestKind=kind;bestD=d;}}
+ if(!best||Math.random()>(bestKind==='home'?.65:temperament(f)===4?.65:temperament(f)===2&&bestKind==='hide'?.65:.38))return;
+ f.action={id:best.id,kind:bestKind,stage:0,t:0,elapsed:0,entry:bestG.entry,exit:bestG.exit,x:bestG.x,y:bestG.y,oldLane:f.lane,side:bestG.side};actionClaimed.set(best.id,f.id);f.hop=0;
+}
+function actionMove(f,x,y,dt){const sp=species[f.type],floor=onFloor(sp),dx=x-f.x,dy=y-f.y,dist=Math.hypot(dx,dy),v=sp.speed*(floor?1.15:1.05);
+ if(f.state==='turn'){updateFish(f,dt);return false;}
+ if(Math.abs(dx)>5&&dx*f.dir<0&&sp.crust!=='crab'){beginTurn(f);return false;}
+ if(sp.crust==='crab'&&Math.abs(dx)>5)f.dir=dx>0?1:-1;
+ const d=Math.min(dist,v*dt),oldX=f.x,oldY=f.y;if(dist>.01){f.x+=dx/dist*d;f.y+=dy/dist*d;}f.vx=(f.x-oldX)/Math.max(.001,dt);f.vy=(f.y-oldY)/Math.max(.001,dt);f.pitch=floor?0:mix(f.pitch,clamp(f.vy/45,-.25,.25),.12);f.tailFlow=mix(f.tailFlow,clamp(v/sp.speed,0,1.4),.15);f.phase=(f.phase+dt*(2+f.tailFlow*3)*(sp.rate||1))%(TAU*200);f.state='swim';return dist<=Math.max(1.6,v*dt);}
+function updateDecorAction(f,dt){const a=f.action,o=decor.find(o=>o.id===a.id);if(!o||Math.abs(o.x-a.x)>.1){endDecorAction(f);return false;}
+ a.elapsed+=dt;if(a.elapsed>55){endDecorAction(f);return false;}
+ const g=surfaceY(o.x),floor=onFloor(species[f.type]),ground=g-(f.bounds.bottom||0)*f.size;
+ if(a.stage===0){const y=floor?ground:a.y;if(actionMove(f,a.entry,y,dt)){a.stage=1;a.t=0;if(a.kind==='pass'||a.kind==='pipe'||a.kind==='hideCoral'||a.kind==='home'||a.kind==='hide')f.lane=0;}return true;}
+ if(a.stage===1){let y=floor?ground:a.y;let x=o.type==='shell'?a.x+o.flip*decorations.shell.width*o.scaleX*.20:a.x;
+  if(a.kind==='climb'){const h=decorations[o.type].height*o.scaleY; x=clamp(o.x+o.flip*decorations[o.type].width*.18*o.scaleX,56,W-56);y=ground-h*.64;}
+  if(actionMove(f,x,y,dt)){a.stage=2;a.t=(a.kind==='pass'||a.kind==='pipe')?0:rand(6,14);f.vx=0;f.vy=0;if(a.kind==='hide')f.lane=0;}return true;}
+ if(a.stage===2){if(a.kind==='pass'||a.kind==='pipe'){a.stage=3;return true;}a.t-=dt;f.phase=(f.phase+dt*.8)%(TAU*200);f.tailFlow=mix(f.tailFlow,.12,.1);if(a.t<=0){a.stage=3;}return true;}
+ if(a.stage===3){const through=a.kind==='pass'||a.kind==='pipe',x=through?a.exit:a.entry,y=floor?surfaceY(x)-(f.bounds.bottom||0)*f.size:a.y;if(actionMove(f,x,y,dt)){f.lane=a.kind==='pass'?1-a.oldLane:a.oldLane;endDecorAction(f);}return true;}
+ return false;
+}
+const PERSONALITIES=['のんびり','げんき','はずかしがり','くいしんぼう','こうきしん','きまぐれ'];
+function temperament(f){return f.personality??(f.id%PERSONALITIES.length);}
+const RARE_NAMES={surface:'みずめんで ぱくぱく',dart:'すいすい',flare:'ひれを ひろげる',puff:'ふくらむ',peck:'すなを さがす',peek:'かおを だす',groom:'おていれ',back:'うしろに さがる',claw:'はさみを あげる',shell:'からに かくれる',wall:'かべを のぼる',glide:'ふわふわ'};
+function rareKind(f){const sp=species[f.type];if(sp.other==='jelly')return 'glide';if(sp.other==='snail')return 'wall';if(f.type==='hermit')return 'shell';if(f.type==='cray')return 'back';if(sp.crust==='crab')return 'claw';if(sp.crust==='shrimp')return 'groom';return ({goldfish:'surface',medaka:'dart',guppy:'flare',betta:'flare',puffer:'puff',cory:'peck',clown:'peek'})[f.type]||'dart';}
+function endRare(f){if(!f.rare)return;f.rare=null;f.rareWait=rand(28,75);f.chew=0;f.state='swim';f.timer=rand(3,7);f.targetY=targetDepth(f);f.pitch=0;}
+function tryRare(f,dt){if(!rareEnabled||f.rare||f.action||f.state==='turn')return;f.rareWait=(f.rareWait??rand(12,40))-dt;if(f.rareWait>0)return;f.rareWait=rand(12,32);if(Math.random()>(temperament(f)===5?.65:.42))return;const kind=rareKind(f);let home=null;if(kind==='peek'){home=decor.find(o=>o.type==='anemone'&&Math.abs(o.x-f.x)<100);if(!home)return;}if(kind==='wall'&&Math.min(f.x,W-f.x)>110)return;const duration=kind==='wall'?18:kind==='surface'||kind==='peck'||kind==='peek'?12:kind==='glide'?8:kind==='dart'||kind==='back'?2.4:4.5;f.rare={kind,t:0,duration,x:f.x,y:f.y,home:home?.id};}
+function updateRare(f,dt){const r=f.rare;if(!r)return false;r.t+=dt;const sp=species[f.type],k=r.kind;if(r.t>=r.duration){endRare(f);return false;}const u=r.t/r.duration;
+ if(k==='glide'){steerJelly(f,dt*.36);return true;}
+ if(k==='dart'||k==='back'){const dir=k==='back'?-f.dir:f.dir,lim=onFloor(sp)?56:76;f.vx=dir*sp.speed*(1+1.3*Math.sin(Math.PI*u));f.x=clamp(f.x+f.vx*dt,lim,W-lim);if(onFloor(sp))f.y=groundY(f);else f.y=Math.min(f.y,swimBottom(f));f.phase=(f.phase+dt*9)%(TAU*200);return true;}
+ if(k==='wall'){const left=r.x<W/2,edge=Math.max(5,(f.bounds.y+3)*f.size),wallX=left?edge:W-edge;const a=smooth(clamp(u/.22,0,1))*smooth(clamp((1-u)/.22,0,1)),climb=smooth(clamp((u-.22)/.28,0,1))*smooth(clamp((.78-u)/.28,0,1));f.x=mix(r.x,wallX,a);f.y=surfaceY(f.x)-(f.bounds.bottom||0)*f.size-65*climb;f.dir=left?-1:1;f.pitch=-Math.PI/2*a;f.vx=0;f.vy=0;f.phase=(f.phase+dt*2)%(TAU*200);return true;}
+ if(k==='surface'||k==='peck'||k==='peek'){const e=creatureExtent(f),o=k==='peek'?decor.find(o=>o.id===r.home):null;if(k==='peek'&&!o){endRare(f);return false;}const targetY=k==='surface'?Math.max(45,e+5):k==='peck'?swimBottom(f):clamp(surfaceY(o.x)-decorations[o.type].height*o.scaleY*.8,e+5,swimBottom(f));const targetX=o?clamp(o.x+o.flip*decorations[o.type].width*o.scaleX*.28,76,W-76):r.x;if(u<.62){actionMove(f,targetX,targetY,dt);if(o)f.lane=0;}else{f.vx=0;f.vy=0;f.chew=.32*((r.t*3)%1);f.pitch=k==='peck'?.24:k==='surface'?-.16:0;}return true;}
+ if(k==='puff'){const e=creatureExtent(f)*1.27;f.y=clamp(f.y,e+5,surfaceY(f.x)-e-4);}f.vx=0;f.vy=0;f.phase=(f.phase+dt*(k==='groom'?8:2.2))%(TAU*200);if(onFloor(sp))f.y=mix(f.y,groundY(f),Math.min(1,dt*4));return true;
+}
+function rareAmount(f,kind){return f.rare?.kind===kind?Math.sin(Math.PI*clamp(f.rare.t/f.rare.duration,0,1)):0;}
 function stepCreatures(dt){
- const claimed=new Map(),available=new Map(food.map(p=>[p.id,p]));
+ const claimed=foodClaimed,available=foodAvailable;claimed.clear();available.clear();actionClaimed.clear();for(const p of food)available.set(p.id,p);for(const f of fish)if(f.action)actionClaimed.set(f.action.id,f.id);
  // Reserve valid existing targets first, regardless of creature array order.
  for(const f of fish){
   f.chew=Math.max(0,(f.chew||0)-dt);f.foodDelay=Math.max(0,(f.foodDelay||0)-dt);
@@ -366,13 +577,14 @@ function stepCreatures(dt){
  for(const f of fish){
   let target=available.get(f.foodId)||null;
   if(!target){
-   if(f.foodScan<=0){f.foodScan=rand(.45,1.55);if(food.length&&f.foodDelay<=0)target=chooseFood(f,claimed);}
+   if(f.foodScan<=0){f.foodScan=rand(.45,1.55)*(temperament(f)===3?.7:1);if(food.length&&f.foodDelay<=0)target=chooseFood(f,claimed);}
    if(target){f.foodId=target.id;claimed.set(target.id,f.id);}
   }
-  if(target){feedMove(f,target,dt);}
-  else {if(f.state==='feed'){f.state='swim';f.timer=rand(2,5);f.targetY=targetDepth(f);if(onFloor(species[f.type]))f.hopTimer=rand(5,13);}updateFish(f,dt);}
-  if(!onFloor(species[f.type])&&species[f.type].other!=='jelly'){f.x=clamp(f.x+waterFlow(f.y)*dt*(target ? .10 : .28),76,W-76);f.y=Math.min(f.y,swimBottom(f));}
+  if(target){endRare(f);endDecorAction(f);feedMove(f,target,dt);}
+  else {if(f.state==='feed'){f.state='swim';f.timer=rand(2,5);f.targetY=targetDepth(f);if(onFloor(species[f.type]))f.hopTimer=rand(5,13);}if(!f.action&&!f.rare)tryDecorAction(f,dt);if(!f.action)tryRare(f,dt);if(f.action){if(!updateDecorAction(f,dt))updateFish(f,dt);}else if(!updateRare(f,dt))updateFish(f,dt);}
+  if(!f.action&&!f.rare&&!onFloor(species[f.type])&&species[f.type].other!=='jelly'){f.x=clamp(f.x+waterFlow(f.y)*dt*(target ? .10 : .28),76,W-76);f.y=Math.min(f.y,swimBottom(f));}
  }
+ claimed.clear();available.clear();actionClaimed.clear();
 }
 function drawFoodEffects(c,lane){for(const e of foodEffects){if(e.lane!==lane)continue;const u=smooth(e.age/.22);c.save();c.globalAlpha=1-Math.max(0,(e.age-.16)/.16);const x=mix(e.x,e.tx,u),y=mix(e.y,e.ty,u);rect(c,x,y,2,2,FOOD[e.type].light);if(e.age>.13){rect(c,e.tx-3,e.ty-3,1,1,'#fff3bc');rect(c,e.tx+3,e.ty-5,1,1,'#fff3bc');}c.restore();}}
 // Local 2.5D projection: the body and fins have real depth offsets, but the final image is a 2D pixel sprite.
@@ -476,7 +688,7 @@ function coloredFin(c,o,sp,effort){const [ox,oy]=o.a,[dx,dy]=o.v,mag=Math.max(.0
  c.restore();}
 function otherSprite(f,angle,effort){const sp=species[f.type],parts=f.parts||STANDARD,fit=f.bounds.fit,w=sp.bodyWidth/2*parts.body*fit,h=sp.bodyHeight/2*parts.body*fit,z=Math.min(w,h*.88),phase=f.phase,co=Math.cos(angle),si=Math.sin(angle),absC=Math.abs(co),key=viewKey(angle),rings=PROFILES[sp.profile];
  const project=(x,y,d=0)=>[x*co+d*si,y],depth=(x,d)=>x*si-d*co,bp=(x,y,d=0)=>project(x*w,y*h,d*z);sc.clearRect(0,0,SW,SH);sc.save();sc.translate(AX,AY);
- const fins=[];function fin(kind,shape,ax,ay,az,dx,dy,dz,len,ph,spread=1){const l=Math.hypot(dx,dy,dz)||1;dx*=len/l;dy*=len/l;dz*=len/l;const a=bp(ax,ay,az),v=project(dx,dy,dz);if(Math.hypot(...v)<.5)v[1]=.5;const dep=depth(ax*w+dx*.44,az*z+dz*.44);fins.push({kind,shape,a,v,len,ph,spread,depth:dep,far:dep<0});}
+ const fins=[];function fin(kind,shape,ax,ay,az,dx,dy,dz,len,ph,spread=1){const l=Math.hypot(dx,dy,dz)||1;dx*=len/l;dy*=len/l;dz*=len/l;const a=bp(ax,ay,az),v=project(dx,dy,dz);if(Math.hypot(...v)<.5)v[1]=.5;const dep=depth(ax*w+dx*.44,az*z+dz*.44);fins.push({kind,shape,a,v,len,ph,spread:spread*(1+.36*rareAmount(f,'flare')),depth:dep,far:dep<0});}
  fin('tail',sp.tail,-.94,0,0,-1,.22*key.tailDepth,.19*Math.sin(phase-1),sp.tailLength*parts.tail*fit,phase,1);
  fin('dorsal','dorsal',sp.profile==='diamond'?.05:-.18,-.78,0,-.64,-.86+.08*Math.sin(phase*.76),.11*Math.sin(phase*.76),sp.dorsalLength*parts.dorsal*fit,phase*.76+1.6,1);
  if(sp.anal){fin('pectoral','dorsal',-.03,.70,0,-.57,.92,.13*Math.sin(phase),sp.pecLength*parts.pectoral*fit,phase*.83,1.1);}
@@ -579,7 +791,7 @@ function crustSprite(f,angle){const sp=species[f.type],g=crustGeometry(f.type,f.
    const pts=[[side*width*(.82-i*.055),rootY],[side*(width+reach*.43),rootY-l*(.22-i*.08)],[side*(width+reach*.89),h*.40+l*.25-lift*.50],[side*(width+reach*(.98-i*.14))+offset,bottom-lift]].map(a=>P(...a));
    crustLimb(sc,pts,[Math.max(1.8,h*(rainbow?.55:pom?.32:.46)),Math.max(1.4,h*.32),Math.max(.9,h*.19),.75],legSp,i>1);
   }
-  for(const side of [-1,1]){const sz=Math.max(2.5,t*(rainbow?.65:pom?.43:.54))*(side>0?1:rainbow?.68:.87),a=-Math.PI/2+side*.37,wy=-h*.39+Math.sin(ph*.44+side)*h*.09,wx=side*(width+t*.32),pts=[[side*width*.67,h*.12],[side*(width+t*.32),h*.35],[wx,wy]].map(v=>P(...v));crustLimb(sc,pts,[h*.57,h*.45,sz*.52],legSp);crustClaw(sc,pts[2],a,sz,.14+.13*Math.sin(ph*.62+side),clawSp);
+  for(const side of [-1,1]){const sz=Math.max(2.5,t*(rainbow?.65:pom?.43:.54))*(side>0?1:rainbow?.68:.87),a=-Math.PI/2+side*.37,wy=-h*.39+Math.sin(ph*.44+side)*h*.09-h*.5*rareAmount(f,'claw'),wx=side*(width+t*.32),pts=[[side*width*.67,h*.12],[side*(width+t*.32),h*.35],[wx,wy]].map(v=>P(...v));crustLimb(sc,pts,[h*.57,h*.45,sz*.52],legSp);crustClaw(sc,pts[2],a,sz,.14+.13*Math.sin(ph*.62+side),clawSp);
    if(pom){const x=pts[2][0]+Math.cos(a)*sz*.92,y=pts[2][1]+Math.sin(a)*sz*.92,r=Math.max(1.4,sz*.42);for(let j=0;j<9;j++){const ang=j*TAU/9,sw=Math.sin(ph*.7+j)*.18;pixelLine(sc,[[x,y],[x+Math.cos(ang)*r*(1+sw),y+Math.sin(ang)*r*(1+sw)]],j%2?sp.tuft:'#f1dfbf',1);}rect(sc,x-1,y-1,2,2,sp.tuft);}}
 
   const shell=[[-width,-h*.02],[-width*.94,-h*.49],[-width*.66,-h*.77],[-width*.26,-h*.88],[width*.25,-h*.88],[width*.66,-h*.77],[width*.94,-h*.49],[width,-h*.02],[width*.72,h*.46],[width*.29,h*.67],[-width*.29,h*.67],[-width*.72,h*.46]];
@@ -634,12 +846,12 @@ function hermitSprite(f,angle){const sp=species[f.type],g=crustGeometry(f.type,f
  sc.clearRect(0,0,SW,SH);sc.save();sc.translate(AX,AY);const P=(x,y,z=0)=>[x*co+z*si,y];const shape=(a,col)=>poly(sc,a.map(v=>P(...v)),col);
  function legs(side){for(let i=0;i<2;i++){const stride=Math.sin(ph+i*Math.PI+side*1.4),eff=clamp(Math.abs(f.vx||0)/sp.speed,0,1),lift=Math.max(0,stride)*l*.19*eff,x=w*(.40-i*.24),z=side*h*.52;const a=[[x,h*.21,z],[x+l*.22,h*.36,side*h*.9],[x+l*.49+stride*l*.14*eff,bottom-l*.28-lift,side*h*.94],[x+l*.66+stride*l*.14*eff,bottom-lift,side*h]].map(v=>P(...v));crustLimb(sc,a,[h*.36,h*.27,h*.15,.7],sp,side!==near);}}
  function front(side){const z=side*h*.48,sz=Math.max(2,t*.48)*(side===near?1:.72),x=w*.60+l*.36,y=h*.42;const a=[[w*.47,h*.13,z],[w*.67,h*.59,side*h*.72],[x,y,side*h*.83]].map(v=>P(...v));crustLimb(sc,a,[h*.36,h*.25,sz*.45],sp,side!==near);crustClaw(sc,a[2],Math.atan2(-.42,co||.001),sz,.15+.13*Math.sin(ph*.7+side),sp,side!==near);}
- legs(-near);front(-near);
+ if(rareAmount(f,'shell')<.4){legs(-near);front(-near);}
  // Shell opening and visible cephalothorax; the other two leg pairs remain inside the shell.
  shape([[w*.03,-h*.14,0],[w*.43,-h*.24,0],[w*.67,-h*.03,0],[w*.62,h*.40,0],[w*.12,h*.46,0]],sp.ink);shape([[w*.13,-h*.09,near*h*.23],[w*.44,-h*.13,near*h*.29],[w*.57,.03*h,near*h*.28],[w*.47,h*.34,near*h*.23],[w*.11,h*.32,near*h*.26]],sp.base);
  const shell=[];for(let i=0;i<24;i++){const a=i*TAU/24;shell.push([Math.cos(a)*w*.85*(.75+.25*Math.abs(co))-w*.27*co,-h*.22+Math.sin(a)*h*.88]);}poly(sc,shell,sp.ink);const cx=-w*.27*co,cy=-h*.22;poly(sc,shell.map(([x,y])=>[cx+(x-cx)*.92,cy+(y-cy)*.90]),sp.base);spiral(sc,cx-w*.08*co,cy,w*.63*(.75+.25*Math.abs(co)),h*.68,sp.shade);spiral(sc,cx-w*.08*co,cy-1,w*.58*(.75+.25*Math.abs(co)),h*.59,sp.accent);
- legs(near);front(near);
- for(const side of [-near,near]){const a=P(w*.48,-h*.05,side*h*.35),b=P(w*.60+d*.13,-h*.40-Math.min(d*.26,h*.65),side*h*.54),r=clamp(h*.23,1.4,3);crustLimb(sc,[a,b],[Math.max(1,h*.17),1],sp,side!==near);rect(sc,b[0]-r*.5,b[1]-r*.5,r+1,r+1,sp.ink);rect(sc,b[0]-r*.4,b[1]-r*.4,r,r,'#24292b');rect(sc,b[0]-r*.22,b[1]-r*.23,1,1,sp.accent);pixelLine(sc,[a,P(w*.60+d*.26,-h*.20,side*h*.67),P(w*.60+d*.60,-h*.32+Math.sin(ph*.45+side)*d*.10,side*h*.82)],sp.accent,1);}sc.restore();}
+ if(rareAmount(f,'shell')<.4){legs(near);front(near);}
+ if(rareAmount(f,'shell')<.4)for(const side of [-near,near]){const a=P(w*.48,-h*.05,side*h*.35),b=P(w*.60+d*.13,-h*.40-Math.min(d*.26,h*.65),side*h*.54),r=clamp(h*.23,1.4,3);crustLimb(sc,[a,b],[Math.max(1,h*.17),1],sp,side!==near);rect(sc,b[0]-r*.5,b[1]-r*.5,r+1,r+1,sp.ink);rect(sc,b[0]-r*.4,b[1]-r*.4,r,r,'#24292b');rect(sc,b[0]-r*.22,b[1]-r*.23,1,1,sp.accent);pixelLine(sc,[a,P(w*.60+d*.26,-h*.20,side*h*.67),P(w*.60+d*.60,-h*.32+Math.sin(ph*.45+side)*d*.10,side*h*.82)],sp.accent,1);}sc.restore();}
 // Original creature recipes are immutable snapshots. The base determines locomotion.
 const originalKinds=type=>{const sp=species[type];return sp.other==='jelly'?['tentacles','bell']:sp.other==='snail'?['shell','feelers']:sp.crust==='crab'?['claw','legs']:sp.crust==='shrimp'?(type==='cray'?['claw','shrimpTail','feelers']:['shrimpTail','feelers','legs']):['fin','fin','fin'];};
 const originalKindName={tentacles:'しょくしゅ',bell:'かさ',shell:'かいがら',feelers:'しょっかく',claw:'はさみ',legs:'あし',shrimpTail:'おびれ',fin:'ひれ'};
@@ -689,15 +901,21 @@ function drawFish(c,f,selection=true){
  const facing=turning?f.turnFrom:f.dir,angle=pose.angle*(turning?f.turnFace:1),scale=f.size*f.depth;
  if(species[f.type].other==='jelly')jellySprite(f);else if(species[f.type].other==='snail')snailSprite(f,angle);else if(f.type==='hermit')hermitSprite(f,angle);else if(species[f.type]?.crust)crustSprite(f,angle);else if(!f.type||f.type==='goldfish')goldSprite(f,angle,f.tailFlow??Math.abs(f.vx)/20);else otherSprite(f,angle,f.tailFlow??Math.abs(f.vx)/20);
  if(f.original)drawOriginalParts(f,angle);
- c.save();c.translate(Math.round(f.x),Math.round(f.y));c.rotate(species[f.type].other==='jelly'?(f.jellyAngle||0):f.pitch*facing*pose.side*(1-pose.front*.78));c.scale(((species[f.type]?.crust==='crab'&&f.type!=='hermit')||species[f.type].other==='jelly'?1:facing)*scale,scale);c.drawImage(sprite,-AX,-AY);c.restore();
+ c.save();c.translate(Math.round(f.x),Math.round(f.y));c.rotate(species[f.type].other==='jelly'?(f.jellyAngle||0):f.pitch*facing*pose.side*(1-pose.front*.78));c.scale(((species[f.type]?.crust==='crab'&&f.type!=='hermit')||species[f.type].other==='jelly'?1:facing)*scale*(1+.13*rareAmount(f,'puff')),scale*(1+.27*rareAmount(f,'puff')));c.drawImage(sprite,-AX,-AY);c.restore();
  if(selection&&selected===f.id&&!observe){c.save();c.strokeStyle='#d9f6d8';c.lineWidth=1;const x=Math.round(f.x),y=Math.round(f.y),a=((f.bounds.radius??f.bounds.x)+4)*scale,b=((f.bounds.radius??f.bounds.y)+4)*scale;for(const sx of [-1,1])for(const sy of [-1,1]){c.beginPath();c.moveTo(x+sx*(a-6),y+sy*b);c.lineTo(x+sx*a,y+sy*b);c.lineTo(x+sx*a,y+sy*(b-6));c.stroke();}c.restore();}
 }
-function render(){ctx.drawImage(backdrop,0,0);drawWaterLight(ctx);drawBubbles(ctx);ctx.save();ctx.globalAlpha=.12;for(const m of motes){const x=(m.x+Math.sin(clock*.3+m.phase)*7+W)%W;const y=(m.y-clock*m.rate%FLOOR+FLOOR)%FLOOR;rect(ctx,x,y,1,1,'#e0ffff');}ctx.restore();const ordered=[...fish].sort((a,b)=>a.depth-b.depth);
+const ordered=[],ornamentOrder=[],hiddenOccupants=[];const ornamentSort=(a,b)=>a.z-b.z||a.id-b.id;const depthSort=(a,b)=>a.depth-b.depth;
+function render(){ctx.drawImage(backdrop,0,0);drawWaterLight(ctx);drawBubbles(ctx);ctx.save();ctx.globalAlpha=.12;for(const m of motes){const x=(m.x+Math.sin(clock*.3+m.phase)*7+W)%W;const y=(m.y-clock*m.rate%FLOOR+FLOOR)%FLOOR;rect(ctx,x,y,1,1,'#e0ffff');}ctx.restore();ordered.length=0;for(const f of fish)ordered.push(f);ordered.sort(depthSort);
  // Draw the back lane, then the decor, then the front lane. Actual plant pixels mask fish naturally.
- function drawLane(lane){for(const p of food)if(p.lane===lane)paintFood(ctx,p,clock);for(const f of ordered)if(f.lane===lane)drawFish(ctx,f);drawFoodEffects(ctx,lane);}
- drawLane(0);for(const o of decor.filter(o=>decorations[o.type].plant))drawDecor(ctx,o,clock);for(const o of decor.filter(o=>!decorations[o.type].plant))drawDecor(ctx,o,clock);drawLane(1);drawLightFinish(ctx);}
+ function drawLane(lane){for(const p of food)if(p.lane===lane)paintFood(ctx,p,clock);for(const f of ordered)if(f.lane===lane&&!(f.action?.kind==='hide'&&f.action.stage===2))drawFish(ctx,f);drawFoodEffects(ctx,lane);}
+ // All decoration types use the same stable random depth order. Render the
+ // recessed occupant immediately after its own shelter, so closer decor masks it.
+ drawLane(0);hiddenOccupants.length=0;for(const f of ordered)if(f.action?.kind==='hide'&&f.action.stage!==0)hiddenOccupants.push(f);ornamentOrder.length=0;for(const o of decor)ornamentOrder.push(o);ornamentOrder.sort(ornamentSort);
+ for(const o of ornamentOrder){drawDecor(ctx,o,clock);for(const f of hiddenOccupants){const a=f.action;if(a.id!==o.id)continue;const d=decorations[o.type],w=d.width*o.scaleX/2,h=d.height*o.scaleY,g=surfaceY(o.x);ctx.save();ctx.beginPath();if(o.type==='shell'){const x=o.x+o.flip*w*.48;ctx.rect(x-w*.25,g-h*.29,w*.50,h*.29);}else ctx.rect(o.x-w*.36,g-h*.36,w*.72,h*.36);ctx.clip();ctx.globalAlpha=.42;drawFish(ctx,f,false);ctx.restore();}}
+ ornamentOrder.length=0;hiddenOccupants.length=0;
+ drawLane(1);drawLightFinish(ctx);if(!observe&&!$('pane-water').hidden&&$('decorPick').value){const o=decor.find(o=>String(o.id)===$('decorPick').value);if(o){const d=decorations[o.type],w=d.width*o.scaleX/2,g=surfaceY(o.x),h=d.height*o.scaleY;ctx.save();ctx.strokeStyle='#f5e3ab';ctx.setLineDash([3,3]);ctx.strokeRect(o.x-w-2,g-h-2,w*2+4,h+3);ctx.restore();}}ordered.length=0;}
 let fpsEnabled=false,fpsStart=0,fpsFrames=0;
-function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!paused&&!document.hidden){clock+=dt*speed;updateEnvironment(dt*speed);updateFood(dt*speed);stepCreatures(dt*speed);if(foodDirty)foodUI();}render();if(fpsEnabled&&!document.hidden){if(!fpsStart)fpsStart=now;fpsFrames++;const elapsed=now-fpsStart;if(elapsed>=1000){$('fpsLabel').textContent=Math.round(fpsFrames*1000/elapsed)+' FPS';fpsStart=now;fpsFrames=0;}}requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!paused&&!document.hidden){clock+=dt*speed;updateEnvironment(dt*speed);updateFood(dt*speed);stepCreatures(dt*speed);if(foodDirty)foodUI();render();}if(fpsEnabled&&!document.hidden&&!paused){if(!fpsStart)fpsStart=now;fpsFrames++;const elapsed=now-fpsStart;if(elapsed>=1000){$('fpsLabel').textContent=Math.round(fpsFrames*1000/elapsed)+' FPS';fpsStart=now;fpsFrames=0;}}requestAnimationFrame(frame);}
 const PHOTOS={"goldfish": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Sarasa_comet_goldfish.JPG/330px-Sarasa_comet_goldfish.JPG", "source": "https://commons.wikimedia.org/wiki/File:Sarasa_comet_goldfish.JPG", "author": "Humanfeather / michelle jo", "license": "https://creativecommons.org/licenses/by/3.0/", "label": "CC BY 3.0"}, "medaka": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Oryzias_latipes.jpg/330px-Oryzias_latipes.jpg", "source": "https://commons.wikimedia.org/wiki/File:Oryzias_latipes.jpg", "author": "Seotaro; color adjustment Togabi", "license": "https://creativecommons.org/licenses/by-sa/3.0/", "label": "CC BY-SA 3.0"}, "guppy": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Poecilia_reticulata_-_Guppy%2C_male%2C_cobra-green_morph.jpg/330px-Poecilia_reticulata_-_Guppy%2C_male%2C_cobra-green_morph.jpg", "source": "https://commons.wikimedia.org/wiki/File:Poecilia_reticulata_-_Guppy%2C_male%2C_cobra-green_morph.jpg", "author": "5snake5", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "label": "CC0 1.0"}, "neon": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Neonsalmler_Paracheirodon_innesi.jpg/330px-Neonsalmler_Paracheirodon_innesi.jpg", "source": "https://commons.wikimedia.org/wiki/File:Neonsalmler_Paracheirodon_innesi.jpg", "author": "Holger Krisp", "license": "https://creativecommons.org/licenses/by/3.0/", "label": "CC BY 3.0"}, "angel": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Pterophyllum_scalare_03.jpg/250px-Pterophyllum_scalare_03.jpg", "source": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_03.jpg", "author": "Versions111", "license": "https://creativecommons.org/licenses/by/4.0/", "label": "CC BY 4.0"}, "betta": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Betta_splendens_-_blue_male.JPG/330px-Betta_splendens_-_blue_male.JPG", "source": "https://commons.wikimedia.org/wiki/File:Betta_splendens_-_blue_male.JPG", "author": "Eryn Blaireová", "license": "https://creativecommons.org/licenses/by/3.0/", "label": "CC BY 3.0"}, "cory": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Corydoras_panda_Dornenwolf.jpg/330px-Corydoras_panda_Dornenwolf.jpg", "source": "https://commons.wikimedia.org/wiki/File:Corydoras_panda_Dornenwolf.jpg", "author": "PRODornenwolf", "license": "https://creativecommons.org/licenses/by/2.0/", "label": "CC BY 2.0"}, "cherry": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/RedCherryShrimp.jpg/330px-RedCherryShrimp.jpg", "source": "https://commons.wikimedia.org/wiki/File:RedCherryShrimp.jpg", "author": "Atulbhats", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "label": "CC BY-SA 4.0"}, "amano": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Caridina_multidentata%28Hamamatsu%2CShizuoka%2CJapan%2C2007%29.jpg/330px-Caridina_multidentata%28Hamamatsu%2CShizuoka%2CJapan%2C2007%29.jpg", "source": "https://commons.wikimedia.org/wiki/File:Caridina_multidentata%28Hamamatsu%2CShizuoka%2CJapan%2C2007%29.jpg", "author": "Seotaro", "license": "https://creativecommons.org/licenses/by-sa/3.0/", "label": "CC BY-SA 3.0"}, "crab": {"url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Geothelphusa_dehaani_02.jpg/330px-Geothelphusa_dehaani_02.jpg", "source": "https://commons.wikimedia.org/wiki/File:Geothelphusa_dehaani_02.jpg", "author": "Apple2000", "license": "https://creativecommons.org/licenses/by/3.0/", "label": "CC BY 3.0"}};
 const KANA={goldfish:'きんぎょ',medaka:'めだか',guppy:'ぐっぴー',neon:'ねおんてとら',angel:'えんぜるふぃっしゅ',betta:'べた',cory:'こりどらす'};
 function updateCatalog(){const grid=$('catalog');$('fishTab').setAttribute('aria-pressed',String(activeTab==='fish'));$('crustTab').setAttribute('aria-pressed',String(activeTab==='crust'));$('foodTab').setAttribute('aria-pressed',String(activeTab==='food'));$('otherTab').setAttribute('aria-pressed',String(activeTab==='other'));$('originalTab').setAttribute('aria-pressed',String(activeTab==='original'));$('originalTools').hidden=activeTab!=='original';grid.hidden=activeTab==='original';document.querySelector('.photo-controls').hidden=activeTab==='original';document.querySelector('.photo-credits').hidden=activeTab==='original';$('creatureTools').hidden=activeTab==='food';$('foodTools').hidden=activeTab!=='food';if(activeTab==='food'){foodUI();return;}if(activeTab==='original'){renderOriginals();return;}grid.replaceChildren();const entries=Object.entries(species).filter(([k,sp])=>(activeTab==='crust'?!!sp.crust:activeTab==='other'?!!sp.other:!sp.crust&&!sp.other));
@@ -709,7 +927,7 @@ function updateCatalog(){const grid=$('catalog');$('fishTab').setAttribute('aria
 function addCreature(type){if(fish.length>=LIMIT||!species[type])return;const f=makeFish(type);fish.push(f);selected=f.id;refresh(species[type].name+'を追加しました。現在 '+fish.length+'匹。');}
 for(const [type,p] of Object.entries(PHOTOS)){const line=document.createElement('p');const a=document.createElement('a');a.href=p.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent=species[type].name+'：'+p.author;const lic=document.createElement('a');lic.href=p.license;lic.target='_blank';lic.rel='noopener noreferrer';lic.textContent=p.label;line.append(a,' / ',lic);$('photoCredits').append(line);}
 $('originalTab').addEventListener('click',()=>{activeTab='original';updateCatalog();});$('otherTab').addEventListener('click',()=>{activeTab='other';updateCatalog();});$('foodTab').addEventListener('click',()=>{activeTab='food';updateCatalog();});$('foodClear').addEventListener('click',clearFood);$('fishTab').addEventListener('click',()=>{activeTab='fish';updateCatalog();});$('crustTab').addEventListener('click',()=>{activeTab='crust';updateCatalog();});$('photoToggle').addEventListener('click',()=>{photoMode=!photoMode;$('photoToggle').setAttribute('aria-pressed',String(photoMode));$('photoToggle').textContent=photoMode?'📷 ドット絵に もどす':'📷 しゃしんを みる';$('photoStatus').textContent=photoMode?'写真表示（通信・取得できない場合はドット絵）':'オフライン：ドット絵';updateCatalog();});
-function updatePartsInfo(){const current=fish.find(f=>f.id===selected);$('partsInfo').textContent=current?.original?originalText(current.original)+' ／ '+(current.lane===0?'おく':'てまえ'):current?'位置：'+(current.lane===0?'おく':'てまえ')+' ／ 体型：'+Object.entries(labelsFor(current.type)).map(([k,label])=>label+' ×'+(current.type==='glassJelly'&&k==='tail'?Number(glassTailMultiplier(current.parts[k]).toFixed(2)):current.parts[k])).join(' / ')+'（全体縮尺 '+Math.round(current.bounds.fit*100)+'%）':'追加するたび、各部位が独立に1〜4倍に変化します。';}
+function updatePartsInfo(){const current=fish.find(f=>f.id===selected);$('partsInfo').textContent=current?.original?originalText(current.original)+' ／ '+(current.lane===0?'おく':'てまえ'):current?'位置：'+(current.lane===0?'おく':'てまえ')+' ／ 体型：'+Object.entries(labelsFor(current.type)).map(([k,label])=>label+' ×'+(current.type==='glassJelly'&&k==='tail'?Number(glassTailMultiplier(current.parts[k]).toFixed(2)):current.parts[k])).join(' / ')+'（全体縮尺 '+Math.round(current.bounds.fit*100)+'%） ／ '+PERSONALITIES[temperament(current)]:'追加するたび、各部位が独立に1〜4倍に変化します。';}
 function refresh(message){$('fishSelect').replaceChildren(new Option('選択なし',''));fish.forEach(f=>$('fishSelect').add(new Option(creatureName(f)+' #'+f.id,String(f.id))));$('fishSelect').value=selected===null?'':String(selected);const types=new Set(fish.map(f=>f.original?'original:'+f.original.id:f.type));$('tanklabel').textContent=types.size===1?creatureName(fish[0])+' '+fish.length+'匹':fish.length+'匹 / '+types.size+'種類';document.querySelectorAll('[data-creature],[data-original-add]').forEach(b=>b.disabled=fish.length>=LIMIT);$('remove').disabled=selected===null;$('clearSelection').disabled=selected===null;const current=fish.find(f=>f.id===selected);updatePartsInfo();$('status').textContent=message||(current?creatureName(current)+' #'+current.id+' を選択中。':'水槽に'+fish.length+'匹います。');render();}
 function select(id){selected=fish.some(f=>f.id===id)?id:null;refresh();}
 $('remove').addEventListener('click',()=>{if(selected===null)return;const f=fish.find(f=>f.id===selected);fish=fish.filter(f=>f.id!==selected);selected=null;refresh(creatureName(f)+'を水槽から出しました。現在 '+fish.length+'匹。');});
@@ -717,7 +935,7 @@ $('fishSelect').addEventListener('change',e=>select(e.target.value?Number(e.targ
 canvas.addEventListener('click',e=>{if(observe)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let best=null,dist=Infinity,bestLane=-1;for(const f of fish){let d=Math.hypot((x-f.x)/(((f.bounds.radius??f.bounds.x)+4)*f.size*f.depth),(y-f.y)/(((f.bounds.radius??f.bounds.y)+4)*f.size*f.depth));if(d<1.25&&(f.lane>bestLane||(f.lane===bestLane&&d<dist))){dist=d;best=f.id;bestLane=f.lane;}}select(best);});
 canvas.addEventListener('keydown',e=>{if(observe)return;if(e.key==='Escape'){select(null);return;}if(e.key==='Enter'||e.key===' '){e.preventDefault();if(fish.length){let i=fish.findIndex(f=>f.id===selected);select(fish[(i+1)%fish.length].id);}}});
 function pauseUI(){$('pause').textContent=paused?'▶ 再開':'Ⅱ 一時停止';$('pause').setAttribute('aria-pressed',String(paused));}
-$('pause').addEventListener('click',()=>{paused=!paused;pauseUI();});
+$('pause').addEventListener('click',()=>{paused=!paused;pauseUI();fpsStart=0;fpsFrames=0;if(paused&&fpsEnabled)$('fpsLabel').textContent='PAUSE';render();});
 $('observe').addEventListener('click',()=>{observe=!observe;$('app').classList.toggle('observe',observe);$('observe').textContent=observe?'観察モードを終了':'観察モード';$('observe').setAttribute('aria-pressed',String(observe));render();if(observe)$('exitObserve').focus();});
 function envButtons(selector,key,apply){document.querySelectorAll(selector).forEach(b=>b.addEventListener('click',()=>{apply(b.dataset[key]);document.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-pressed',String(el===b)));render();}));}
 envButtons('[data-current]','current',v=>{currentLevel=Number(v);});
@@ -730,7 +948,7 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();fpsStar
 
 // Four main tabs; leave the tank mounted and running when switching tools.
 const mainTabs=Array.from(document.querySelectorAll('.main-tabs [role="tab"]'));
-function showMainTab(tab,focus=false){for(const b of mainTabs){const on=b===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;}document.querySelector('.panels').scrollTop=0;if(focus)tab.focus();}
+function showMainTab(tab,focus=false){for(const b of mainTabs){const on=b===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;}document.querySelector('.panels').scrollTop=0;render();if(focus)tab.focus();}
 mainTabs.forEach((b,i)=>{b.addEventListener('click',()=>showMainTab(b));b.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%mainTabs.length;else if(e.key==='ArrowLeft')n=(i+mainTabs.length-1)%mainTabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=mainTabs.length-1;else return;e.preventDefault();showMainTab(mainTabs[n],true);});});
 $('exitObserve').addEventListener('click',()=>{$('observe').click();$('observe').focus();});
 // Versioned, device/browser-local storage. Store stable identity and layout, not animation internals.
@@ -739,9 +957,9 @@ let saveBlocked=false, saveError=false;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const saveMessage=t=>{$('saveStatus').textContent=t;};
 function snapshot(){return {format:SAVE_FORMAT,schema:SAVE_SCHEMA,savedAt:new Date().toISOString(),
- settings:{speed,background,currentLevel,currentDir,lightMode,bubblesOn,bubbleX,fpsEnabled,photoMode,paused},
- sandType,originals:originals.map(structuredRecipe),terrain:{...terrain},decor:decor.map(o=>({id:o.id,type:o.type,multiplier:o.multiplier,x:o.x,flip:o.flip,phase:o.phase})),
- fish:fish.map(f=>({id:f.id,type:f.type,parts:{...f.parts},x:f.x,y:f.y,dir:f.dir,lane:f.lane,size:f.size,depth:f.depth,cruise:f.cruise,phase:f.phase,...(f.original?{original:structuredRecipe(f.original)}:{}),...(species[f.type].other==='jelly'?{jellyAngle:f.jellyAngle||0}:{})})),nextId,decorId,eatenCount};}
+ settings:{speed,background,currentLevel,currentDir,lightMode,bubblesOn,bubbleX,fpsEnabled,photoMode,paused,density,rareEnabled},
+ sandType,originals:originals.map(structuredRecipe),terrain:{...terrain},decor:decor.map(o=>({id:o.id,type:o.type,multiplier:o.multiplier,sizeBoost:o.sizeBoost??1,x:o.x,flip:o.flip,phase:o.phase,z:o.z,...(o.type==='wood'?{shapeSeed:o.shapeSeed}:{})})),
+ fish:fish.map(f=>({id:f.id,type:f.type,parts:{...f.parts},x:f.x,y:f.y,dir:f.dir,lane:f.lane,size:f.size,depth:f.depth,cruise:f.cruise,phase:f.phase,personality:temperament(f),...(f.original?{original:structuredRecipe(f.original)}:{}),...(species[f.type].other==='jelly'?{jellyAngle:f.jellyAngle||0}:{})})),nextId,decorId,eatenCount};}
 function checkedSave(raw){
  const fail=()=>{throw new Error('invalid save');};
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -754,18 +972,18 @@ function checkedSave(raw){
  const validateRecipe=r=>{if(!obj(r)||!obj(r.parts)||!Array.isArray(r.addons)||r.addons.length<2||r.addons.length>3)fail();const base=kind(r.base,species),used=new Set([base]);const addons=r.addons.map(a=>{if(!obj(a))fail();const source=kind(a.source,species);if(used.has(source))fail();used.add(source);return {source,kind:pick(a.kind,originalKinds(source)),scale:int(a.scale,1,4)};});return {id:int(r.id,1,1e9),base,parts:Object.fromEntries(Object.keys(STANDARD).map(k=>[k,int(r.parts[k],1,4)])),addons};};
  const rawOriginals=raw.originals===undefined?[]:raw.originals;if(!Array.isArray(rawOriginals)||rawOriginals.length>ORIGINAL_LIMIT)fail();const library=rawOriginals.map(validateRecipe);if(new Set(library.map(r=>r.id)).size!==library.length)fail();
  const a=raw.settings,t=raw.terrain;
- const settings={speed:pick(a.speed,[.5,1,2]),background:kind(a.background,themes),currentLevel:int(a.currentLevel,0,2),currentDir:pick(a.currentDir,[-1,1]),lightMode:pick(a.lightMode,['day','warm','night','off']),bubblesOn:bool(a.bubblesOn),bubbleX:num(a.bubbleX,24,W-24),fpsEnabled:bool(a.fpsEnabled),photoMode:bool(a.photoMode),paused:bool(a.paused)};
+ const settings={speed:pick(a.speed,[.5,1,2]),background:kind(a.background,themes),currentLevel:int(a.currentLevel,0,2),currentDir:pick(a.currentDir,[-1,1]),lightMode:pick(a.lightMode,['day','warm','night','off']),bubblesOn:bool(a.bubblesOn),bubbleX:num(a.bubbleX,24,W-24),fpsEnabled:bool(a.fpsEnabled),photoMode:bool(a.photoMode),paused:bool(a.paused),density:a.density===undefined?'normal':pick(a.density,['normal','spacious']),rareEnabled:a.rareEnabled===undefined?true:bool(a.rareEnabled)};
  const ground={base:num(t.base,230,239),a:num(t.a,0,12),b:num(t.b,0,5),p:num(t.p,0,TAU),q:num(t.q,0,TAU)};
- const ids=new Set();const creatures=raw.fish.map(f=>{if(!obj(f)||!obj(f.parts))fail();const id=int(f.id,1,1e9);if(ids.has(id))fail();ids.add(id);const original=f.original===undefined?null:validateRecipe(f.original);if(original&&(original.base!==f.type||Object.keys(STANDARD).some(k=>original.parts[k]!==f.parts[k])))fail();return {id,type:kind(f.type,species),...(original?{original}:{}),parts:Object.fromEntries(Object.keys(STANDARD).map(k=>[k,int(f.parts[k],1,4)])),x:num(f.x,0,W),y:num(f.y,0,H),dir:pick(f.dir,[-1,1]),lane:int(f.lane,0,1),size:num(f.size,.9,1.12),depth:num(f.depth,.86,1.04),cruise:num(f.cruise,.85,1.13),phase:num(f.phase,0,TAU*200),...(f.jellyAngle===undefined?{}:{jellyAngle:num(f.jellyAngle,-Math.PI,Math.PI)})};});
- ids.clear();const ornaments=raw.decor.map(o=>{if(!obj(o))fail();const id=int(o.id,1,1e9);if(ids.has(id))fail();ids.add(id);const type=kind(o.type,decorations),plant=!!decorations[type].plant,multiplier=int(o.multiplier,1,plant?4:3);const d={id,type,multiplier,x:num(o.x,0,W),flip:pick(o.flip,[-1,1]),phase:num(o.phase,0,TAU),scaleX:DECOR_BASE*(plant?1:Math.sqrt(multiplier)),scaleY:DECOR_BASE*(plant?multiplier:Math.sqrt(multiplier))};const w=decorHalfWidth(d);d.x=clamp(d.x,w+3,W-w-3);return d;});
+ const ids=new Set();const creatures=raw.fish.map(f=>{if(!obj(f)||!obj(f.parts))fail();const id=int(f.id,1,1e9);if(ids.has(id))fail();ids.add(id);const original=f.original===undefined?null:validateRecipe(f.original);if(original&&(original.base!==f.type||Object.keys(STANDARD).some(k=>original.parts[k]!==f.parts[k])))fail();return {id,type:kind(f.type,species),...(original?{original}:{}),parts:Object.fromEntries(Object.keys(STANDARD).map(k=>[k,int(f.parts[k],1,4)])),x:num(f.x,0,W),y:num(f.y,0,H),dir:pick(f.dir,[-1,1]),lane:int(f.lane,0,1),size:num(f.size,.9,1.12),depth:num(f.depth,.86,1.04),cruise:num(f.cruise,.85,1.13),phase:num(f.phase,0,TAU*200),personality:f.personality===undefined?id%6:int(f.personality,0,5),...(f.jellyAngle===undefined?{}:{jellyAngle:num(f.jellyAngle,-Math.PI,Math.PI)})};});
+ ids.clear();const ornaments=raw.decor.map(o=>{if(!obj(o))fail();const id=int(o.id,1,1e9);if(ids.has(id))fail();ids.add(id);const type=kind(o.type,decorations),plant=!!decorations[type].plant,multiplier=int(o.multiplier,1,plant?4:3);const sizeBoost=o.sizeBoost===undefined?1:num(o.sizeBoost,1,boostedDecor(type)?2:1);const d={id,type,multiplier,sizeBoost,x:num(o.x,0,W),flip:pick(o.flip,[-1,1]),phase:num(o.phase,0,TAU),z:o.z===undefined?ornamentSeed(id,0x6ac1)/4294967296:num(o.z,0,1),...(type==='wood'?{shapeSeed:o.shapeSeed===undefined?ornamentSeed(id,0x4b1d):int(o.shapeSeed,0,4294967295)}:{}),...decorScales(type,multiplier,sizeBoost)};const w=decorHalfWidth(d);d.x=clamp(d.x,w+3,W-w-3);return d;});
  return {settings,originals:library,sandType:kind(raw.sandType,sands),terrain:ground,fish:creatures,decor:ornaments,nextId:Math.max(int(raw.nextId,1,1e9+1),1,...creatures.map(f=>f.id+1)),decorId:Math.max(int(raw.decorId,1,1e9+1),1,...ornaments.map(o=>o.id+1)),eatenCount:int(raw.eatenCount,0,Number.MAX_SAFE_INTEGER)};
 }
 function restoreTank(d){
- ({speed,background,currentLevel,currentDir,lightMode,bubblesOn,bubbleX,fpsEnabled,photoMode,paused}=d.settings);
+ ({speed,background,currentLevel,currentDir,lightMode,bubblesOn,bubbleX,fpsEnabled,photoMode,paused}=d.settings);density=d.settings.density??'normal';rareEnabled=d.settings.rareEnabled??true;
  originals=(d.originals||[]).map(structuredRecipe);originalDraft=null;$('originalStatus').textContent='';sandType=d.sandType;terrain=d.terrain;decor=d.decor;decorId=d.decorId;selected=null;food=[];foodEffects=[];foodId=1;eatenCount=d.eatenCount;bubbles=[];bubbleClock=0;flowNow=flowTarget();clock=0;
  nextId=1;fish=d.fish.map(o=>{const f=Object.assign(makeFish(o.type),o,{bounds:o.original?originalBounds(o.original):fitParts(o.parts,o.type),state:'swim',foodId:null,chew:0,foodDelay:0});f.turnFrom=f.dir;f.turnTo=-f.dir;f.x=clamp(f.x,onFloor(species[f.type])?56:76,W-(onFloor(species[f.type])?56:76));if(onFloor(species[f.type])){f.y=groundY(f);f.targetY=f.y;f.hop=0;}else{const extent=creatureExtent(f);f.y=clamp(f.y,f.type==='goldfish'?Math.max(45,extent+5):extent+5,swimBottom(f));}return f;});nextId=d.nextId;last=performance.now();
 }
-function syncSavedUI(){
+function syncSavedUI(){for(const b of document.querySelectorAll('[data-density]'))b.setAttribute('aria-pressed',String(b.dataset.density===density));$('rareToggle').setAttribute('aria-pressed',String(rareEnabled));$('rareToggle').textContent=rareEnabled?'ON':'OFF';
  for(const [key,value] of [['speed',speed],['current',currentLevel],['flowdir',currentDir],['light',lightMode]])document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))));
  $('bg').value=background;$('bubbleToggle').setAttribute('aria-pressed',String(bubblesOn));$('bubbleToggle').textContent='🫧 '+(bubblesOn?'ON':'OFF');
  $('photoToggle').setAttribute('aria-pressed',String(photoMode));$('photoToggle').textContent=photoMode?'📷 ドット絵に もどす':'📷 しゃしんを みる';$('photoStatus').textContent=photoMode?'写真表示（通信・取得できない場合はドット絵）':'オフライン：ドット絵';
@@ -782,7 +1000,7 @@ $('saveNow').addEventListener('click',()=>{if(saveBlocked&&!confirm('読み込�
 $('backupOut').addEventListener('click',()=>{try{const data=snapshot(),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='Waiting_Aquarium_'+data.savedAt.slice(0,10)+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);saveMessage('バックアップを書き出しました。');}catch(e){saveMessage('バックアップを書き出せませんでした。');}});
 $('backupIn').addEventListener('click',()=>$('backupFile').click());
 $('backupFile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('size');const data=checkedSave(JSON.parse(await file.text()));if(!confirm('今の水槽をバックアップの内容に置き換えますか？'))return;restoreTank(data);syncSavedUI();if(persist(true))saveMessage('バックアップから 水槽を復元しました。');}catch(e){saveMessage('読み込めないバックアップです。今の水槽は変更していません。');}});
-$('clearTank').addEventListener('click',()=>{if(!confirm('水槽の生きもの・水草・石・流木・隠れ家・砂・エサをすべてなくしますか？ 気泡も停止します。元に戻せません。'))return;
+$('clearTank').addEventListener('click',()=>{if(!confirm('水槽の生きもの・すべてのかざり・砂・エサをすべてなくしますか？ 気泡も停止します。元に戻せません。'))return;
  fish=[];selected=null;decor=[];food=[];foodEffects=[];sandType='none';terrain={a:0,b:0,p:0,q:0,base:FLOOR};bubblesOn=false;bubbles=[];bubbleClock=0;
  syncSavedUI();foodUI('えさを かたづけたよ。');layoutRefresh('すいそうを きれいにしたよ！');refresh('すいそうが からっぽに なったよ。');if(persist(true))saveMessage('水槽を空にして 保存しました。');});
 $('resetTank').addEventListener('click',()=>{if(!confirm('今の水槽と端末の保存記録をリセットしますか？ バックアップを残していない場合は元に戻せません。'))return;restoreTank({settings:{speed:1,background:'blue',currentLevel:1,currentDir:1,lightMode:'day',bubblesOn:true,bubbleX:rand(24,W-24),fpsEnabled:false,photoMode:false,paused:matchMedia('(prefers-reduced-motion: reduce)').matches},sandType:'natural',terrain:{a:2,b:1.6,p:0,q:0,base:FLOOR},fish:[],decor:[],nextId:1,decorId:1,eatenCount:0});fish.push(makeFish());activeTab='fish';syncSavedUI();if(persist(true))saveMessage('最初の水槽に戻しました。');});
@@ -792,14 +1010,16 @@ function queueSave(){if(saveBlocked)return;clearTimeout(saveTimer);saveTimer=set
 const changes='[data-creature],[data-sand],[data-decor],#remove,#sandShuffle,#decorUndo,#decorClear,#decorShuffle,#pause,#photoToggle,[data-current],[data-flowdir],[data-light],#bubbleToggle,[data-speed],#fpsToggle';
 document.addEventListener('click',e=>{if(e.target.closest(changes)){if(!saveBlocked)persist();}});
 $('bg').addEventListener('change',queueSave);
-setInterval(()=>{if(!document.hidden&&!saveBlocked)persist();},5000);
+for(const b of document.querySelectorAll('[data-density]'))b.addEventListener('click',()=>{density=b.dataset.density;for(const a of document.querySelectorAll('[data-density]'))a.setAttribute('aria-pressed',String(a===b));if(density==='spacious')rearrangeDecor();persist();});
+$('rareToggle').addEventListener('click',()=>{rareEnabled=!rareEnabled;$('rareToggle').setAttribute('aria-pressed',String(rareEnabled));$('rareToggle').textContent=rareEnabled?'ON':'OFF';if(!rareEnabled)for(const f of fish)endRare(f);persist();render();});
+setInterval(()=>{if(!document.hidden&&!paused&&!saveBlocked)persist();},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!saveBlocked)persist();});window.addEventListener('pagehide',()=>{if(!saveBlocked)persist();});
 requestAnimationFrame(frame);
 })();
 </script><script data-wg-rule-sections>
 (function(){
  'use strict';
- const content={"name":"Waiting Aquarium","sections":[{"heading":"目的","text":"好きな生きものや装飾を水槽に置いて、自分だけの小さな水族館を作り、ゆったり観察します。"},{"heading":"勝利条件","text":"勝ち負けや制限時間はありません。いつでも遊びを中断できます。エサをあげなくても生きものはいなくなりません。"},{"heading":"進行手順","text":"「いきもの」でカードをタップすると、生きものを水槽に追加できます。生きものは最大30匹です。「おりじなる」では「うむ」で姿を作り、「とうろく」で最大10種類を登録できます。\n「すいそう」で砂や水草・石などを選びます。装飾は最大24個です。\n「いきもの」の「えさ」からエサをあげられます。「かんさつ」で照明・水流・背景・気泡を変えたり、観察モードに切り替えたりできます。「もどる」で観察モードを終了します。\n「せってい」で遊泳速度やFPS表示を変更し、JSONバックアップの書き出し・復元ができます。水槽はこの端末のブラウザに自動保存されます。\n「すべてをきれいにする」と「さいしょから」は確認後に実行されます。写真表示のみ通信が必要で、取得できない場合はドット絵を表示します。"},{"heading":"攻略のポイント","text":"生きものを追加するたび、体やひれなどの大きさが変わります。いろいろな姿や泳ぎ方を見つけてみましょう。\n照明や水流、砂や装飾を組み合わせると、水槽の雰囲気が変わります。エサに集まる様子も観察してみてください。\nブラウザの保存データを削除すると水槽も消えるため、大切な水槽はJSONバックアップを残してください。"}],"selectors":""};
+ const content={"name":"Waiting Aquarium","sections":[{"heading":"目的","text":"好きな生きものや装飾を水槽に置いて、自分だけの小さな水族館を作り、ゆったり観察します。"},{"heading":"勝利条件","text":"勝ち負けや制限時間はありません。いつでも遊びを中断できます。エサをあげなくても生きものはいなくなりません。"},{"heading":"進行手順","text":"「いきもの」でカードをタップすると、生きものを水槽に追加できます。生きものは最大30匹です。「おりじなる」では「うむ」で姿を作り、「とうろく」で最大10種類を登録できます。\n「すいそう」で砂や18種類の飾りを選びます。飾りは「みずくさ・さんご」「いし・き・かいがら」「たてもの・たからもの」で絞り込めます。装飾は最大24個です。\n「いきもの」の「えさ」からエサをあげられます。「かんさつ」で照明・水流・背景・気泡を変えたり、観察モードに切り替えたりできます。「もどる」で観察モードを終了します。\n「せってい」で飾りの配置を「おまかせ」「すっきり」から選び、珍しい動きのON/OFF、遊泳速度やFPS表示を変更できます。また、JSONバックアップの書き出し・復元ができます。水槽はこの端末のブラウザに自動保存されます。\n「すべてをきれいにする」と「さいしょから」は確認後に実行されます。写真表示のみ通信が必要で、取得できない場合はドット絵を表示します。"},{"heading":"攻略のポイント","text":"生きものを追加するたび、体やひれなどの大きさが変わります。いろいろな姿や泳ぎ方を見つけてみましょう。\n照明や水流、砂や装飾を組み合わせると、水槽の雰囲気が変わります。エサに集まる様子や、飾りとのふれあい、生きものごとの性格や珍しい動きも観察してみてください。\nブラウザの保存データを削除すると水槽も消えるため、大切な水槽はJSONバックアップを残してください。"}],"selectors":""};
  let dialog=null,previous=null,notifiedOpen=false;
  function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
  function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
