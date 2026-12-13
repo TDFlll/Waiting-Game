@@ -29,7 +29,8 @@ waiting-games/
 │  ├─ memory-line.html
 │  ├─ shift.html
 │  ├─ words.html
-│  └─ aquarium.html
+│  ├─ aquarium.html
+│  └─ toybox.html
 └─ README.md
 ```
 
@@ -49,6 +50,7 @@ waiting-games/
 - `games/shift.html` v0.11.0 (two-player or EASY/NOMAL CPU opponents; NOMAL uses three-ply selective search and one deliberate mistake on its first turn at/after global move 30; wall/free and master support, human-turn undo, saved difficulty, shared player names and confirmed launcher return)
 - `games/words.html` v1.2 (eight expanded 50-entry categories, embedded word dictionary, category selection, history and offline topic generation)
 - `games/aquarium.html` v1.4 (single-player pixel aquarium; 28 species, original creatures, feeding, 18 decoration types with category filters and density controls, personalities, rare actions, observation mode, local autosave and JSON backup; optional online Wikimedia photos retain their authors and licenses)
+- `games/toybox.html` v0.5 (Waiting Toy Box 01 / おかたづけ; waiting kids category, nine sorting modes, two-stage challenge, tap/drag controls and locally saved top-three times)
 - `index.html` from `waiting_games_launcher_demo_v0_1.html`
 
 ## Offline Use
@@ -121,3 +123,9 @@ Run `node --test tests/memory-line.test.cjs` for placement, hand refill, undo, w
 Waiting Aquarium v1.4は1人用の箱庭・観察ゲームです。提供HTMLのゲーム本体と保存形式を維持し、TOP・4セクションのルール・表示サイズ・確認付きTOP復帰・オフラインDLに統合しています。v1.4の飾り分類・配置設定・珍しい動きも利用できます。v0.12の水槽の移行を確認しています。水槽の保存キーは `waiting-aquarium.tank.v1` のままです。写真の出典・作者・ライセンスはゲーム内「写真の出典」に表示され、サイトの独自ライセンスとは別に適用されます。
 
 ブラウザ検証: `node tests/browser/aquarium.cjs`（開発環境のPlaywrightとEdgeが必要です。Playwrightが別の場所にある場合は `WG_PLAYWRIGHT_MODULE` でモジュールの絶対パスを指定）。v0.12保存データの移行、18種の飾り・分類、配置と珍しい動きの設定保存、28種の追加、30匹・24装飾の上限、オリジナル生物、観察モード、JSON書き出し・復元、不正ファイル拒否、クリア・リセットの確認、空水槽の再読込、写真取得失敗時の代替表示、携帯・タブレット・PCの表示倍率、Service Worker経由のオフライン操作を確認します。
+
+## waiting kids
+
+TOPの独立した「waiting kids」カテゴリに、Waiting Toy Box 01「おかたづけ」v0.5を追加しています。既存作品の分類は維持し、時間フィルターとRANDOMは新作も対象にします。Toy Boxは3〜6歳を目安にした1人用・無音の分類ゲームです。9つの通常モードと2ステージのちゃれんじを収録しています。ちゃれんじ記録は元の `waitingToyBox.challenge.v1` キーに保存し、途中の盤面は保存しません。
+
+Toy Boxの検証は `node --test tests/toybox.test.cjs`（通常9モード、100通りの乱数配置でのちゃれんじ詰み防止、保存記録）と `node tests/browser/toybox.cjs`（PlaywrightとEdge、必要に応じて `WG_PLAYWRIGHT_MODULE` 指定）で実行できます。ブラウザ検証ではカテゴリ・時間フィルター、正誤判定、通常9モードとちゃれんじの完走、記録復元、100/150%のドラッグ、画面幅と倍率、TOP復帰確認、オフライン操作、保存機能が使えない環境での継続を確認します。提供HTMLのゲーム本体を維持し、拡大時のドラッグ表示位置だけ共通表示設定に合わせて補正しています。
