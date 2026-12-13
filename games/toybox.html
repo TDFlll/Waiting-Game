@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e9"><title>Waiting Toy Box | おかたづけ</title>
+<style>
+:root{color-scheme:light;--ink:#504a43;--paper:#fffcf5;--line:#e4dac8;--green:#376c59;--accent:#d9e9da;--red:#d85d58;--blue:#527fb8;font-family:system-ui,-apple-system,'Hiragino Maru Gothic ProN','Yu Gothic',sans-serif}*{box-sizing:border-box}body{margin:0;background:#f8f3e9;color:var(--ink);-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #3e725e;outline-offset:3px}button:disabled{cursor:default}main{max-width:720px;margin:auto;padding:12px 14px max(18px,env(safe-area-inset-bottom));}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.brand{font-size:10px;letter-spacing:.18em;font-weight:800;color:#786e5f}.title{font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.15;margin:3px 0 0}.quiet{font-size:11px;background:#ece6d8;border-radius:100px;padding:6px 10px;white-space:nowrap;color:#655b4e;font-weight:700}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.level{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 3px;min-height:50px;font-weight:800;line-height:1.2;font-size:14px}.level small{display:block;font-size:10px;font-weight:600;margin-top:3px;color:#716759}.level[aria-pressed=true]{background:var(--accent);border:2px solid #6b9b81;color:#24513e}.board{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:14px;box-shadow:0 3px 0 #e8dfd0}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}.prompt{font-weight:900;font-size:clamp(15px,4vw,21px);margin:0}.progress{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}.track{height:7px;background:#eae4d7;border-radius:20px;overflow:hidden;margin:10px 0 12px}.track div{height:100%;background:#7ca88b;width:0;transition:width .25s ease}.shelf{border-radius:17px;border:1px solid #e6d8be;background:repeating-linear-gradient(0deg,#f4e7d0 0,#f4e7d0 35px,#efe0c6 36px,#f4e7d0 38px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px;min-height:150px;align-content:center}.shelf[data-mode="easy"]{grid-template-columns:repeat(3,minmax(0,1fr))}.item{border:1px solid #e2d6c3;border-radius:15px;background:#fffdf8;aspect-ratio:1.14;min-width:0;display:grid;place-items:center;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #ddccb1;padding:3px}.item:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #ddccb1}.item[aria-pressed=true]{border:3px solid #508568;background:#e9f4e9;box-shadow:0 2px 0 #9cbaa4}.item.done{visibility:hidden;pointer-events:none}.item.dragging{opacity:.4}.icon{display:inline-flex;align-items:center;justify-content:center;width:clamp(36px,9vw,63px);height:clamp(36px,9vw,63px);font-size:clamp(30px,8vw,53px);line-height:1;pointer-events:none}.icon svg{width:100%;height:100%;overflow:visible}.hint{min-height:26px;margin:9px 0 6px;text-align:center;color:#665c50;font-weight:750;font-size:14px}.bins{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.bins[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.bin{position:relative;min-width:0;border:2px solid var(--edge);border-radius:12px 12px 19px 19px;background:var(--fill);min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 3px 7px;box-shadow:inset 0 6px 0 #ffffff65,0 3px 0 #ddd0ba;overflow:hidden}.bin:before{content:"";width:34px;height:6px;background:var(--edge);opacity:.42;position:absolute;top:4px;border-radius:12px}.bin .icon{width:40px;height:40px;font-size:33px}.bin-label{font-size:13px;font-weight:900;white-space:normal;line-height:1.25;margin:2px 0}.stored{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1px;min-height:19px;max-width:100%;pointer-events:none}.stored .icon{width:17px;height:17px;font-size:15px}.bin.ready{outline:2px dashed #779c81;outline-offset:-5px}.bin.over{outline:3px solid #52785e;outline-offset:-5px;filter:brightness(1.03)}.bin.pat{animation:pat .25s ease}.bin.try{outline:2px dashed #a89470;outline-offset:-5px}.result{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:9px 12px;border-radius:13px;background:#e5efdf;color:#365a43;font-weight:900}.result[hidden]{display:none}.next{border:0;background:#3d765a;color:#fff;border-radius:10px;min-height:44px;padding:8px 17px;font-weight:850}.foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:12px 3px 0;font-size:11px;color:#776c5d}.reset{background:transparent;border:1px solid #d7ccba;border-radius:9px;min-height:44px;padding:4px 10px;font-size:12px}.ghost{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-55%);display:grid;place-items:center;background:#fffdf7;border:2px solid #83a98d;border-radius:16px;width:76px;height:76px;box-shadow:0 4px 10px #594e3d30}.ghost .icon{width:59px;height:59px;font-size:51px}@keyframes pat{50%{transform:scale(.97)}}@media(min-width:550px){.shelf[data-mode="easy"]{grid-template-columns:repeat(6,minmax(0,1fr))}.shelf[data-mode="normal"]{grid-template-columns:repeat(5,minmax(0,1fr))}.shelf[data-mode="hard"]{grid-template-columns:repeat(6,minmax(0,1fr))}.bins[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.bin{min-height:125px}.bin .icon{width:48px;height:48px;font-size:40px}.stored .icon{width:20px;height:20px;font-size:17px}.shelf{min-height:170px}.board{padding:20px}}@media(max-width:360px){main{padding:8px}.board{padding:10px}.shelf{padding:6px;gap:5px}.bin{min-height:92px}.bin-label{font-size:12px}.hint{font-size:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}.title-menu{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:16px;box-shadow:0 3px 0 #e8dfd0}.menu-heading{text-align:center;margin:6px 0 20px;font-size:clamp(21px,5.5vw,28px);font-weight:900}.choice-group{border:1px solid #e4dac8;border-radius:18px;padding:13px;margin:0 0 12px;background:#f7f0e3}.choice-group:last-child{margin-bottom:0}.choice-group.friends{background:#eef2e7}.choice-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:25px;font-weight:900}.choice-picture{font-size:25px;letter-spacing:1px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:80px;padding:8px 2px;background:#fffdf8;border:1px solid #d9cbb5;border-radius:13px;box-shadow:0 3px 0 #e0d3bf;font-size:clamp(12px,3.5vw,16px);font-weight:900}.choice:active{transform:translateY(2px);box-shadow:0 1px 0 #e0d3bf}.choice small{font-size:13px;font-weight:700;color:#6a6255}.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:66px;min-height:15px}.swatches i{display:block;width:12px;height:12px;border:1px solid #554a4030;border-radius:50%}.mini-friends{font-size:16px;line-height:1.2;letter-spacing:-2px;min-height:20px}.menu-note{text-align:center;font-size:12px;color:#776c5d;margin:15px 0 2px}.game-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.back{border:1px solid #d7ccba;background:var(--paper);border-radius:11px;padding:7px 12px;min-height:44px;font-weight:800;font-size:14px}.mode-badge{font-weight:800;font-size:13px;color:var(--green);text-align:right}.shelf[data-mode="easy"]{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf[data-mode="normal"]{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf[data-mode="hard"]{grid-template-columns:repeat(5,minmax(0,1fr))}.item .item-name{font-size:clamp(10px,2.8vw,14px);font-weight:800;line-height:1.15;text-align:center;overflow-wrap:anywhere;pointer-events:none}.shelf[data-theme="friends"] .item{display:flex;flex-direction:column;justify-content:center;gap:3px;aspect-ratio:auto;min-height:73px;padding:4px 2px}.shelf[data-mode="hard"] .icon,.shelf[data-mode="normal"] .icon{width:clamp(27px,8vw,54px);height:clamp(27px,8vw,54px);font-size:clamp(25px,7vw,47px)}.bins[data-count="4"],.bins[data-count="5"],.bins[data-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}.bins[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.bins[data-count="4"] .bin,.bins[data-count="5"] .bin,.bins[data-count="6"] .bin{min-height:87px;padding-top:9px}.bins[data-count="5"] .bin .icon,.bins[data-count="6"] .bin .icon,.bins[data-count="4"] .bin .icon{width:30px;height:30px;font-size:26px}.bins .stored .icon{width:17px!important;height:17px!important;font-size:15px!important}.ghost .item-name{display:none}@media(min-width:550px){.shelf[data-mode="easy"]{grid-template-columns:repeat(6,minmax(0,1fr))}.shelf[data-mode="normal"],.shelf[data-mode="hard"]{grid-template-columns:repeat(6,minmax(0,1fr))}.bins[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.bins[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}.bins[data-count="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}.bins[data-count="4"] .bin,.bins[data-count="5"] .bin,.bins[data-count="6"] .bin{min-height:113px}.choice{min-height:94px}.shelf[data-theme="friends"] .item{min-height:88px}}@media(max-width:360px){.title-menu{padding:10px}.choice-group{padding:9px}.choice{font-size:12px}.shelf[data-mode="hard"]{gap:4px}.shelf[data-mode="hard"] .item-name{font-size:10px}}
+
+.choice-group.shapes{background:#e9eff7}.mini-shapes{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;max-width:94px;min-height:20px}.mini-shapes .icon{width:18px;height:18px}.shape-heading-icons{display:inline-flex;align-items:center;gap:3px}.shape-heading-icons .icon{width:23px;height:23px}.mini-shapes{max-width:110px}.shelf-wrap{position:relative}.hanamaru{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;text-align:center;color:#b94f46;font-weight:900;font-size:clamp(19px,5vw,27px);animation:flower-in .35s ease-out}.hanamaru svg{width:min(125px,55%);height: min(125px,65%);overflow:visible;flex-shrink:1}.hanamaru span{background:#fffaf0e8;border-radius:18px;padding:3px 14px}.correct-mark{position:absolute;z-index:2;top:5px;right:5px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#fffdf5e8;pointer-events:none;animation:mark-in .95s ease both}.correct-mark svg{width:22px;height:22px}.result{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:transparent;padding:0}.result button{width:100%;min-height:53px;font-size:clamp(16px,4.5vw,20px);border-radius:13px;font-weight:900}.finish{background:#fffaf0;border:1px solid #d7ccba;color:#60574a}.finish:active,.next:active{transform:translateY(1px)}@keyframes mark-in{0%{opacity:0;transform:scale(.8)}15%,72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}@keyframes flower-in{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+/* Challenge: a quiet timed game with two stages. */
+.choice-group.challenge{background:#fff0d8;border-color:#e4cba6}.challenge-start{width:100%;min-height:75px;display:flex;align-items:center;justify-content:center;gap:14px;background:#fffdf8;border:1px solid #d9c4a1;border-radius:14px;box-shadow:0 3px 0 #e2cda9;font-weight:900;font-size:20px}.challenge-start:active{transform:translateY(2px);box-shadow:0 1px 0 #e2cda9}.challenge-start small{display:block;font-size:13px;color:#74614a;margin-top:4px}.challenge-preview{display:flex;align-items:center;gap:3px}.challenge-preview .icon{width:24px;height:24px}.challenge-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;background:#fff0d8;border:1px solid #e4cba6;border-radius:12px;font-weight:850;color:#705234}.challenge-clock{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.challenge-report{margin-top:12px;padding:14px;background:#fff7e6;border:1px solid #e4cba6;border-radius:16px;text-align:center}.challenge-report h3{margin:0;font-size:17px}.big-time{font-size:clamp(32px,9vw,54px);font-weight:950;line-height:1.25;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#a34e36;margin:5px 0}.split-times{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;font-weight:750;color:#705e4c;margin:4px 0 12px}.rank-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:5px}.rank-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffdf8;border:1px solid #eadcc4;border-radius:9px;padding:7px 12px;font-weight:850;font-variant-numeric:tabular-nums}.rank-list li:first-child{background:#fff0c7;border-color:#e6c779}.clear-count{font-size:15px;font-weight:850;color:#6d5944;margin:9px 0 0}.storage-note{font-size:11px;color:#765744;margin:6px 0 0}.bin.challenge-bin .bin-label{font-size:clamp(10px,2.8vw,13px)}.bin.challenge-bin .stored{font-size:11px;font-weight:800;color:#665c50}.bin.challenge-done{background:#eee9df;border-color:#c8bfae;opacity:.8}.bin.challenge-done .bin-label{color:#6b6256}.box-check{font-size:29px;line-height:1;color:#52816a;font-weight:900}.challenge-bin.changed .icon{animation:flower-in .22s ease-out}.challenge-title-stats{font-size:13px;text-align:center;font-weight:800;color:#705e4c;margin:10px 0 1px}.stage-one-note{font-size:14px;font-weight:800;color:#705e4c;margin:6px 0 0}.challenge-report .rank-list li.current{outline:2px solid #b7864b;outline-offset:-2px}.board.challenge-complete .shelf{min-height:140px;height:140px;grid-template-columns:1fr}.board.challenge-complete .item{display:none}.board.challenge-complete .bins{display:none}
+</style>
+<style data-wg-toybox-layout>body{padding-top:max(46px,calc(env(safe-area-inset-top) + 42px))}.wg-home{position:fixed;left:10px;top:max(10px,env(safe-area-inset-top));z-index:120;border:1px solid #958b76;border-radius:999px;background:#fffaf1;color:#202522;text-decoration:none;font:800 11px/1 system-ui,sans-serif;padding:9px 11px}</style>
+<style data-wg-rule-style>
+/* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
+#wgTextRulesButton{position:fixed;left:100px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
+#wgTextRules{box-sizing:border-box;width:min(94%,640px);max-height:86dvh;overflow:auto;border:1px solid #cfc8ba;border-radius:18px;padding:18px;background:#fffaf1;color:#202522;font:14px/1.7 system-ui,sans-serif;text-align:left;box-shadow:0 16px 60px #0005}
+#wgTextRules::backdrop{background:#0009}#wgTextRules .wgRulesHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;margin:-18px -18px 16px;padding:16px 18px;background:#fffaf1;border-bottom:1px solid #d7d0c2;z-index:1}
+#wgTextRules h2{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere;color:#202522}#wgTextRules .wgRulesClose{flex-shrink:0;width:auto;min-height:44px;border:1px solid #958b76;border-radius:10px;padding:8px 12px;background:#202522;color:#fffaf1;font:700 13px system-ui,sans-serif;cursor:pointer}
+#wgTextRules section+section{border-top:1px solid #ded7c9;padding-top:12px;margin-top:16px}#wgTextRules h3{margin:0 0 8px;font-size:16px;color:#233b50}#wgTextRules p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#343b37}
+</style>
+</head>
+<body><a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a><main>
+<header><div><div class="brand">WAITING TOY BOX · 01</div><h1 class="title">おかたづけ</h1></div><span class="quiet" aria-label="音は鳴りません">おとなし</span></header>
+<section class="title-menu" id="titleScreen" aria-label="あそびかたを えらぶ">
+<h2 class="menu-heading">あそびかたを　えらぶ</h2>
+<section class="choice-group"><h3 class="choice-heading"><span class="choice-picture" aria-hidden="true">🔴🔵🟡</span>いろ</h3><div class="choices" id="colorChoices"></div></section>
+<section class="choice-group friends"><h3 class="choice-heading"><span class="choice-picture" aria-hidden="true">🧸🍎👕</span>なかま</h3><div class="choices" id="friendChoices"></div></section>
+<section class="choice-group shapes"><h3 class="choice-heading"><span class="choice-picture shape-heading-icons" id="shapeHeadingIcons" aria-hidden="true"></span>かたち</h3><div class="choices" id="shapeChoices"></div></section>
+<section class="choice-group challenge"><h3 class="choice-heading"><span class="choice-picture" aria-hidden="true">⏱️</span>ちゃれんじ</h3><button type="button" id="challengeStart" class="challenge-start"><span id="challengePreview" class="challenge-preview" aria-hidden="true"></span><span>いろ ＋ かたち<small>２ステージ・たいむを はかる</small></span></button><p id="titleChallengeStats" class="challenge-title-stats"></p><p id="titleStorageNote" class="storage-note" hidden>きろくは このがめんの なかだけに のこるよ</p></section>
+<p class="menu-note">すきな あそびを えらんでね</p></section>
+<div id="gameScreen" hidden><nav class="game-nav"><button type="button" class="back" id="back">← もどる</button><span class="mode-badge" id="modeBadge"></span></nav>
+<section class="board" aria-label="おかたづけゲーム">
+<div id="challengeMeta" class="challenge-meta" hidden><span id="stageLabel">ステージ 1 / 2</span><span class="challenge-clock" id="challengeClock" aria-label="プレイ時間">0.0 びょう</span></div>
+<div class="topline"><p class="prompt" id="prompt">おなじ いろの はこへ</p><span class="progress" id="progress">0 / 6</span></div><div class="track" role="progressbar" aria-label="おかたづけのすすみぐあい" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div></div></div>
+<div class="shelf-wrap"><div class="shelf" id="shelf" aria-label="かたづけるもの"></div><div id="hanamaru" class="hanamaru" hidden><svg viewBox="0 0 120 120" role="img" aria-label="はなまる"><g fill="none" stroke="#d85d58" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 21 C45 -5 22 13 28 35 C1 30 -6 56 18 65 C-1 85 18 106 40 95 C43 120 76 120 80 95 C102 106 121 85 102 65 C126 56 119 30 92 35 C98 13 75 -5 60 21 Z"/><path d="M82 43 C63 23 33 39 33 63 C33 86 63 93 80 74 C94 59 82 44 65 44 C51 44 45 56 48 65"/></g></svg><span>はなまる！</span></div></div><div class="hint" id="hint" role="status" aria-live="polite">すきな ものを えらんでね</div><div class="bins" id="bins" aria-label="おかたづけの箱"></div>
+<section id="challengeReport" class="challenge-report" hidden aria-label="ちゃれんじのきろく"><h3 id="reportHeading">ごうけい たいむ</h3><div id="bigTime" class="big-time"></div><div id="splitTimes" class="split-times"></div><div id="rankingBlock" hidden><h3>🏅 ベスト ３</h3><ol class="rank-list" id="rankList"></ol><p class="clear-count" id="clearCount"></p><p class="storage-note" id="storageNote" hidden>きろくは このがめんの なかだけに のこるよ</p></div><p class="stage-one-note" id="stageOneNote" hidden>つぎは ５つの はこ！</p></section>
+<div class="result" id="result" hidden><button class="next" id="next" type="button">もういちど</button><button class="finish" id="finish" type="button">おわる</button></div>
+</section><footer class="foot" id="gameFoot"><span>タップでも、ひっぱっても あそべるよ</span><button class="reset" id="reset" type="button">はじめから</button></footer></div>
+</main>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), shelf=$('#shelf'),bins=$('#bins'),hint=$('#hint'),result=$('#result'),track=$('.track');
+const colors={red:{label:'あか',fill:'#e66c65',light:'#f9e3de',edge:'#c26d66'},blue:{label:'あお',fill:'#6093d0',light:'#e3edf9',edge:'#6b93c2'},yellow:{label:'きいろ',fill:'#f5cf45',light:'#fff5ca',edge:'#c4a13a'},green:{label:'みどり',fill:'#69ad65',light:'#e4f1df',edge:'#739b69'},purple:{label:'むらさき',fill:'#a17ac9',light:'#eee4f6',edge:'#9677b4'},orange:{label:'おれんじ',fill:'#f19b4b',light:'#ffead4',edge:'#ca894a'}};
+const category={toy:{label:'おもちゃ',icon:'🧸',light:'#f8e8ce',edge:'#c8a36c',items:[['🧸','ぬいぐるみ'],['🪀','よーよー'],['🪁','たこ'],['🧩','ぱずる'],['🪆','にんぎょう'],['🪃','ぶーめらん']]},food:{label:'たべもの',icon:'🍎',light:'#e9efd6',edge:'#96ad70',items:[['🍎','りんご'],['🍌','ばなな'],['🍙','おにぎり'],['🥕','にんじん'],['🍞','ぱん'],['🍇','ぶどう']]},clothes:{label:'おようふく',icon:'👕',light:'#e8e3f6',edge:'#a39ac7',items:[['👕','しゃつ'],['🧦','くつした'],['👖','ずぼん'],['🧢','ぼうし'],['👗','わんぴーす'],['🧤','てぶくろ']]},animal:{label:'どうぶつ',icon:'🐶',light:'#f8e1df',edge:'#c78e85',items:[['🐶','いぬ'],['🐱','ねこ'],['🐰','うさぎ'],['🐘','ぞう'],['🦁','らいおん'],['🐼','ぱんだ']]},vehicle:{label:'のりもの',icon:'🚗',light:'#dfeef7',edge:'#83a9bd',items:[['🚗','くるま'],['🚂','きしゃ'],['✈️','ひこうき'],['🚌','ばす'],['🚲','じてんしゃ'],['🚢','ふね']]}};
+const shapeNames={circle:'まる',square:'しかく',triangle:'さんかく',star:'ほし',heart:'はーと'};
+const shapeKeys=['circle','square','triangle','star','heart'];
+const previewColors=['red','blue','yellow','green','purple'];
+const themeNames={color:'いろ',friends:'なかま',shapes:'かたち'};
+const levels={easy:{label:'かんたん',color:2,friends:3,shapes:3},normal:{label:'ふつう',color:4,friends:4,shapes:4},hard:{label:'むずかしい',color:6,friends:5,shapes:5}};
+let theme='color',mode='easy',items=[],boxes=[],selected=null,drag=null,suppressUntil=0;
+const recordKey='waitingToyBox.challenge.v1';
+let records={count:0,top:[]},storageOK=true;
+try{const raw=localStorage.getItem(recordKey);if(raw){const r=JSON.parse(raw);if(Number.isSafeInteger(r.count)&&r.count>=0&&Array.isArray(r.top)){records={count:r.count,top:r.top.filter(t=>Number.isFinite(t)&&t>=0).sort((a,b)=>a-b).slice(0,3)};}}}catch(e){storageOK=false;}
+let challenge={stage:1,times:[],start:null,timer:null,phase:'idle'};
+function timeText(ms){return (Math.floor(Math.max(0,ms)/100)/10).toFixed(1)+' びょう';}
+function liveTime(){return challenge.times.reduce((a,b)=>a+b,0)+(challenge.start===null?0:performance.now()-challenge.start);}
+function stopClock(){if(challenge.timer!==null){clearInterval(challenge.timer);challenge.timer=null;}challenge.start=null;}
+function paintClock(){$('#challengeClock').textContent=timeText(liveTime());}
+function startClock(){challenge.start=performance.now();paintClock();challenge.timer=setInterval(paintClock,100);}
+function saveRecord(total){records.count++;records.top=[...records.top,total].sort((a,b)=>a-b).slice(0,3);try{localStorage.setItem(recordKey,JSON.stringify(records));storageOK=true;}catch(e){storageOK=false;}}
+function titleStats(){$('#titleChallengeStats').textContent='クリア '+records.count+' かい'+(records.top.length?' ／ ベスト '+timeText(records.top[0]):'');$('#titleStorageNote').hidden=storageOK;}
+function newChallenge(){stopClock();challenge={stage:1,times:[],start:null,timer:null,phase:'idle'};theme='challenge';mode='normal';$('#titleScreen').hidden=true;$('#gameScreen').hidden=false;start();window.scrollTo(0,0);}
+function challengePair(color,kind){return {color,kind,name:colors[color].label+'の'+shapeNames[kind]};}
+function setBoxTarget(b){const target=b.queue[0];if(target){Object.assign(b,{color:target.color,kind:target.kind,label:target.name,light:colors[target.color].light,edge:colors[target.color].edge});}else{Object.assign(b,{color:null,kind:null,label:'できたよ',light:'#eee9df',edge:'#c8bfae'});}}
+function makeChallengeStage(){
+ const n=challenge.stage===1?3:5;
+ const palette=shuffle(Object.keys(colors)).slice(0,n), kinds=shuffle(shapeKeys).slice(0,n);
+ // Each box gets three distinct color/shape pairs from a Latin-square diagonal.
+ // Different boxes never share a pair. Every adjacent pair changes both attributes.
+ // At all times, every unfinished box has its next object on the shelf.
+ boxes=Array.from({length:n},(_,i)=>{const sequence=Array.from({length:3},(_,k)=>{const j=(i+k)%n;return challengePair(palette[j],kinds[(j+i)%n]);});const queue=[sequence[0],...shuffle(sequence.slice(1))];const b={key:'challenge'+i,queue,stored:[]};setBoxTarget(b);return b;});
+ items=shuffle(boxes.flatMap(b=>b.queue.map(o=>({...o,key:b.key})))).map((o,id)=>({...o,id,done:false}));boxes=shuffle(boxes);
+}
+function boxMarkup(b){return `<button type="button" class="bin${theme==='challenge'?' challenge-bin':''}" data-key="${b.key}" aria-label="${b.label}のはこ" style="--fill:${b.light};--edge:${b.edge}">${icon(b)}<span class="bin-label">${b.label}</span><span class="stored" aria-hidden="true"></span></button>`;}
+function refreshChallengeBox(b,el){el.style.setProperty('--fill',b.light);el.style.setProperty('--edge',b.edge);el.setAttribute('aria-label',b.queue.length?b.label+'のはこ':'おかたづけ できた はこ');el.classList.toggle('challenge-done',!b.queue.length);el.classList.remove('changed');el.querySelector('.icon,.box-check').outerHTML=b.queue.length?icon(b):'<span class="box-check" aria-hidden="true">✓</span>';el.querySelector('.bin-label').textContent=b.label;void el.offsetWidth;el.classList.add('changed');}
+function finishChallengeStage(){
+ if(challenge.phase!=='playing')return;
+ challenge.times.push(performance.now()-challenge.start);stopClock();paintClock();
+ const final=challenge.stage===2;challenge.phase=final?'finished':'between';const total=challenge.times.reduce((a,b)=>a+b,0);
+ $('.board').classList.add('challenge-complete');$('#challengeReport').hidden=false;$('#reportHeading').textContent=final?'ごうけい たいむ':'ステージ １ クリア！';$('#bigTime').textContent=timeText(total);
+ $('#splitTimes').textContent=final?'ステージ１：'+timeText(challenge.times[0])+'　／　ステージ２：'+timeText(challenge.times[1]):'';
+ $('#rankingBlock').hidden=!final;$('#stageOneNote').hidden=final;$('#next').textContent=final?'もういちど':'つぎへ';
+ if(final){saveRecord(total);let highlighted=false;$('#rankList').innerHTML=Array.from({length:3},(_,i)=>{const t=records.top[i];const current=!highlighted&&t===total;if(current)highlighted=true;return `<li${current?' class="current"':''}><span>${i+1} い</span><span>${t===undefined?'―':timeText(t)}</span></li>`;}).join('');$('#clearCount').textContent='いままでの クリア：'+records.count+' かい';$('#storageNote').hidden=storageOK;}
+}
+
+const shuffle=a=>{let r=a.slice();for(let i=r.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+function shape(color,kind){const c=colors[color]?.fill||'#8b8b87';let body='';if(kind==='circle')body='<circle cx="32" cy="32" r="24"/>';if(kind==='square')body='<rect x="9" y="9" width="46" height="46" rx="8"/>';if(kind==='triangle')body='<path d="M32 6 Q34 6 36 10 L56 49 Q59 55 53 56 H11 Q5 55 8 49 L28 10 Q30 6 32 6Z"/>';if(kind==='star')body='<path d="M32 5 40 22 59 25 45 38 48 57 32 48 16 57 19 38 5 25 24 22Z"/>';if(kind==='heart')body='<path d="M32 55 C25 49 5 35 5 20 C5 5 23 3 32 17 C41 3 59 5 59 20 C59 35 39 49 32 55 Z"/>';return `<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="${c}" stroke="#574943" stroke-opacity=".35" stroke-width="1.7" stroke-linejoin="round">${body}</g></svg>`}
+function icon(o){return `<span class="icon" aria-hidden="true">${o.emoji||shape(o.color,o.kind)}</span>`}
+function makeStage(){
+ if(theme==='challenge'){makeChallengeStage();return;}
+ const count=levels[mode][theme];
+ if(theme==='friends'){boxes=Object.entries(category).slice(0,count).map(([key,v])=>({key,label:v.label,emoji:v.icon,light:v.light,edge:v.edge}));items=boxes.flatMap(b=>shuffle(category[b.key].items).slice(0,3).map(([emoji,name])=>({key:b.key,emoji,name})));}
+ else if(theme==='shapes'){
+ // Each box has a different random color. Every shape occurs in its own
+ // box color and two other box colors, so color alone cannot solve the stage.
+ const palette=shuffle(Object.keys(colors)).slice(0,count);
+ boxes=shapeKeys.slice(0,count).map((key,i)=>{const color=palette[i],v=colors[color];return {key,kind:key,color,label:shapeNames[key],light:v.light,edge:v.edge};});
+ items=boxes.flatMap((b,i)=>[palette[i],palette[(i+1)%count],palette[(i+2)%count]].map(color=>({key:b.key,color,kind:b.kind,name:colors[color].label+'の'+b.label})));
+ }
+ else{boxes=Object.entries(colors).slice(0,count).map(([key,v])=>({key,color:key,kind:'circle',label:v.label,light:v.light,edge:v.edge}));items=boxes.flatMap(b=>shuffle(shapeKeys.slice(0,4)).slice(0,3).map(kind=>({key:b.key,color:b.color,kind,name:colors[b.color].label+'の'+shapeNames[kind]})));}
+ boxes=shuffle(boxes);items=shuffle(items).map((o,id)=>({...o,id,done:false}));
+}
+function showTitle(){stopClock();challenge.phase='idle';clearDrag();selected=null;titleStats();$('#gameScreen').hidden=true;$('#titleScreen').hidden=false;window.scrollTo(0,0);}
+function makeMenu(){$('#challengePreview').innerHTML=icon({kind:'circle',color:'red'})+icon({kind:'star',color:'blue'})+icon({kind:'triangle',color:'green'});$('#shapeHeadingIcons').innerHTML=shapeKeys.slice(0,3).map((kind,i)=>icon({kind,color:previewColors[i]})).join('');for(const type of ['color','friends','shapes']){const el=$({color:'#colorChoices',friends:'#friendChoices',shapes:'#shapeChoices'}[type]);el.innerHTML=Object.entries(levels).map(([key,l])=>{const n=l[type];const preview=type==='color'?`<span class="swatches" aria-hidden="true">${Object.values(colors).slice(0,n).map(c=>`<i style="background:${c.fill}"></i>`).join('')}</span>`:type==='shapes'?`<span class="mini-shapes" aria-hidden="true">${shapeKeys.slice(0,n).map((kind,i)=>icon({kind,color:previewColors[i]})).join('')}</span>`:`<span class="mini-friends" aria-hidden="true">${Object.values(category).slice(0,n).map(c=>c.icon).join('')}</span>`;return `<button type="button" class="choice" data-theme="${type}" data-mode="${key}">${preview}<span>${l.label}</span><small>${n}${type==='color'?'いろ':'つ'}</small></button>`;}).join('');}document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.theme;mode=b.dataset.mode;$('#titleScreen').hidden=true;$('#gameScreen').hidden=false;start();window.scrollTo(0,0);}));}
+function clearDrag(){if(drag?.ghost)drag.ghost.remove();if(drag?.el)drag.el.classList.remove('dragging');bins.querySelectorAll('.over').forEach(b=>b.classList.remove('over'));drag=null;}
+function start(){
+ stopClock();clearDrag();selected=null;suppressUntil=0;$('.board').classList.remove('challenge-complete');makeStage();const isChallenge=theme==='challenge';
+ shelf.dataset.mode=isChallenge?(challenge.stage===1?'normal':'hard'):mode;shelf.dataset.theme=theme;bins.dataset.count=boxes.length;
+ $('#prompt').textContent=({color:'おなじ いろの はこへ',friends:'なかまの はこへ',shapes:'おなじ かたちの はこへ',challenge:'いろも かたちも おなじ はこへ'}[theme]);
+ $('#modeBadge').textContent=isChallenge?'ちゃれんじ':themeNames[theme]+'・'+levels[mode].label;
+ $('#challengeMeta').hidden=!isChallenge;$('#challengeReport').hidden=true;$('#next').textContent='もういちど';$('#stageLabel').textContent='ステージ '+challenge.stage+' / 2';
+ result.hidden=true;$('#hanamaru').hidden=true;$('#gameFoot').hidden=false;
+ shelf.innerHTML=items.map(o=>`<button type="button" class="item" data-id="${o.id}" aria-label="${o.name}" aria-pressed="false">${icon(o)}${theme==='friends'?`<span class="item-name">${o.name}</span>`:''}</button>`).join('');
+ bins.innerHTML=boxes.map(boxMarkup).join('');hint.textContent='すきな ものを えらんでね';
+ if(isChallenge)challenge.phase='playing';update();if(isChallenge)startClock();
+}
+function update(){
+ let n=items.filter(o=>o.done).length;$('#progress').textContent=`${n} / ${items.length}`;track.setAttribute('aria-valuemax',items.length);track.setAttribute('aria-valuenow',n);track.firstElementChild.style.width=`${100*n/items.length}%`;
+ shelf.querySelectorAll('.item').forEach(el=>{let o=items[+el.dataset.id];el.setAttribute('aria-pressed',String(o.id===selected&&!o.done));el.classList.toggle('done',o.done);el.disabled=o.done;});
+ bins.querySelectorAll('.bin').forEach(el=>{const b=boxes.find(x=>x.key===el.dataset.key);const finished=theme==='challenge'&&!b.queue.length;el.classList.toggle('ready',selected!==null&&!finished);el.querySelector('.stored').innerHTML=theme==='challenge'?(b.stored.length+' / 3') : items.filter(o=>o.done&&o.key===el.dataset.key).map(icon).join('');el.disabled=n===items.length||finished;});
+ if(n===items.length){result.hidden=false;$('#hanamaru').hidden=false;$('#gameFoot').hidden=true;hint.textContent='ぜんぶ おかたづけ できたよ';if(theme==='challenge')finishChallengeStage();}
+}
+function select(id){const o=items[id];if(!o||o.done)return;selected=id;hint.textContent='どの はこかな？';update();}
+function showCorrect(el){el.querySelector('.correct-mark')?.remove();const mark=document.createElement('span');mark.className='correct-mark';mark.setAttribute('aria-hidden','true');mark.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#d85d58" stroke-width="3"/></svg>';el.append(mark);setTimeout(()=>mark.remove(),950);}
+function put(key){
+ const b=boxes.find(x=>x.key===key),el=bins.querySelector(`[data-key="${key}"]`);if(!b||!el||el.disabled)return;
+ if(selected===null){hint.textContent='さきに ものを えらんでね';return;}
+ let o=items[selected];if(!o||o.done)return;
+ const isChallenge=theme==='challenge',correct=isChallenge?(o.color===b.color&&o.kind===b.kind):o.key===key;
+ if(!correct){hint.textContent='べつの はこも みてみよう';el.classList.add('try');setTimeout(()=>el.classList.remove('try'),500);return;}
+ o.done=true;selected=null;hint.textContent='いいね！ つぎは どれかな？';
+ if(isChallenge){b.stored.push(o);b.queue.shift();setBoxTarget(b);refreshChallengeBox(b,el);}
+ el.classList.remove('pat');void el.offsetWidth;el.classList.add('pat');update();showCorrect(el);
+}
+shelf.addEventListener('click',e=>{let el=e.target.closest('.item');if(!el||performance.now()<suppressUntil)return;select(+el.dataset.id)});
+bins.addEventListener('click',e=>{let el=e.target.closest('.bin');if(el&&!el.disabled)put(el.dataset.key)});
+shelf.addEventListener('pointerdown',e=>{let el=e.target.closest('.item');if(!el||el.disabled||drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;drag={el,id:+el.dataset.id,pointer:e.pointerId,x:e.clientX,y:e.clientY,ghost:null};el.setPointerCapture(e.pointerId)});
+shelf.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId)return;let d=drag;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;if(!d.ghost){select(d.id);d.ghost=document.createElement('div');d.ghost.className='ghost';d.ghost.setAttribute('aria-hidden','true');d.ghost.innerHTML=icon(items[d.id]);document.body.append(d.ghost);d.el.classList.add('dragging');}d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';let target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.bin');bins.querySelectorAll('.bin').forEach(b=>b.classList.toggle('over',b===target));});
+shelf.addEventListener('pointerup',e=>{if(!drag||drag.pointer!==e.pointerId)return;let moved=!!drag.ghost;let target=moved?document.elementFromPoint(e.clientX,e.clientY)?.closest('.bin'):null;clearDrag();if(moved){suppressUntil=performance.now()+350;if(target)put(target.dataset.key);}});
+shelf.addEventListener('pointercancel',e=>{if(drag?.pointer===e.pointerId)clearDrag()});shelf.addEventListener('lostpointercapture',e=>{if(drag?.pointer===e.pointerId)clearDrag()});
+$('#back').addEventListener('click',showTitle);
+$('#challengeStart').addEventListener('click',newChallenge);
+$('#next').addEventListener('click',()=>{if(theme==='challenge'){if(challenge.phase==='between'){challenge.stage=2;start();}else if(challenge.phase==='finished'){newChallenge();}else return;}else start();window.scrollTo(0,0);});
+$('#finish').addEventListener('click',showTitle);$('#reset').addEventListener('click',()=>{if(theme==='challenge')newChallenge();else start();});makeMenu();showTitle();
+})();
+</script><script data-wg-rule-sections>
+(function(){
+ 'use strict';
+ const content={"name":"Waiting Toy Box 01 / おかたづけ","sections":[{"heading":"目的","text":"色・形・仲間の特徴を見つけて、すべてのものをぴったりの箱へおかたづけする、1人用の分類ゲームです。3〜6歳くらいを目安に、好きな難しさで遊べます。"},{"heading":"勝利条件","text":"通常モードは、すべてのものを正しい箱に入れたらクリアです。時間制限や間違いのペナルティはありません。\n「ちゃれんじ」は2ステージ、合計24個を片づけたらクリアです。合計タイムとベスト3、累計クリア回数を記録します。"},{"heading":"進行手順","text":"タイトルで「いろ」「なかま」「かたち」と難しさを選びます。ものをタップしてから箱をタップするか、箱までひっぱって入れます。\n「いろ」は同じ色、「なかま」は同じ仲間、「かたち」は同じ形の箱へ入れましょう。間違えても、別の箱を選び直せます。\n全部入れると、はなまる！ 「もういちど」で同じ遊び方の新しい問題、「おわる」でタイトルへ戻ります。\n「ちゃれんじ」は色も形も同じ箱へ入れます。正解するたびに箱の色と形が変わり、3個入れるとその箱は完了です。ステージ1は9個、ステージ2は15個です。「つぎへ」でステージ2を始めます。ステージ間の待ち時間はタイムに含まれません。\nちゃれんじの完走記録だけをこのブラウザに保存します。途中の問題は保存されません。「もどる」でタイトルへ戻り、「はじめから」で新しい問題を始められます。"},{"heading":"攻略のポイント","text":"「いろ」は形に惑わされず色を、「かたち」は色に惑わされず形を見てみましょう。「なかま」はおもちゃ・たべもの・おようふくなど、ものの仲間を探します。\n「ちゃれんじ」は色と形の両方を確かめて、入れた後の箱の変化にも注目しましょう。通常モードには時間制限がないので、ゆっくり試せます。"}],"selectors":""};
+ let dialog=null,previous=null,notifiedOpen=false;
+ function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
+ function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
+ function openRules(){
+  if(dialog?.open)return;
+  previous=document.activeElement;
+  if(!dialog){
+   dialog=document.createElement('dialog');dialog.id='wgTextRules';dialog.setAttribute('aria-labelledby','wgTextRulesTitle');
+   const header=document.createElement('div');header.className='wgRulesHeader';
+   const title=document.createElement('h2');title.id='wgTextRulesTitle';title.textContent=content.name+' のルール';
+   const close=document.createElement('button');close.type='button';close.className='wgRulesClose';close.textContent='閉じる';close.onclick=closeRules;header.append(title,close);dialog.append(header);
+   for(const item of content.sections){const section=document.createElement('section'),heading=document.createElement('h3'),text=document.createElement('p');heading.textContent=item.heading;text.textContent=item.text;section.append(heading,text);dialog.append(section)}
+   dialog.addEventListener('close',notifyClosed);dialog.addEventListener('cancel',event=>{event.preventDefault();closeRules()});
+   dialog.addEventListener('keydown',event=>event.stopPropagation());document.body.append(dialog);
+  }
+  dialog.showModal();dialog.scrollTop=0;notifiedOpen=true;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:true}}));dialog.querySelector('button').focus();
+ }
+ window.WGTextRules={open:openRules,get isOpen(){return !!dialog?.open}};
+ document.addEventListener('click',event=>{if(!content.selectors||!event.target.closest?.(content.selectors))return;event.preventDefault();event.stopImmediatePropagation();openRules()},true);
+ if(!content.selectors){const button=document.createElement('button');button.type='button';button.id='wgTextRulesButton';button.textContent='ルール';button.setAttribute('aria-haspopup','dialog');button.onclick=openRules;document.body.append(button)}
+})();
+</script>
+<script data-wg-home-confirm>
+(function(){
+  let pending=null;
+  window.wgConfirmHome=function(message){
+    if(pending)return pending;
+    const previous=document.activeElement;
+    const dialog=document.createElement('dialog');
+    dialog.setAttribute('aria-label','サイトTOPへ戻る確認');
+    dialog.style.cssText='border:1px solid #cfc8ba;border-radius:18px;padding:22px;width:min(90vw,380px);max-height:85dvh;overflow:auto;background:#fffaf1;color:#202522;box-shadow:0 16px 60px #0005;font:16px/1.6 system-ui,sans-serif;text-align:center;';
+    const text=document.createElement('p');text.textContent=message||'サイトTOPへ戻りますか？';text.style.cssText='margin:0 0 18px;font-weight:700;white-space:pre-wrap;';
+    const actions=document.createElement('div');actions.style.cssText='display:flex;gap:12px;';
+    const no=document.createElement('button'),yes=document.createElement('button');
+    for(const button of [no,yes]){button.type='button';button.style.cssText='flex:1;min-height:48px;border:1px solid #958b76;border-radius:12px;padding:10px;background:#fffaf1;color:#202522;font:700 16px system-ui,sans-serif;cursor:pointer;';}
+    no.textContent='NO';yes.textContent='YES';yes.style.background='#202522';yes.style.color='#fffaf1';
+    actions.append(no,yes);dialog.append(text,actions);document.body.append(dialog);
+    pending=new Promise(resolve=>{
+      function finish(result){dialog.close();dialog.remove();pending=null;previous?.focus?.();resolve(result);}
+      no.onclick=()=>finish(false);yes.onclick=()=>finish(true);
+      dialog.addEventListener('cancel',event=>{event.preventDefault();finish(false)});
+      dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)finish(false)}});
+    });
+    dialog.showModal();no.focus();return pending;
+  };
+  const approved=new WeakSet();
+  document.addEventListener('click',event=>{
+    const link=event.target.closest?.('a.wg-home');if(!link)return;
+    if(approved.has(link))return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if(pending)return;
+    window.wgConfirmHome().then(yes=>{if(!yes)return;approved.add(link);try{link.click()}finally{approved.delete(link)}});
+  },true);
+})();
+</script>
+<script data-wg-display>
+(function(){
+ 'use strict';
+ const KEY='waitingGamesDisplayV1';
+ function normalize(value){const v=value&&typeof value==='object'?value:{};const n=Number(v.percent);return{mode:v.mode==='manual'?'manual':'auto',percent:Number.isFinite(n)?Math.min(175,Math.max(75,Math.round(n/5)*5)):100};}
+ function autoFactor(width,shortSide){const edge=Math.min(width,shortSide>0?shortSide:width);return edge<600?1:edge<900?1.25:1.5;}
+ function scaleCSS(css,factor){
+  return css.replace(/@media[^{}]+\{/g,query=>query.replace(/((?:min-|max-)?(?:width|height)\s*:\s*)([\d.]+)px/g,(_,prefix,n)=>prefix+(Number(n)*factor)+'px'))
+   .replace(/(-?\d*\.?\d+)(dvh|svh|lvh|vmin|vmax|vh|vw)\b/g,(_,n,unit)=>'calc('+n+' * var(--wg-'+unit+'))');
+ }
+ // Browser integration
+ function load(){try{return normalize(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){return normalize(null)}}
+ let setting=load(),factor=1,saved=true;
+ const root=document.documentElement,draw=location.pathname.endsWith('/draw.html');
+
+ let optionButton=null,optionsDialog=null;
+ if(location.pathname.includes('/games/')){
+  const uiStyle=document.createElement('style');uiStyle.textContent=`
+  #wgGameOptionsButton{position:fixed;right:10px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;margin:0;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
+  #wgGameOptions{width:min(94%,420px);box-sizing:border-box;border:1px solid #958b76;border-radius:18px;padding:18px;background:#fffaf1;color:#202522;font:14px/1.6 system-ui,sans-serif;max-height:88dvh;overflow:auto;text-align:left}
+  #wgGameOptions::backdrop{background:#0008}#wgGameOptions h2{margin:0 0 14px;font:800 20px system-ui,sans-serif;color:#202522}#wgGameOptions h3{margin:0;font:800 15px system-ui,sans-serif;color:#202522}
+  #wgGameOptions .display-head{display:flex;justify-content:space-between;align-items:center;gap:10px}#wgGameOptions select,#wgGameOptions button{box-sizing:border-box;border:1px solid #cfc8ba;border-radius:10px;padding:10px;background:#fff;color:#202522;font:700 13px system-ui,sans-serif;min-height:42px;margin:0;width:auto}
+  #wgGameOptions .display-range{display:flex;align-items:center;gap:8px;margin:14px 0}#wgGameOptions .display-range input{min-width:0;flex:1;width:100%;height:auto;padding:0}#wgGameOptions output{min-width:42px;font-size:13px;font-weight:800;text-align:right}#wgGameOptions .display-range button{min-width:36px;padding:8px}#wgGameOptions button:disabled{opacity:.4}#wgGameOptions p{font-size:12px;color:#59625c;line-height:1.6;margin:12px 0}#wgGameOptions #wgGameOptionsClose{width:100%;margin-top:8px;background:#202522;color:#fffaf1}
+  `;document.head.append(uiStyle);
+  optionButton=document.createElement('button');optionButton.id='wgGameOptionsButton';optionButton.type='button';optionButton.textContent='オプション';optionButton.setAttribute('aria-controls','wgGameOptions');optionButton.setAttribute('aria-expanded','false');optionButton.setAttribute('aria-haspopup','dialog');
+  optionsDialog=document.createElement('dialog');optionsDialog.id='wgGameOptions';optionsDialog.setAttribute('aria-label','ゲーム内オプション');optionsDialog.innerHTML=`<h2>オプション</h2><div class="display-head"><h3>表示サイズ</h3><select id="displayMode" aria-label="表示サイズの決め方"><option value="auto">自動</option><option value="manual">手動</option></select></div><div class="display-range"><button id="displaySmaller" type="button" aria-label="表示を小さくする">−</button><input id="displayScale" type="range" min="75" max="175" step="5" value="100" aria-label="表示倍率"><button id="displayLarger" type="button" aria-label="表示を大きくする">＋</button><output id="displayScaleValue" for="displayScale">100%</output></div><button id="displayReset" type="button">標準（100%）に戻す</button><p id="displayStatus" role="status"></p><button id="wgGameOptionsClose" type="button">閉じる</button>`;
+  document.body.append(optionButton,optionsDialog);
+  optionButton.onclick=()=>{sync();optionsDialog.showModal();optionButton.setAttribute('aria-expanded','true');window.dispatchEvent(new CustomEvent('wgoptionschange',{detail:{open:true}}));};
+  optionsDialog.querySelector('#wgGameOptionsClose').onclick=()=>optionsDialog.close();optionsDialog.addEventListener('close',()=>{optionButton.setAttribute('aria-expanded','false');optionButton.focus();window.dispatchEvent(new CustomEvent('wgoptionschange',{detail:{open:false}}));});optionsDialog.addEventListener('keydown',e=>e.stopPropagation());
+  optionsDialog.addEventListener('click',e=>{if(e.target===optionsDialog){const r=optionsDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)optionsDialog.close()}});
+ }
+ const originals=new Map([...document.querySelectorAll('style')].map(style=>[style,style.textContent]));
+ const extra=document.createElement('style');extra.id='wg-display-layout';document.head.append(extra);
+ function apply(){
+  factor=setting.mode==='manual'?setting.percent/100:autoFactor(window.innerWidth,Math.min(window.screen.width,window.screen.height));
+  const layout=draw?1:factor;
+  root.style.zoom=String(layout);root.dataset.wgDisplay=setting.mode;root.dataset.wgDisplayScale=String(factor);
+  for(const unit of ['vh','dvh','svh','lvh','vw','vmin','vmax'])root.style.setProperty('--wg-'+unit,'calc(1'+unit+' / '+layout+')');
+  for(const [style,css]of originals)style.textContent=scaleCSS(css,layout);
+  extra.textContent='html{height:calc(100 * var(--wg-dvh));overflow:auto}body{min-height:calc(100 * var(--wg-dvh))}dialog{max-width:calc(100% - 24px)!important;max-height:calc(88 * var(--wg-dvh))!important}'+
+   (draw?'header,#toolRow,#footer,.drawer,dialog,#wgGameOptionsButton{zoom:'+factor+'}.drawer{height:calc(100dvh / '+factor+');bottom:auto}dialog{max-width:calc((100vw - 24px) / '+factor+')!important;max-height:calc(85dvh / '+factor+')!important}':
+   '@media(max-width:'+(360*layout)+'px){.brand{flex-wrap:wrap}.quick,.player-inputs{grid-template-columns:1fr}.controlDeck{grid-template-columns:1fr}.pad{grid-template-columns:repeat(3,minmax(0,1fr))}}');
+  sync();window.dispatchEvent(new CustomEvent('wgdisplaychange',{detail:{factor}}));
+ }
+ function sync(){
+  const mode=document.getElementById('displayMode'),range=document.getElementById('displayScale'),value=document.getElementById('displayScaleValue'),status=document.getElementById('displayStatus');if(!mode)return;
+  mode.value=setting.mode;range.value=String(setting.mode==='manual'?setting.percent:Math.round(factor*100));range.disabled=setting.mode!=='manual';value.textContent=Math.round(factor*100)+'%';
+  for(const id of ['displaySmaller','displayLarger'])document.getElementById(id).disabled=setting.mode!=='manual'||(id==='displaySmaller'?setting.percent<=75:setting.percent>=175);
+  status.textContent=(setting.mode==='auto'?'画面に合わせて自動調整':'手動でサイズを指定')+'。TOPと全ゲームに反映します。'+(saved?'':'このブラウザでは保存できないため、現在の画面だけに反映します。');
+ }
+ function set(value){setting=normalize(value);try{localStorage.setItem(KEY,JSON.stringify(setting));saved=true}catch(e){saved=false}apply();}
+ window.WGDisplay={get setting(){return{...setting}},get factor(){return factor},get optionsOpen(){return !!optionsDialog?.open},set};
+ const mode=document.getElementById('displayMode');if(mode){
+  mode.addEventListener('change',()=>set({mode:mode.value,percent:Math.round(factor*100)}));
+  document.getElementById('displayScale').addEventListener('input',e=>set({mode:'manual',percent:e.target.value}));
+  document.getElementById('displaySmaller').onclick=()=>set({mode:'manual',percent:setting.percent-5});document.getElementById('displayLarger').onclick=()=>set({mode:'manual',percent:setting.percent+5});
+  document.getElementById('displayReset').onclick=()=>set({mode:'manual',percent:100});
+ }
+ let resizeFrame=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(apply)});
+ window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){setting=load();apply()}});
+ apply();
+})();
+</script>
+<script data-wg-toybox-drag>
+// Pointer coordinates are physical pixels; the shared display option zooms the document.
+document.addEventListener('pointermove',function(event){
+ const ghost=document.querySelector('.ghost');if(!ghost)return;
+ const factor=window.WGDisplay?.factor||1;
+ ghost.style.left=(event.clientX/factor)+'px';ghost.style.top=(event.clientY/factor)+'px';
+});
+</script>
+</body></html>
