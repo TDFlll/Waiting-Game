@@ -28,7 +28,8 @@ waiting-games/
 │  ├─ derby.html
 │  ├─ memory-line.html
 │  ├─ shift.html
-│  └─ words.html
+│  ├─ words.html
+│  └─ aquarium.html
 └─ README.md
 ```
 
@@ -47,6 +48,7 @@ waiting-games/
 - `games/memory-line.html` from `Waiting_Memory_Line_v0.5.html` (shared player names and launcher return links)
 - `games/shift.html` v0.11.0 (two-player or EASY/NOMAL CPU opponents; NOMAL uses three-ply selective search and one deliberate mistake on its first turn at/after global move 30; wall/free and master support, human-turn undo, saved difficulty, shared player names and confirmed launcher return)
 - `games/words.html` v1.2 (eight expanded 50-entry categories, embedded word dictionary, category selection, history and offline topic generation)
+- `games/aquarium.html` v0.12 (single-player pixel aquarium; 28 species, original creatures, feeding, decoration, observation mode, local autosave and JSON backup; optional online Wikimedia photos retain their authors and licenses)
 - `index.html` from `waiting_games_launcher_demo_v0_1.html`
 
 ## Offline Use
@@ -66,14 +68,14 @@ The launcher includes a PWA/offline manager for GitHub Pages.
 
 - The launcher `PLAY` buttons open the fixed game paths above.
 - Each game has a `← GAMES` link back to `../index.html`. Waiting Draw keeps this link in its left main menu so it does not cover the canvas, and waits for pending saves before returning.
-- Games include launcher return links and shared player-name integration.
+- Games include launcher return links; multiplayer games share player-name integration.
 - WAITING WORDS is a topic-generation tool with 30 categories and 1,104 dictionary entries (1,098 distinct words). It draws 1–5 words, avoids repeated words across categories and saved draw history, and keeps its original `waiting-words-v1` settings/history key. Country, food, hobby, animal, fruit, play, tool and drink categories each contain 50 entries. The 144 additions do not duplicate any existing entry; other categories retain their original 32 entries.
 - All launcher return links require a YES/NO confirmation, including on game title screens. NO or Escape keeps the current screen; DRAW still saves pending edits before leaving after YES.
 - Each game's top-right オプション button contains the display-size controls, usable during a match. TOP has no display-size controls but still reflects the shared preference. Automatic mode uses 100% on phones and 125–150% on tablet-sized screens; manual mode supports 75–175% and a 100% reset. The preference persists locally. DRAW keeps drawing coordinates and data unchanged. DERBY automatic reveals and the SHAPES turn timer pause while these options are open.
 - CARDS, SHAPES, DICE, ROBOTS, LINE, MEMORY LINE, SHIFT and DERBY ask for a manually selected or randomly drawn opening player at game start. CPU can go first in supported games; ROBOTS selects the first command-input player. DERBY result screens retain the final board and all six horses' scores and placings, including disqualifications.
 - Waiting Line v2.3.1 preserves the v2.2 rules, adds shared names and a confirmed return to GAMES during a match, and corrects the rules text to describe simultaneous scoring for both players. Turn snapshots preserve the non-existent cells of the walls board when undoing. It is included in the launcher filters, random selection, and offline downloads. VS CPU provides standard difficulty for one human (P1) against CPU (P2). With private multipliers, the AI receives only its own multipliers and a neutral estimate for the opponent. CPU mode undo restores the previous human decision, including later CPU actions.
 - The project is ready to upload to a GitHub Pages repository root.
-- All current games are single-file local HTML files. No external CDN, API, image, font, or audio dependency was found.
+- All current games are single-file local HTML files. Waiting Aquarium works offline with embedded pixel art; its optional Wikimedia Commons photos require a network connection and fall back to pixel art on failure. Photo authors, source pages, and individual licenses are listed inside the game. Those third-party photos retain their own licenses.
 - Offline Cache Storage is separate from each game's `localStorage` save data. Updating the offline cache does not clear existing in-game saves.
 - Browser storage is not permanent. iOS Safari and Home Screen apps can manage storage separately, so save/download in the same browser or Home Screen app you plan to use offline.
 - If the first offline save says the Service Worker is not ready, reload the launcher once and run the download again.
@@ -113,3 +115,9 @@ Waiting Shift v0.9.1 includes shared player names, a confirmed return to GAMES d
 Waiting Memory Line v0.5 includes shared player names and a confirmed return to GAMES during a match. The normal and advanced modes, CALL animation, undo, and first-player double-three restriction retain the supplied rules. Ownership remains hidden during play; end-of-game tiles use compact P1/P2 labels with the shared name in their tooltip.
 
 Run `node --test tests/memory-line.test.cjs` for placement, hand refill, undo, wins, CALL, full-board draws, and basic double-three boundaries. The v0.5 advanced CALL issue is corrected: a mixed-owner five-color or five-shape line can be claimed only by the player who placed its last piece. Placement order is preserved by undo. The double-three implementation is the supplied six-cell-window rule, not a verified full Renju rules engine.
+
+## Waiting Aquarium
+
+Waiting Aquarium v0.12は1人用の箱庭・観察ゲームです。提供HTMLのゲーム本体と保存形式を維持し、TOP・4セクションのルール・表示サイズ・確認付きTOP復帰・オフラインDLに統合しています。水槽の保存キーは `waiting-aquarium.tank.v1` のままです。写真の出典・作者・ライセンスはゲーム内「写真の出典」に表示され、サイトの独自ライセンスとは別に適用されます。
+
+ブラウザ検証: `node tests/browser/aquarium.cjs`（開発環境のPlaywrightとEdgeが必要です。Playwrightが別の場所にある場合は `WG_PLAYWRIGHT_MODULE` でモジュールの絶対パスを指定）。28種の追加、30匹・24装飾の上限、オリジナル生物、観察モード、JSON書き出し・復元、不正ファイル拒否、クリア・リセットの確認、空水槽の再読込、写真取得失敗時の代替表示、携帯・タブレット・PCの表示倍率、Service Worker経由のオフライン操作を確認します。
