@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),entries=JSON.parse(fs.readFileSync(path.join(root,'content/game-descriptions.json'),'utf8'));
 const decode=s=>s.replace(/&#10;/g,'\n').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-test('all thirteen TOP descriptions and info dialogs preserve the edited text and line breaks',()=>{
- const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),cards=[...html.matchAll(/<article class="game-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(entries.length,13);
+test('all fourteen TOP descriptions and info dialogs preserve the edited text and line breaks',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),cards=[...html.matchAll(/<article class="game-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);assert.equal(entries.length,14);
  for(const e of entries){const card=cards.find(h=>h.includes('data-url="games/'+e.id+'.html"'));assert.ok(card,e.id);assert.equal(decode(card.match(/<div class="desc">([\s\S]*?)<\/div>/)[1].replace(/<br>/g,'\n')),e.overview);assert.equal(decode(card.match(/data-info="([^"]*)"/)[1]),e.name+'|'+e.summary)}
 });
 test('every standalone game embeds four matching rule sections without an external rules dependency',()=>{
@@ -10,5 +10,5 @@ test('every standalone game embeds four matching rule sections without an extern
  const card=entries.find(e=>e.id==='cards');assert.match(card.sections[2].text,/初手は5枚/);assert.match(card.sections[2].text,/手札の上限は5枚/);
 });
 test('Derby random opening pauses for the rule viewer and all offline items advertise the text update',()=>{
- const derby=fs.readFileSync(path.join(root,'games/derby.html'),'utf8');assert.match(derby,/!window.WGTextRules\?\.isOpen/);assert.match(derby,/addEventListener\('wgruleschange',syncRandomOpen\)/);const m=JSON.parse(fs.readFileSync(path.join(root,'offline-manifest.json'),'utf8'));for(const e of entries)assert.match(m.items.find(i=>i.id===e.id).version,/説明改訂2026-12-08/);
+ const derby=fs.readFileSync(path.join(root,'games/derby.html'),'utf8');assert.match(derby,/!window.WGTextRules\?\.isOpen/);assert.match(derby,/addEventListener\('wgruleschange',syncRandomOpen\)/);const m=JSON.parse(fs.readFileSync(path.join(root,'offline-manifest.json'),'utf8'));for(const e of entries)assert.match(m.items.find(i=>i.id===e.id).version,/説明改訂2026-12-(08|13)/);
 });
