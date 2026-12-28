@@ -53,7 +53,7 @@ waiting-games/
 - `games/words.html` v1.2 (eight expanded 50-entry categories, embedded word dictionary, category selection, history and offline topic generation)
 - `games/aquarium.html` v1.4 (single-player pixel aquarium; 28 species, original creatures, feeding, 18 decoration types with category filters and density controls, personalities, rare actions, observation mode, local autosave and JSON backup; optional online Wikimedia photos retain their authors and licenses)
 - `games/toybox.html` v0.5 (Waiting Toy Box 01 / おかたづけ; waiting kids category, nine sorting modes, two-stage challenge, tap/drag controls and locally saved top-three times)
-- `games/music.html` v1.0 (8 instruments, 94 embedded recordings, manual performance, chords/arpeggios and AUTO accompaniment, 30 drum patterns, lazy-loaded audio banks, offline support)
+- `games/music.html` v1.0.1 (8 instruments, 94 embedded recordings, manual performance, chords/arpeggios and AUTO accompaniment, 30 drum patterns, lazy-loaded audio banks, offline support)
 - `index.html` from `waiting_games_launcher_demo_v0_1.html`
 
 ## Offline Use
@@ -136,3 +136,5 @@ Toy Boxの検証は `node --test tests/toybox.test.cjs`（通常9モード、100
 ## Waiting Music
 
 Waiting Music v1.0は、動作確認済みv0.6を正式公開した音楽ツールです。8種類の楽器、AUTO伴奏・メトロノーム、同時演奏に対応します。録音音源はHTMLに内蔵され、外部音源の取得は不要です。音源にはCC BY 3.0またはCC0 1.0が適用され、独自アプリ本体の利用条件とは区別されます。詳細は [第三者音源ライセンス](Waiting_Music_THIRD_PARTY_NOTICES.md) とゲーム内「音源・ライセンス」を参照してください。
+
+ v1.0.1：ハンドパンの打面内側は固定の澄んだテイク、外周15%は短い減衰と高域通過フィルターを適用した軽い打音。AUTOは澄んだテイクのみ使用。F4・A4・B♭4は同じCC0録音集から基音が明瞭なテイクに交換しました。
