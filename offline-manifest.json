@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.13-toybox",
-  "generatedAt": "2026-12-13",
+  "version": "2026.12.28-music",
+  "generatedAt": "2026-12-28",
   "core": [
     "./",
     "index.html",
@@ -161,6 +161,17 @@
       "url": "games/toybox.html",
       "files": [
         "games/toybox.html"
+      ]
+    },
+    {
+      "id": "music",
+      "title": "Waiting Music",
+      "type": "tool",
+      "version": "v1.0 / 初回公開2026-12-28",
+      "url": "games/music.html",
+      "files": [
+        "games/music.html",
+        "Waiting_Music_THIRD_PARTY_NOTICES.md"
       ]
     }
   ]

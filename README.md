@@ -30,7 +30,9 @@ waiting-games/
 │  ├─ shift.html
 │  ├─ words.html
 │  ├─ aquarium.html
-│  └─ toybox.html
+│  ├─ toybox.html
+│  └─ music.html
+├─ Waiting_Music_THIRD_PARTY_NOTICES.md
 └─ README.md
 ```
 
@@ -51,6 +53,7 @@ waiting-games/
 - `games/words.html` v1.2 (eight expanded 50-entry categories, embedded word dictionary, category selection, history and offline topic generation)
 - `games/aquarium.html` v1.4 (single-player pixel aquarium; 28 species, original creatures, feeding, 18 decoration types with category filters and density controls, personalities, rare actions, observation mode, local autosave and JSON backup; optional online Wikimedia photos retain their authors and licenses)
 - `games/toybox.html` v0.5 (Waiting Toy Box 01 / おかたづけ; waiting kids category, nine sorting modes, two-stage challenge, tap/drag controls and locally saved top-three times)
+- `games/music.html` v1.0 (8 instruments, 94 embedded recordings, manual performance, chords/arpeggios and AUTO accompaniment, 30 drum patterns, lazy-loaded audio banks, offline support)
 - `index.html` from `waiting_games_launcher_demo_v0_1.html`
 
 ## Offline Use
@@ -129,3 +132,7 @@ Waiting Aquarium v1.4は1人用の箱庭・観察ゲームです。提供HTMLの
 TOPの独立した「waiting kids」カテゴリに、Waiting Toy Box 01「おかたづけ」v0.5を追加しています。既存作品の分類は維持し、時間フィルターとRANDOMは新作も対象にします。Toy Boxは3〜6歳を目安にした1人用・無音の分類ゲームです。9つの通常モードと2ステージのちゃれんじを収録しています。ちゃれんじ記録は元の `waitingToyBox.challenge.v1` キーに保存し、途中の盤面は保存しません。
 
 Toy Boxの検証は `node --test tests/toybox.test.cjs`（通常9モード、100通りの乱数配置でのちゃれんじ詰み防止、保存記録）と `node tests/browser/toybox.cjs`（PlaywrightとEdge、必要に応じて `WG_PLAYWRIGHT_MODULE` 指定）で実行できます。ブラウザ検証ではカテゴリ・時間フィルター、正誤判定、通常9モードとちゃれんじの完走、記録復元、100/150%のドラッグ、画面幅と倍率、TOP復帰確認、オフライン操作、保存機能が使えない環境での継続を確認します。提供HTMLのゲーム本体を維持し、拡大時のドラッグ表示位置だけ共通表示設定に合わせて補正しています。
+
+## Waiting Music
+
+Waiting Music v1.0は、動作確認済みv0.6を正式公開した音楽ツールです。8種類の楽器、AUTO伴奏・メトロノーム、同時演奏に対応します。録音音源はHTMLに内蔵され、外部音源の取得は不要です。音源にはCC BY 3.0またはCC0 1.0が適用され、独自アプリ本体の利用条件とは区別されます。詳細は [第三者音源ライセンス](Waiting_Music_THIRD_PARTY_NOTICES.md) とゲーム内「音源・ライセンス」を参照してください。
