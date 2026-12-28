@@ -10,5 +10,5 @@ test('every standalone game embeds four matching rule sections without an extern
  const card=entries.find(e=>e.id==='cards');assert.match(card.sections[2].text,/初手は5枚/);assert.match(card.sections[2].text,/手札の上限は5枚/);
 });
 test('Derby random opening pauses for the rule viewer and all offline items advertise the text update',()=>{
- const derby=fs.readFileSync(path.join(root,'games/derby.html'),'utf8');assert.match(derby,/!window.WGTextRules\?\.isOpen/);assert.match(derby,/addEventListener\('wgruleschange',syncRandomOpen\)/);const m=JSON.parse(fs.readFileSync(path.join(root,'offline-manifest.json'),'utf8'));for(const e of entries)assert.match(m.items.find(i=>i.id===e.id).version,e.id==='music'?/初回公開2026-12-28/:/説明改訂2026-12-(08|13)/);
+ const derby=fs.readFileSync(path.join(root,'games/derby.html'),'utf8');assert.match(derby,/!window.WGTextRules\?\.isOpen/);assert.match(derby,/addEventListener\('wgruleschange',syncRandomOpen\)/);const m=JSON.parse(fs.readFileSync(path.join(root,'offline-manifest.json'),'utf8'));for(const e of entries)assert.match(m.items.find(i=>i.id===e.id).version,e.id==='music'?/初回公開2026-12-28/:e.id==='memory-line'?/説明改訂2026-12-28/:/説明改訂2026-12-(08|13)/);
 });

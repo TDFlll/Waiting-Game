@@ -6,17 +6,17 @@ const vm=require('node:vm');
 
 function memory(){
   const nodes=new Map();
-  function element(){return {children:[],style:{},classList:{add(){},remove(){},toggle(){}},append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},setAttribute(){},addEventListener(){},showModal(){},close(){}};}
-  const document={getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)},createElement:element};
-  const context=vm.createContext({document,localStorage:{getItem(){return JSON.stringify(['花子<img>','太郎'])}},window:{},console,setTimeout:fn=>{fn()}});
+  function element(){return {children:[],style:{},events:{},open:false,classList:{add(){},remove(){},toggle(){}},append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},setAttribute(){},addEventListener(name,fn){this.events[name]=fn},showModal(){this.open=true},close(){this.open=false},focus(){}};}
+  const document={getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)},createElement:element,addEventListener(){},querySelector(){return [...nodes.values()].find(n=>n.open)||null}};
+  const context=vm.createContext({document,localStorage:{getItem(){return JSON.stringify(['花子<img>','太郎'])}},window:{wgChooseStarter:async()=>({index:0})},console,setTimeout:fn=>{fn()}});
   const html=fs.readFileSync(path.join(__dirname,'../games/memory-line.html'),'utf8');
   const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  vm.runInContext(script.replace(/\}\)\(\);\s*$/,`window.api={start,place,undo,legal,call,anyOwnerLine,completedByLast,createsDoubleThree,render,settings,
-    state:()=>({board,turn,first,moves,hands,selected,history,ended,result,locked}),
-    set(values){if(values.board)board=values.board;if(values.turn)turn=values.turn;if(values.first)first=values.first;if(values.moves!==undefined)moves=values.moves;},
+  vm.runInContext(script.replace(/\}\)\(\);\s*$/,`window.api={start,place,undo,legal,openResultMenu,completedByLast,createsDoubleThree,render,settings,
+    state:()=>({board,turn,first,moves,hands,selected,history,ended,result,winlines}),
+    set(values){if(values.board)board=values.board;if(values.turn)turn=values.turn;if(values.first)first=values.first;if(values.moves!==undefined)moves=values.moves;if(values.next){if(game.advanced)hands[turn][selected]=values.next;else next=values.next;}},
     options:game};})();`),context);
   const api=context.window.api;
-  return {api,node:id=>document.getElementById(id),begin(options={}){Object.assign(api.settings,options);api.start();}};
+  return {api,node:id=>document.getElementById(id),begin(options={}){Object.assign(api.settings,options);api.start(1);}};
 }
 const piece=(owner=1,color=0,shape=0)=>({owner,color,shape});
 const blank=()=>Array(81).fill(null);
@@ -59,23 +59,6 @@ test('double-three rejects only the first player and consumes no move or hand',(
   assert.equal(JSON.stringify(api.state().hands),hand);assert.equal(api.state().history.length,0);
   b[40]=piece(2);api.set({board:b});assert.equal(api.createsDoubleThree(40,2),false);
 });
-test('CALL failure respects penalty and releases animation lock',async()=>{
-  for(const penalty of [false,true]){
-    const m=memory();m.begin({call:true,penalty});const {api}=m,turn=api.state().turn;
-    await api.call();assert.equal(api.state().turn,penalty?3-turn:turn);assert.equal(api.state().locked,false);
-  }
-});
-test('CALL owner-line success and undo restore the active match',async()=>{
-  const m=memory();m.begin({call:true});const {api}=m,b=blank();
-  for(let i=36;i<41;i++)b[i]=piece(1);
-  api.set({board:b,turn:1,moves:5});await api.call();assert.equal(api.state().result,'1');
-  api.undo();assert.equal(api.state().ended,false);
-});
-test('full-board failed CALL resolves a draw',async()=>{
-  const m=memory();m.begin({call:true});const {api}=m,b=Array.from({length:81},(_,i)=>piece((Math.floor(i/9)+2*(i%9))%4<2?1:2));
-  api.set({board:b,turn:1,moves:81});
-  assert.equal(api.anyOwnerLine(1),null);await api.call();assert.equal(api.state().ended,true);assert.equal(api.state().result,'');
-});
 test('edge and opponent-blocked threes do not count as open threes',()=>{
   const m=memory();m.begin({doubleThree:true});const {api}=m,b=blank();
   for(const i of [0,1,2,9,18])b[i]=piece(1);
@@ -83,22 +66,47 @@ test('edge and opponent-blocked threes do not count as open threes',()=>{
   const c=blank();for(const i of [39,40,41,31,49])c[i]=piece(1);c[38]=piece(2);
   api.set({board:c});assert.equal(api.createsDoubleThree(40,1),false);
 });
-test('only the last placer may CALL an existing mixed color or shape line',async()=>{
-  for(const kind of ['color','shape']){
-    const m=memory();m.begin({advanced:true,call:true});const b=blank();
-    // The center, rather than the last board index, completes the line for P2.
-    for(let i=0;i<5;i++){b[36+i]={...piece(i===2?2:1),placedAt:[1,2,5,3,4][i]};b[36+i][kind]=i;}
-    m.api.set({board:b,turn:1,moves:5});assert.equal(m.api.anyOwnerLine(1),null);assert.ok(m.api.anyOwnerLine(2));
-    await m.api.call();assert.equal(m.api.state().ended,false);
-    m.api.set({turn:2});await m.api.call();assert.equal(m.api.state().result,'2');
-  }
+
+test('all four advanced patterns win only with three owned pieces in plus mode, in every direction',()=>{
+ const cases=[
+  [[0,0,0,0,0],[0,1,2,2,3]],
+  [[0,1,2,2,3],[0,0,0,0,0]],
+  [[0,1,2,3,4],[0,1,2,2,3]],
+  [[0,1,2,2,3],[0,1,2,3,4]]
+ ];
+ for(const [colors,shapes] of cases)for(const d of [1,9,10,8])for(const own of [1,2,3,4,5])for(const plus of [false,true]){
+  const m=memory();m.begin({advanced:true,advancedPlus:plus});const {api}=m,b=blank(),origin=d===8?4:0;
+  for(let k=0;k<4;k++)b[origin+k*d]=piece(k<own-1?1:2,colors[k],shapes[k]);
+  api.set({board:b,turn:1,moves:4,next:piece(1,colors[4],shapes[4])});api.place(origin+4*d);
+  assert.equal(api.state().ended,!plus||own>=3);
+  if(api.state().ended){assert.equal(api.state().result,'1');assert.equal(api.state().winlines.length,5)}
+ }
 });
-test('placing and undoing a mixed winning line restores its CALL ownership',()=>{
-  const m=memory();m.begin({advanced:true,call:true});const {api}=m,b=blank();
-  const next=api.state().hands[1][0],others=[0,1,2,3,4].filter(c=>c!==next.color);
-  for(let i=0;i<4;i++)b[36+i]={...piece(i%2+1,others[i],next.shape),placedAt:i+1};
-  api.set({board:b,turn:1,moves:4});api.place(40);
-  assert.equal(api.state().board[40].placedAt,5);assert.ok(api.anyOwnerLine(1));assert.equal(api.anyOwnerLine(2),null);
-  api.undo();assert.equal(api.state().board[40],null);assert.equal(api.anyOwnerLine(1),null);
-  api.place(40);assert.ok(api.anyOwnerLine(1));assert.equal(api.anyOwnerLine(2),null);
+test('plus permits continued play when mover owns two, then opponent wins by extending the line',()=>{
+ const m=memory();m.begin({advanced:true,advancedPlus:true});const {api}=m,b=blank();
+ [2,1,2,2].forEach((owner,k)=>b[36+k]=piece(owner,0,k));
+ api.set({board:b,turn:1,moves:4,next:piece(1,0,2)});api.place(40);assert.equal(api.state().ended,false);
+ api.set({next:piece(2,0,2)});api.place(41);assert.equal(api.state().result,'2');assert.ok(api.state().winlines.includes(41));
+ api.undo();assert.equal(api.state().ended,false);api.set({next:piece(2,0,2)});api.place(49);assert.equal(api.state().ended,false);
+});
+test('full board with no owner line ends in a draw',()=>{
+ const m=memory();m.begin();const {api}=m,b=Array.from({length:81},(_,i)=>piece((Math.floor(i/9)+2*(i%9))%4<2?1:2));
+ const owner=b[80].owner;b[80]=null;api.set({board:b,turn:owner,moves:80});api.place(80);
+ assert.equal(api.state().ended,true);assert.equal(api.state().result,'');
+});
+test('plus checkbox follows advanced and ended menu can be reopened without changing the board',()=>{
+ const m=memory();const {api}=m;
+ assert.equal(m.node('advancedPlusOption').disabled,true);
+ m.node('advancedOption').events.change({target:{checked:true}});
+ m.node('advancedPlusOption').events.change({target:{checked:true}});
+ assert.equal(api.settings.advancedPlus,true);
+ m.node('advancedOption').events.change({target:{checked:false}});
+ assert.equal(api.settings.advancedPlus,false);
+ api.start(1);const b=blank();for(let i=36;i<40;i++)b[i]=piece(1);
+ api.set({board:b,turn:1,moves:4});api.place(40);
+ const before=JSON.stringify(api.state().board);
+ api.openResultMenu();assert.equal(m.node('resultMenu').open,true);
+ m.node('resultBoard').events.click();assert.equal(m.node('resultMenu').open,false);
+ api.openResultMenu();assert.equal(m.node('resultMenu').open,true);assert.equal(JSON.stringify(api.state().board),before);
+ m.node('resultTitle').events.click();assert.equal(api.state().ended,false);
 });

@@ -48,7 +48,7 @@ waiting-games/
 - `games/helper.html` v1.06 (all dice and coin use independent 1000ms 3D motion; dedicated D3/D4/D8/D10/D12/D20/D100 polyhedra, readable coin sides, unchanged D6 camera, original outcome RNG and history schema, interruption-safe completion, distinct tab colors, sequential counter calculator with live preview and one-decimal confirmation, counter deletion confirmation, names derived from the last displayed uppercase suffix and cancellable multi-counter copying with names advanced from each selected source; SCORE/TIMER unchanged)
 - `games/draw.html` from `Waiting_Draw_v0.2.5_import_export.html`
 - `games/derby.html` v0.13 (WAITING DERBY; Free Open / Randm Open, opening-player selection, final board/results, public reveal cards at handoff)
-- `games/memory-line.html` from `Waiting_Memory_Line_v0.5.html` (shared player names and launcher return links)
+- `games/memory-line.html` from `Waiting_Memory_Line_v0.8.html` (shared player names and launcher return links)
 - `games/shift.html` v0.11.0 (two-player or EASY/NOMAL CPU opponents; NOMAL uses three-ply selective search and one deliberate mistake on its first turn at/after global move 30; wall/free and master support, human-turn undo, saved difficulty, shared player names and confirmed launcher return)
 - `games/words.html` v1.2 (eight expanded 50-entry categories, embedded word dictionary, category selection, history and offline topic generation)
 - `games/aquarium.html` v1.4 (single-player pixel aquarium; 28 species, original creatures, feeding, 18 decoration types with category filters and density controls, personalities, rare actions, observation mode, local autosave and JSON backup; optional online Wikimedia photos retain their authors and licenses)
@@ -117,9 +117,9 @@ Waiting Shift v0.9.1 includes shared player names, a confirmed return to GAMES d
 
 ## Waiting Memory Line
 
-Waiting Memory Line v0.5 includes shared player names and a confirmed return to GAMES during a match. The normal and advanced modes, CALL animation, undo, and first-player double-three restriction retain the supplied rules. Ownership remains hidden during play; end-of-game tiles use compact P1/P2 labels with the shared name in their tooltip.
+Waiting Memory Line v0.8 retains shared player names, selectable or random starters, undo, and the optional first-player double-three restriction. Normal mode wins with five owned pieces. Advanced adds four automatic win conditions (five of one color, five of one shape, five different colors, five different shapes); advanced + additionally requires at least three owned pieces in the five-piece line containing the newly placed piece. A mixed line that does not qualify can be extended on a later turn. CALL and its penalty are removed. End-of-game tiles reveal ownership and the winning line; tap the screen to replay, return to title, or examine the board.
 
-Run `node --test tests/memory-line.test.cjs` for placement, hand refill, undo, wins, CALL, full-board draws, and basic double-three boundaries. The v0.5 advanced CALL issue is corrected: a mixed-owner five-color or five-shape line can be claimed only by the player who placed its last piece. Placement order is preserved by undo. The double-three implementation is the supplied six-cell-window rule, not a verified full Renju rules engine.
+Run `node --test tests/memory-line.test.cjs` for placement, hand refill, undo, automatic wins, advanced + ownership thresholds and continuation, full-board draws, result commands, and basic double-three boundaries. The double-three implementation is the supplied six-cell-window rule, not a verified full Renju rules engine.
 
 ## Waiting Aquarium
 

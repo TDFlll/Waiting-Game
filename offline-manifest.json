@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.28-music-v101",
+  "version": "2026.12.28-memory-line-v08",
   "generatedAt": "2026-12-28",
   "core": [
     "./",
@@ -116,7 +116,7 @@
       "id": "memory-line",
       "title": "WAITING MEMORY LINE",
       "type": "game",
-      "version": "v0.5.1 / 説明改訂2026-12-08",
+      "version": "v0.8 / 説明改訂2026-12-28",
       "url": "games/memory-line.html",
       "files": [
         "games/memory-line.html"
