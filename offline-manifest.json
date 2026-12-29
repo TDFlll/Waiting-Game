@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.28-memory-line-v08",
-  "generatedAt": "2026-12-28",
+  "version": "2026.12.29-helper-v107-sand",
+  "generatedAt": "2026-12-29",
   "core": [
     "./",
     "index.html",
@@ -86,10 +86,12 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.06 / 説明改訂2026-12-08",
+      "version": "v1.07 / SAND・スクリーンセイバー追加2026-12-29",
       "url": "games/helper.html",
       "files": [
-        "games/helper.html"
+        "games/helper.html",
+        "games/sand-monument.html",
+        "games/sand-art.html"
       ]
     },
     {

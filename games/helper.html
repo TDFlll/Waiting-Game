@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.06</title>
+<title>Board Game Helper v1.07</title>
 <style>
   :root{
     --bg:#101114;
@@ -986,6 +986,35 @@ body{padding-top:40px}
   .counter-copy-select{position:absolute;inset:0;z-index:2;border:2px solid transparent;border-radius:inherit;background:transparent;padding:0}.counter-copy-select:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}.counter-copy-check{position:absolute;right:12px;top:12px;width:28px;height:28px;border:2px solid #91c5e6;border-radius:7px;background:#102435;color:#06212f;display:grid;place-items:center;font-size:20px;font-weight:900}.copy-selected .counter-copy-check{background:var(--accent);border-color:#c6efff}
   @media(hover:hover){.counter-copy-select:hover{background:#6fd3ff0c}}
 
+  .saver-setting{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px 8px;font-size:12px;color:var(--muted);cursor:pointer;max-width:180px}
+  .saver-setting input{appearance:none;width:34px;height:20px;margin:0;background:#343844;border:1px solid #505665;border-radius:20px;position:relative;cursor:pointer;flex:none;transition:background .15s}
+  .saver-setting input::after{content:"";width:14px;height:14px;background:#b9bec8;position:absolute;top:2px;left:2px;border-radius:50%;transition:transform .15s}
+  .saver-setting input:checked{background:#356a70;border-color:#73d7c5}
+  .saver-setting input:checked::after{transform:translateX(14px);background:#e1fff5}
+  .saver-setting input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .saver-tools{display:flex;flex-direction:column;align-items:flex-end;gap:5px;position:relative}
+  #saverOptions{font-size:12px;color:var(--muted);width:100%;text-align:right}
+  #saverOptions summary{cursor:pointer}
+  .saver-options-panel{position:absolute;right:0;top:100%;z-index:30;min-width:170px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);text-align:left}
+  .saver-options-panel label{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:36px;color:var(--text)}
+  .saver-options-panel input{accent-color:var(--accent);width:18px;height:18px}
+  .saver-status{min-width:23px;font-weight:700;font-variant-numeric:tabular-nums}
+  body.saver-open{overflow:hidden;overscroll-behavior:none}
+  #sandSaver[hidden]{display:none}
+  #sandSaver{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none!important;max-height:none!important;z-index:2147483647;background:#101317;display:flex;align-items:center;justify-content:center;touch-action:none;overscroll-behavior:none;cursor:pointer;outline:none}
+  #sandSaver [data-sand="frame"]{width:min(100vw,158vh);width:min(100vw,158dvh);max-width:100%;padding:0;background:none}
+  #sandSaver canvas{display:block;width:100%;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain;border:5px solid #89765d;border-radius:0;background:#213744}
+  #sandSaver [data-sand="frame"].flip{animation:sandSaverFlip .65s ease-in-out forwards}
+  @keyframes sandSaverFlip{0%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+  @media(prefers-reduced-motion:reduce){#sandSaver [data-sand="frame"].flip{animation:none}}
+  #sandSaver::backdrop{background:#101317}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tabs .tab{min-width:0;padding-inline:3px;font-size:clamp(10px,2.8vw,14px)}
+  .tab[data-tab="sand"].active{background:#4f4230;color:#fff1d3}
+  .sand-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+  .sand-tools-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;margin-top:12px}
+  .sand-tool{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .sand-tool h3{margin:0 0 8px;font-size:16px}
 </style>
 <style data-wg-rule-style>
 /* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
@@ -1002,9 +1031,22 @@ body{padding-top:40px}
   <div class="topbar">
     <div>
       <div class="title">Board Game Helper</div>
-      <div class="version">v1.06</div>
+      <div class="version">v1.07</div>
     </div>
-    <div class="hint">卓上ゲーム補助ツール</div>
+    <div class="saver-tools">
+    <label class="saver-setting" for="saverEnabled">
+      <span>スクリーンセイバー</span>
+      <input type="checkbox" id="saverEnabled" role="switch">
+      <span id="saverStatus" class="saver-status">OFF</span>
+    </label>
+    <details id="saverOptions">
+      <summary>砂絵設定</summary>
+      <div class="saver-options-panel">
+        <label>自動反転<input id="saverAutoFlip" type="checkbox" checked></label>
+        <label>色移行<input id="saverColorShift" type="checkbox"></label>
+      </div>
+    </details>
+    </div>
   </div>
 
   <div class="tabs">
@@ -1012,6 +1054,7 @@ body{padding-top:40px}
     <button class="tab" data-tab="score">📊 SCORE</button>
     <button class="tab" data-tab="timer">⏱ TIMER</button>
     <button class="tab" data-tab="count">❤️ COUNT</button>
+    <button class="tab" data-tab="sand">⌛ SAND</button>
   </div>
 
   <section id="dice" class="page active">
@@ -1251,6 +1294,16 @@ body{padding-top:40px}
     </div>
   </section>
 
+  <section id="sand" class="page">
+    <div class="card">
+      <div class="section-title"><h2>サンドモニュメント</h2></div>
+      <div class="sand-tools-grid">
+        <div class="sand-tool"><h3>⌛ 砂時計</h3><div class="hint">時間を指定して、砂が落ちる様子を楽しみます。</div><a class="btn primary" href="sand-monument.html" target="_blank" rel="noopener">砂時計を開く</a></div>
+        <div class="sand-tool"><h3>砂絵 / SAND ART</h3><div class="hint">色の層がゆっくり変化する観察画面です。</div><a class="btn primary" href="sand-art.html" target="_blank" rel="noopener">砂絵を開く</a></div>
+      </div>
+      <p class="hint">別タブで開くため、ヘルパーの入力内容はそのまま残ります。</p>
+    </div>
+  </section>
   <div id="confirmOverlay" class="confirm-overlay" aria-hidden="true">
     <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
       <div id="confirmTitle" class="confirm-title">確認</div>
@@ -1265,11 +1318,19 @@ body{padding-top:40px}
   <div class="footer-note">入力内容はこの端末のブラウザ内に自動保存されます。</div>
 </div>
 
+<dialog id="sandSaver" hidden tabindex="-1" aria-modal="true" aria-label="スクリーンセイバー。タップすると元の画面に戻ります。">
+  <div data-sand="frame"><canvas data-sand="art" width="640" height="400" aria-label="砂が風景を作る観察画面"></canvas></div>
+  <div hidden aria-hidden="true"><label>配色<select data-sand="palette"><option>海</option><option>砂漠</option><option>森林</option><option>夕焼け</option><option>水墨</option></select></label><div data-sand="swatches"></div><label>落下速度<select data-sand="speed"><option value="slow">ゆっくり</option><option value="normal" selected>普通</option><option value="fast">速い</option></select></label><label>隙間<select data-sand="gap"><option value="large">大</option><option value="medium" selected>中</option><option value="small">小</option></select></label><label>砂の量<select data-sand="amount"><option value=".22">少なめ</option><option value=".34" selected>標準</option><option value=".44">多め</option></select></label><label>省電力<input type="checkbox" data-sand="eco"></label><label>自動反転<input type="checkbox" data-sand="auto" checked></label><label>色移行<input type="checkbox" data-sand="colorShift"></label></div>
+</dialog>
+
 <script>
 (() => {
   const STORAGE_KEY = "boardGameHelper_v01";
 
   const state = {
+    saverEnabled: false,
+    saverAutoFlip: true,
+    saverColorShift: false,
     dice: [],
     diceHistory: [],
     players: 4,
@@ -1317,6 +1378,9 @@ body{padding-top:40px}
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
+      if (typeof data.saverEnabled === "boolean") state.saverEnabled = data.saverEnabled;
+      if (typeof data.saverAutoFlip === "boolean") state.saverAutoFlip = data.saverAutoFlip;
+      if (typeof data.saverColorShift === "boolean") state.saverColorShift = data.saverColorShift;
       if (Array.isArray(data.dice)) state.dice = normalizeDiceList(data.dice);
       if (Array.isArray(data.diceHistory)) state.diceHistory = data.diceHistory;
       if (Number.isInteger(data.players)) state.players = data.players;
@@ -2850,12 +2914,199 @@ body{padding-top:40px}
     renderScoreTable();
   }
 
+  // ---------- SAND ART SCREEN SAVER ----------
+  function createSandSaver(root) {
+
+'use strict';const $=id=>root.querySelector('[data-sand="'+id+'"]'),c=$('art'),ctx=c.getContext('2d'),W=320,H=200,N=W*H;const themes={'海':['#183c62','#347d9e','#83c5cf','#e1e8df'],'砂漠':['#805338','#b98a53','#e6bd80','#f3dfb7'],'森林':['#244c38','#54845a','#a1b97a','#ddd8ae'],'夕焼け':['#55365d','#ae526d','#e98d70','#f5c68c'],'水墨':['#292c32','#686d76','#a5a9ae','#e2e2df']};let grid=new Uint8Array(N),walls=new Uint8Array(N),bubbles=[],paused=true,turning=false,settled=0,tick=0,last=0,colors=[],image=ctx.createImageData(W,H),layer=document.createElement("canvas"),surface=new Int16Array(W);layer.width=W;layer.height=H;const lc=layer.getContext('2d');const key='sandArt_v01';try{let s=JSON.parse(localStorage.getItem(key)||'{}');for(let k of ['palette','speed','amount','gap'])if(s[k]&&Array.from($(k).options).some(o=>o.value===s[k]))$(k).value=s[k];if(typeof s.eco==='boolean')$('eco').checked=s.eco;if(typeof s.auto==='boolean')$('auto').checked=s.auto}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify({palette:$('palette').value,speed:$('speed').value,amount:$('amount').value,gap:$('gap').value,eco:$('eco').checked,auto:$('auto').checked}))}catch(e){}}function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}function palette(){dirtyAll=true;let p=themes[$('palette').value];colors=p.map(rgb);$('swatches').replaceChildren(...p.map(v=>{let e=document.createElement('i');e.style.background=v;return e}))}let upper=Array.from({length:W},()=>new Uint8Array(H)), upperNext=Array.from({length:W},()=>new Uint8Array(H)), heights=new Uint16Array(W), nextHeights=new Uint16Array(W);
+let remaining=0,initialCount=0,releaseCredit=0,channels=[],idle=0,topY=H,dirtyAll=true;
+const prevGrid=new Uint8Array(N),prevSurface=new Int16Array(W),dirtyCols=new Uint8Array(W),wallBottom=new Int16Array(W),weights=new Float64Array(5),colorWeight=[0,1.6,1,.6,.3],slideChance=[0,.025,.06,.15,.28];
+let observing=false,nativeEntered=false,timer=null,resting=false,drawElapsed=0;const eco=()=>true;
+let streams=[], flowSerial=0;
+const mobility=[0,.94,.77,.56,.36];
+const gapModes={small:{min:.4,range:1.2,width:25,spread:25,rate:.75},medium:{min:1,range:3,width:18,spread:25,rate:1},large:{min:4,range:5,width:12,spread:18,rate:2}};function gapMode(){return gapModes[$('gap').value]||gapModes.medium}function barrier(){bubbles=[];channels=[];let x=0;while(x<W){let g=gapMode(),gap=g.min+Math.random()*g.range;x+=gap;let width=Math.min(W-x,g.width+Math.random()*g.spread);if(width<3)break;let r=width/2,ry=5+Math.random()*3;bubbles.push({x:x+r,y:0,r,ry,home:x+r,base:r,phase:Math.random()*6.28});x+=width}updateBubbles(true);updateChannels()}
+function updateBubbles(initial=false){walls.fill(0);wallBottom.fill(-1);for(let i=0;i<bubbles.length;i++){let b=bubbles[i];let pressure=(heights[Math.max(0,Math.floor(b.x-b.r))]-heights[Math.min(W-1,Math.floor(b.x+b.r))])*.045;let desired=b.home+Math.sin(tick*.004+b.phase)*3+Math.max(-2,Math.min(2,pressure));b.r=b.base*(.94+.05*Math.sin(tick*.006+b.phase));let lo=i?bubbles[i-1].x+bubbles[i-1].r+b.r+.25:b.r,hi=i+1<bubbles.length?bubbles[i+1].x-bubbles[i+1].r-b.r-.25:W-b.r;if(lo<=hi)b.x=Math.max(lo,Math.min(hi,b.x+(desired-b.x)*.025));let target=b.ry;for(let x=Math.max(0,Math.floor(b.x-b.r));x<Math.min(W,Math.ceil(b.x+b.r));x++){let dx=(x+.5-b.x)/b.r;if(Math.abs(dx)>=1)continue;target=Math.max(target,heights[x]+b.ry*Math.sqrt(1-dx*dx)+.05)}b.y=initial?target:Math.max(target,b.y-.38);for(let y=Math.max(0,Math.floor(b.y-b.ry));y<Math.min(H,Math.ceil(b.y+b.ry));y++)for(let x=Math.max(0,Math.floor(b.x-b.r));x<Math.min(W,Math.ceil(b.x+b.r));x++){if(((x+.5-b.x)/b.r)**2+((y+.5-b.y)/b.ry)**2<1){walls[y*W+x]=1;wallBottom[x]=Math.max(wallBottom[x],y)}}}}
+function setupCycle(){streams=[];flowSerial=0;remaining=heights.reduce((n,h)=>n+h,0);initialCount=remaining;releaseCredit=0;settled=0;tick=0;idle=0;resting=false;topY=H;dirtyAll=true;drawElapsed=0;barrier()}
+function init(){grid.fill(0);heights.fill(0);let count=Math.round(N*Number($('amount').value));for(let i=0;i<count;i++){let y=Math.floor(i/W),x=i%W;let layer=Math.max(0,Math.min(3,Math.floor((y+2*Math.sin(x/25))/Math.max(1,count/W)*4)));upper[x][heights[x]++]=layer+1}setupCycle();palette();draw()}
+function free(x,y){return x>=0&&x<W&&y>=0&&y<H&&y>=heights[x]&&!walls[y*W+x]&&!grid[y*W+x]}
+function exitY(x){let y=heights[x];if(wallBottom[x]>=y)return -1;return y<H-1&&free(x,y)?y:-1}
+const channelPool=Array.from({length:W},()=>({x:0,phase:0,weight:0})),oldPhase=new Float64Array(W),oldPresent=new Uint8Array(W);
+function updateChannels(){oldPresent.fill(0);for(let c of channels){oldPresent[c.x]=1;oldPhase[c.x]=c.phase}channels.length=0;let bias=$('gap').value==='small'?-.08:$('gap').value==='large'?.42:.12;for(let x=0;x<W;x++){if(exitY(x)<0)continue;let near=-1;for(let j=Math.max(0,x-2);j<=Math.min(W-1,x+2);j++)if(oldPresent[j]){near=j;break}let phase=near>=0?oldPhase[near]:Math.random()*6.28;let wave=Math.sin(tick*.003+phase)+.55*Math.sin(tick*.011+phase*2);let c=channelPool[x];c.x=x;c.phase=phase;c.weight=Math.max(0,wave+bias)**3;channels.push(c)}}
+// Pick coherent colour packets per moving outlet, with occasional neighbouring colours.
+function takeGrain(source,x){let stream=streams.find(p=>Math.abs(p.x-x)<9);if(!stream){stream={x,color:0,left:0};streams.push(stream);if(streams.length>40)streams.shift()}stream.x=x;
+if(stream.left<=0||!stream.color){weights.fill(0);for(let j=Math.max(0,source-12);j<=Math.min(W-1,source+12);j++){let a=upper[j],h=heights[j];for(let k=0;k<h;k++)weights[a[k]]+=(.45+.55*(k+1)/h)*colorWeight[a[k]]}let total=0;for(let i=1;i<=4;i++)total+=weights[i];let r=Math.random()*total;stream.color=0;for(let i=1;i<=4;i++)if((r-=weights[i])<=0&&weights[i]>0){stream.color=i;break}stream.left=65+Math.floor(Math.random()*180)}stream.left--;
+let desired=stream.color;if(Math.random()<.045)desired=0;let index=heights[source]-1;if(desired){let best=-1,score=-Infinity;for(let j=Math.max(0,source-12);j<=Math.min(W-1,source+12);j++){let a=upper[j],h=heights[j],k=h-1;while(k>=0&&a[k]!==desired)k--;if(k<0)continue;let q=h*.35-Math.abs(j-source)*.8+(k+1)/h*4;if(q>score){score=q;best=j;index=k}}if(best>=0){let col=upper[best],v=col[index];col.copyWithin(index,index+1,heights[best]);heights[best]--;return v}}return upper[source][--heights[source]]}
+const candX=new Int16Array(W),candY=new Int16Array(W),candSource=new Int16Array(W),candW=new Float64Array(W);
+function release(){if(!remaining)return false;let n=0,sum=0;for(let c of channels){let y=exitY(c.x);if(y<0)continue;let source=-1,best=-Infinity;for(let j=Math.max(0,c.x-24);j<=Math.min(W-1,c.x+24);j++){if(!heights[j])continue;let score=heights[j]*.65-Math.abs(j-c.x)*.8+Math.random()*5;if(score>best){best=score;source=j}}if(source>=0){candX[n]=c.x;candY[n]=y;candSource[n]=source;sum+=candW[n]=c.weight*(1+heights[source]*.035);n++}}let x=-1,y=-1,source=-1,chosen=-1;
+if(sum>0){let r=Math.random()*sum;for(let i=0;i<n;i++)if((r-=candW[i])<=0){chosen=i;break}if(chosen<0)chosen=n-1}else if(idle>30){if(n)chosen=Math.random()*n|0;else{source=heights.findIndex(h=>h>0);outer:for(let d=0;d<W;d++)for(let side=-1;side<=1;side+=2){let xx=source+d*side;if(xx<0||xx>=W)continue;let yy=exitY(xx);if(yy<0&&idle>90){yy=Math.max(heights[xx],wallBottom[xx]+1);if(!free(xx,yy))yy=-1}if(yy>=0){x=xx;y=yy;break outer}}}}
+if(chosen>=0){x=candX[chosen];y=candY[chosen];source=candSource[chosen]}if(x<0){idle++;return false}idle=0;let v=takeGrain(source,x);grid[y*W+x]=v;topY=Math.min(topY,y);remaining--;return true}
+// Relax the suspended layer as a whole, rather than excavating fixed holes.
+function relaxUpper(){if(!remaining)return;let mean=remaining/W,phase=tick*.001,amp=Math.min(2,mean*.15);for(let k=0;k<W*2;k++){let x=Math.random()*W|0;let j=Math.max(0,Math.min(W-1,x+(Math.random()<.5?-1:1)*(1+(Math.random()*8|0))));if(x===j)continue;let a=upper[x],b=upper[j],ah=heights[x],bh=heights[j];if(ah-amp*Math.sin(x*.045+phase)>bh-amp*Math.sin(j*.045+phase)+1.4&&ah&&bh<H&&!grid[bh*W+j]){b[heights[j]++]=a[--heights[x]]}else if(ah&&bh&&Math.random()<.018){let i=Math.max(0,ah-1-(Math.random()*3|0)),h=Math.max(0,bh-1-(Math.random()*3|0)),v=a[i];a[i]=b[h];b[h]=v}}}
+function step(){let moved=0;tick++; // Local redistribution of the suspended sand; retain the colour of each grain.
+relaxUpper();
+for(let y=H-2;y>=topY;y--){let reverse=Math.random()<.5;for(let j=0;j<W;j++){let x=reverse?W-1-j:j,i=y*W+x,v=grid[i];if(!v||Math.random()>mobility[v])continue;let d=Math.random()<.5?-1:1,nx=x;if(!free(x,y+1)){let steep=(free(x+d,y+1)&&free(x+d,y+2))||(free(x-d,y+1)&&free(x-d,y+2));if(!steep&&Math.random()>slideChance[v])continue;if(free(x+d,y+1))nx=x+d;else if(free(x-d,y+1))nx=x-d;else continue}else if(Math.random()<.09&&free(x+d,y+1))nx=x+d;grid[(y+1)*W+nx]=v;grid[i]=0;moved++;if(nx!==x&&Math.random()<.012&&y+2<H){let k=(y+2)*W+nx;if(grid[k]&&grid[k]!==v){grid[(y+1)*W+nx]=grid[k];grid[k]=v}}}}// Gentle surface avalanches, with different repose slopes across the landscape.
+for(let k=0;k<24;k++){let x=Math.random()*W|0,d=Math.random()<.5?-1:1,j=x+d;if(j<0||j>=W)continue;let y=H-1,z=H-1;while(y>=0&&grid[y*W+x])y--;while(z>=0&&grid[z*W+j])z--;let slope=.48+.42*(.5+.5*Math.sin(x*.043+2*Math.sin(x*.017)));if(z-y>1&&Math.random()<1-slope&&y+1<H&&free(j,z)&&free(x,y)){grid[z*W+j]=grid[(y+1)*W+x];grid[(y+1)*W+x]=0;moved++;topY=Math.min(topY,z)}}while(topY<H){let occupied=false;for(let x=0;x<W;x++)if(grid[topY*W+x]){occupied=true;break}if(occupied)break;topY++}return moved}
+function draw(){let a=image.data;
+for(let x=0;x<W;x++){let y=H-1;while(y>=0&&grid[y*W+x])y--;surface[x]=y+1}
+dirtyCols.fill(dirtyAll?1:0);
+if(!dirtyAll)for(let x=0;x<W;x++){let changed=surface[x]!==prevSurface[x];if(!changed)for(let y=surface[x];y<H;y++){let i=y*W+x;if(grid[i]!==prevGrid[i]){changed=true;break}}if(changed)dirtyCols.fill(1,Math.max(0,x-8),Math.min(W,x+9))}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=y*W+x,k=i*4,v=y<heights[x]?upper[x][y]:grid[i],bed=grid[i]&&y>=surface[x]&&y>=heights[x];if(bed&&!dirtyCols[x]&&y>=prevSurface[x])continue;
+let cc=v?colors[v-1]:null,r=cc?cc[0]:19+y*.045,g=cc?cc[1]:36+y*.075,b=cc?cc[2]:49+y*.085,noise=v?((x*13+y*17)%9-4)*.38:0;
+if(bed){let depth=y-surface[x],rr=0,gg=0,bb=0,sum=0;
+for(let dx=-8;dx<=8;dx++){let xx=x+dx;if(xx<0||xx>=W)continue;let yy=surface[xx]+depth;if(yy>=H)continue;let w=9-Math.abs(dx);for(let dy=-1;dy<=1;dy++){let sy=yy+dy;if(sy<surface[xx]||sy>=H)continue;let q=grid[sy*W+xx];if(!q)continue;let ww=w*(dy===0?3:1),color=colors[q-1];rr+=color[0]*ww;gg+=color[1]*ww;bb+=color[2]*ww;sum+=ww}}
+if(sum){r=rr/sum*.94+r*.06;g=gg/sum*.94+g*.06;b=bb/sum*.94+b*.06;noise*=.55}}
+a[k]=r+noise;a[k+1]=g+noise;a[k+2]=b+noise;a[k+3]=255}
+prevGrid.set(grid);prevSurface.set(surface);dirtyAll=false;
+lc.putImageData(image,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(layer,0,0,c.width,c.height);ctx.save();ctx.scale(2,2);for(const b of bubbles){ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.r,b.ry);let grad=ctx.createRadialGradient(-.32,-.4,.03,0,0,1);grad.addColorStop(0,'rgba(225,250,255,.28)');grad.addColorStop(.55,'rgba(145,205,225,.035)');grad.addColorStop(1,'rgba(155,218,240,.18)');ctx.beginPath();ctx.ellipse(0,0,1,1,0,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='rgba(180,226,242,.48)';ctx.lineWidth=.065;ctx.stroke();ctx.beginPath();ctx.ellipse(-.17,-.22,.65,.53,0,3.5,5.1);ctx.strokeStyle='rgba(240,255,255,.60)';ctx.lineWidth=.09;ctx.stroke();ctx.restore()}ctx.restore()}
+function changePaletteOnFlip(){if(!$('colorShift').checked)return;const current=$('palette').value, choices=Object.keys(themes).filter(name=>name!==current);if(!choices.length)return;$('palette').value=choices[Math.floor(Math.random()*choices.length)];palette();}
+function flip(){if(turning)return;turning=true;stopLoop();$('frame').classList.add('flip');setTimeout(()=>{nextHeights.fill(0);for(let x=0;x<W;x++){let dest=W-1-x;for(let y=H-1;y>=0;y--){let v=grid[y*W+x]||(y<heights[x]?upper[x][y]:0);if(v)upperNext[dest][nextHeights[dest]++]=v}}
+let cap=H-24;for(let x=0;x<W;x++)while(nextHeights[x]>cap){let dest=-1;for(let d=1;d<W&&dest<0;d++){if(x-d>=0&&nextHeights[x-d]<cap)dest=x-d;else if(x+d<W&&nextHeights[x+d]<cap)dest=x+d}if(dest<0)break;upperNext[dest][nextHeights[dest]++]=upperNext[x][--nextHeights[x]]}
+let tmp=upper;upper=upperNext;upperNext=tmp;let ht=heights;heights=nextHeights;nextHeights=ht;grid.fill(0);setupCycle();changePaletteOnFlip();if(!paused&&!document.hidden)draw();$('frame').classList.remove('flip');turning=false;restartLoop()},650)}
+// One scheduled wake-up only; background, pause and completed art do not keep repainting.
+const AUTO_FLIP_DELAY=3000, QUIET_CONFIRM=2000;
+function stopLoop(){if(timer!==null){if(resting&&last)settled+=Math.max(0,performance.now()-last);clearTimeout(timer)}timer=null;last=0}
+function restartLoop(){stopLoop();if(paused||turning||document.hidden)return;if(resting){if(!$('auto').checked)return;last=performance.now();timer=setTimeout(run,Math.max(1,AUTO_FLIP_DELAY-settled));return}last=performance.now();timer=setTimeout(run,eco()?66:33)}
+function run(){timer=null;if(paused||turning||document.hidden){last=0;return}let now=performance.now(),dt=now-last;last=now;
+if(resting){settled+=dt;if(settled>=AUTO_FLIP_DELAY&&$('auto').checked){flip();return}restartLoop();return}
+let interval=eco()?66:33,frameInterval=eco()?200:100;
+dt=Math.min(dt,250);let seconds={slow:5400,normal:3600,fast:1800}[$('speed').value]/gapMode().rate;releaseCredit=Math.min(12,releaseCredit+dt*initialCount/(seconds*1000));
+let m=step();updateBubbles();if(tick%12===1)updateChannels();while(releaseCredit>=1&&remaining){if(!release())break;releaseCredit--;m++}
+drawElapsed+=dt;if(drawElapsed>=frameInterval){draw();drawElapsed%=frameInterval}
+if(!remaining&&m===0)settled+=dt;else settled=0;
+// Wait for all grains to arrive and confirm a quiet bed before the automatic flip.
+if(!remaining&&settled>=QUIET_CONFIRM&&stableBed()){resting=true;draw();restartLoop();return}
+if(settled>=30000){if($('auto').checked){flip();return}resting=true;draw();return}
+timer=setTimeout(run,Math.max(0,interval-(performance.now()-now)))}
+function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]&&(free(x,y+1)||free(x-1,y+1)||free(x+1,y+1)))return false;return true}
+
+    $('auto').checked=state.saverAutoFlip;
+    $('colorShift').checked=state.saverColorShift;
+    init();
+    return {
+      configure(auto, colorShift){$('auto').checked=auto;$('colorShift').checked=colorShift;if(!paused)restartLoop()},
+      start(){paused=false;if(!turning)draw();restartLoop()},
+      stop(){paused=true;stopLoop()},
+      visibility(){restartLoop()}
+    };
+  }
+
+  const SAVER_IDLE_MS = 5 * 60 * 1000;
+  const saverOverlay = $("#sandSaver");
+  const saverSwitch = $("#saverEnabled");
+  const saverApp = $(".app");
+  let saverEngine = null, saverTimeout = null, saverActive = false;
+  let lastActivity = 0, savedFocus = null, savedScroll = null;
+
+  function saverAllowed() {
+    // Only the TIMER screen is excluded, even if its timer is paused.
+    return state.saverEnabled && !document.hidden &&
+      !$("#timer").classList.contains("active") && !saverActive;
+  }
+  function cancelSaverTimeout() {
+    if (saverTimeout !== null) clearTimeout(saverTimeout);
+    saverTimeout = null;
+  }
+  function scheduleSaver() {
+    cancelSaverTimeout();
+    if (!saverAllowed()) return;
+    saverTimeout = setTimeout(checkSaver, Math.max(0, SAVER_IDLE_MS - (Date.now() - lastActivity)));
+  }
+  function checkSaver() {
+    saverTimeout = null;
+    if (!saverAllowed()) return;
+    if (Date.now() - lastActivity < SAVER_IDLE_MS) { scheduleSaver(); return; }
+    showSaver();
+  }
+  function noteSaverActivity() {
+    if (saverActive) return;
+    lastActivity = Date.now();
+    // Keep one timeout: it checks the actual last operation when it wakes.
+    if (saverTimeout === null && saverAllowed()) scheduleSaver();
+  }
+  function resetSaverIdle() {
+    lastActivity = Date.now();
+    scheduleSaver();
+  }
+  function showSaver() {
+    if (!saverAllowed()) return;
+    cancelSaverTimeout();
+    savedFocus = document.activeElement;
+    savedScroll = [window.scrollX, window.scrollY];
+    if (!saverEngine) saverEngine = createSandSaver(saverOverlay);
+    saverActive = true;
+    saverOverlay.hidden = false;
+    if (typeof saverOverlay.showModal === "function") saverOverlay.showModal();
+    document.body.classList.add("saver-open");
+    saverApp.inert = true;
+    saverOverlay.focus({preventScroll:true});
+    saverEngine.start();
+  }
+  function hideSaver() {
+    if (!saverActive) return;
+    saverEngine.stop();
+    saverActive = false;
+    if (saverOverlay.open) saverOverlay.close();
+    saverOverlay.hidden = true;
+    document.body.classList.remove("saver-open");
+    saverApp.inert = false;
+    // Avoid opening the mobile keyboard merely by dismissing the saver.
+    if (savedFocus && savedFocus.isConnected &&
+        !savedFocus.matches("input,textarea,select,[contenteditable]")) {
+      savedFocus.focus({preventScroll:true});
+    }
+    if (savedScroll) window.scrollTo(savedScroll[0], savedScroll[1]);
+    savedFocus = savedScroll = null;
+    resetSaverIdle();
+  }
+  function updateSaverSwitch() {
+    saverSwitch.checked = state.saverEnabled;
+    $("#saverAutoFlip").checked = state.saverAutoFlip;
+    $("#saverColorShift").checked = state.saverColorShift;
+    $("#saverStatus").textContent = state.saverEnabled ? "ON" : "OFF";
+    if (!state.saverEnabled && saverActive) hideSaver();
+    resetSaverIdle();
+  }
+  saverSwitch.addEventListener("change", () => {
+    state.saverEnabled = saverSwitch.checked;
+    try { save(); } catch(e) {}
+    updateSaverSwitch();
+  });
+  for (const [selector, key] of [["#saverAutoFlip","saverAutoFlip"],["#saverColorShift","saverColorShift"]]) {
+    $(selector).addEventListener("change", () => {
+      state[key] = $(selector).checked;
+      try { save(); } catch(e) {}
+      if(saverEngine) saverEngine.configure(state.saverAutoFlip,state.saverColorShift);
+      resetSaverIdle();
+    });
+  }
+  // A click/tap is consumed by the overlay, not forwarded to the former page.
+  saverOverlay.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation(); hideSaver();
+  });
+  saverOverlay.addEventListener("cancel", e => {e.preventDefault();hideSaver()});
+  saverOverlay.addEventListener("wheel", e => e.preventDefault(), {passive:false});
+  document.addEventListener("keydown", e => {
+    if (saverActive) {
+      e.preventDefault(); e.stopImmediatePropagation(); hideSaver(); return;
+    }
+    noteSaverActivity();
+  }, true);
+  for (const type of ["pointerdown","pointerup","pointermove","touchstart","touchend","click","input","wheel","scroll"]) {
+    document.addEventListener(type, noteSaverActivity, {capture:true,passive:true});
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelSaverTimeout();
+    else resetSaverIdle();
+    if (saverEngine && saverActive) saverEngine.visibility();
+  });
+
   $$(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
       if (btn.dataset.tab !== "dice" && dice3DRun) finishDice3DBatch(dice3DRun);
       if (btn.dataset.tab !== "count" && counterCopySelecting) cancelCounterCopy(false);
       $$(".tab").forEach(b => b.classList.toggle("active", b === btn));
       $$(".page").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
+      $("#saverOptions").open = false;
+      resetSaverIdle();
     });
   });
 
@@ -2899,6 +3150,7 @@ body{padding-top:40px}
   window.addEventListener("pagehide", () => { if (dice3DRun) finishDice3DBatch(dice3DRun); if(counterCopySelecting)cancelCounterCopy(false); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && dice3DRun) finishDice3DBatch(dice3DRun); });
   load();
+  updateSaverSwitch();
   normalizeScoreState(state.players, state.rounds);
   renderDice();
   renderDiceHistory();
@@ -2915,7 +3167,7 @@ body{padding-top:40px}
 <script data-wg-rule-sections>
 (function(){
  'use strict';
- const content={"name":"BOARD GAME HELPER","sections":[{"heading":"目的","text":"卓上ゲームの進行や数値管理を、1台の端末でスムーズに補助することです。プレイ中の集計負担を減らして、ゲームをより楽しむためのサポートツールですね。"},{"heading":"勝利条件","text":"（対象外：補助ツールのため勝利条件はありません）"},{"heading":"進行手順","text":"ダイスの追加・振り直し、スコアの設定とスコア表の管理、進行タイマーの設定と時間計測、各種カウント管理、電卓機能などが使えます。SCOREの初期プレイヤー名には、PLAYER NAMESの設定が反映されるので、スムーズに準備ができますよ。"},{"heading":"攻略のポイント","text":"ダイス・スコア・タイマー・カウンターを用途別に使い、プレイ中の集計負担を減らすのがポイントです。こんなツールが欲しかったです。"}],"selectors":""};
+ const content={"name":"BOARD GAME HELPER","sections":[{"heading":"目的","text":"卓上ゲームの進行や数値管理を、1台の端末でスムーズに補助することです。プレイ中の集計負担を減らして、ゲームをより楽しむためのサポートツールですね。"},{"heading":"勝利条件","text":"（対象外：補助ツールのため勝利条件はありません）"},{"heading":"進行手順","text":"ダイスの追加・振り直し、スコアの設定とスコア表の管理、進行タイマーの設定と時間計測、各種カウント管理、電卓機能などが使えます。SANDでは砂時計と砂絵を利用できます。スクリーンセイバーは5分無操作で砂絵に切り替わり、TIMER画面では動作しません。SCOREの初期プレイヤー名には、PLAYER NAMESの設定が反映されるので、スムーズに準備ができますよ。"},{"heading":"攻略のポイント","text":"ダイス・スコア・タイマー・カウンターを用途別に使い、プレイ中の集計負担を減らすのがポイントです。こんなツールが欲しかったです。"}],"selectors":""};
  let dialog=null,previous=null,notifiedOpen=false;
  function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
  function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}
