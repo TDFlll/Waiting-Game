@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.12.29-helper-v107-sand";
+const SW_VERSION = "2026.12.30-music-v102";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [

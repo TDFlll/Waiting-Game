@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29-helper-v107-sand",
+  "version": "2026.12.30-music-v102",
   "generatedAt": "2026-12-29",
   "core": [
     "./",
@@ -169,7 +169,7 @@
       "id": "music",
       "title": "Waiting Music",
       "type": "tool",
-      "version": "v1.0.1 / 初回公開2026-12-28 / ハンドパン打点判定",
+      "version": "v1.0.2 / ドラム操作感改善2026-12-30",
       "url": "games/music.html",
       "files": [
         "games/music.html",
