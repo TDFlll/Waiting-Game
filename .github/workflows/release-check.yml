@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -25,4 +26,8 @@ jobs:
             node scripts/check-privacy.cjs --commits "$BASE" "$HEAD_SHA"
           fi
       - run: node scripts/check-release.cjs
-      - run: node --test tests/*.test.cjs
+      - name: Run affected game tests (manual runs check all)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/run-release-tests.cjs "$BASE" "$HEAD_SHA"
