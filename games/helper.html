@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.09</title>
+<meta name="theme-color" content="#101114" />
+<meta name="color-scheme" content="dark" />
+<title>Board Game Helper v1.10</title>
 <style>
   :root{
+    color-scheme:dark;
+    background:#101114;
     --bg:#101114;
     --panel:#181a1f;
     --panel2:#22252c;
@@ -1043,14 +1046,35 @@ body{padding-top:40px}
   .helper-workspace:not([data-layout="off"]) .pane-content>.card{margin-bottom:7px}
   .helper-workspace:not([data-layout="off"]) .sand-page .pane-content>.card{margin-bottom:0}
   .helper-workspace:not([data-layout="off"]) .sand-page .card,.helper-workspace:not([data-layout="off"]) .sand-page .sand-content{padding:3px}
-  html.helper-split{overflow:hidden!important}
-  .helper-split body{padding-top:0}.helper-split .app{max-width:none;width:100%;padding-top:calc(46px + env(safe-area-inset-top));padding-bottom:0}.helper-split .title{font-size:17px}
-  .helper-split .topbar{margin-bottom:8px}
+  .helper-navigation{display:contents}
+  html.helper-split{overflow:hidden!important;background:#101114}
+  .helper-split body{padding-top:0}
+  .helper-split .app{max-width:none;width:100%;padding: max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
+  .helper-split .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:5px;align-items:center}
+  .helper-split .helper-navigation{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
+  .helper-split .helper-brand{order:2;flex:1;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;line-height:1.05}
+  .helper-split .title{font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
+  .helper-split .version{font-size:9px;white-space:nowrap}
+  .helper-split .helper-navigation .wg-home,.helper-split .helper-navigation #wgTextRulesButton,.helper-split .helper-navigation #wgGameOptionsButton{position:static;inset:auto;flex:none;min-height:30px;display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;font-size:10px;line-height:1.15;white-space:nowrap;backdrop-filter:none}
+  .helper-split .helper-navigation .wg-home{order:0}.helper-split .helper-navigation #wgTextRulesButton{order:1}.helper-split .helper-navigation #wgGameOptionsButton{order:3}
+  .helper-split .saver-tools{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 5px}
+  .helper-split .split-choice{order:0;gap:3px;flex-wrap:nowrap}
+  .helper-split .split-choice span,.helper-split .split-choice button{font-size:10px}
+  .helper-split .split-choice button{min-height:30px;padding:4px 6px}
+  .helper-split .saver-setting{order:1;max-width:none;flex-wrap:nowrap;gap:3px;font-size:10px;min-height:30px}
+  .helper-split .saver-status{min-width:0;font-size:9px}
+  .helper-split #saverOptions{order:2;width:auto;font-size:10px;margin-left:auto;white-space:nowrap}
+  .helper-split #saverOptions summary{display:flex;align-items:center;min-height:30px}
+  .helper-split #saverOptions summary::before{content:"▸";margin-right:3px}
+  .helper-split #saverOptions[open] summary::before{content:"▾"}
   .helper-split .tabs,.helper-split .footer-note{display:none}
+  .helper-split .split-picker{padding:3px;gap:4px}
+  .helper-split .split-picker select{height:32px;font-size:13px}
+  .helper-split .split-picker .scale-select{font-size:11px}
   .sand-nav{display:flex;gap:6px;margin:0 0 8px}
   .sand-nav button{flex:1;min-width:0;font-size:13px;padding:8px}
-  .sand-content{padding:8px}
-  .sand-frame{display:block;box-sizing:border-box;width:100%;height:440px;border:0;border-radius:9px;background:#111419}
+  .sand-content{padding:8px;background:#101114;border-radius:9px;overflow:hidden;color-scheme:dark}
+  .sand-frame{display:block;box-sizing:border-box;width:100%;height:440px;border:0;border-radius:9px;background:#101114;color-scheme:dark}
   .sand-page .card{padding:8px}
   .helper-workspace:not([data-layout="off"]) .sand-nav{display:none}
   /* Container-based compact mode, rather than viewport width, for narrow split panes. */
@@ -1099,12 +1123,14 @@ body{padding-top:40px}
 </style>
 </head>
 <body>
-<a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a>
 <div class="app">
   <div class="topbar">
-    <div>
-      <div class="title">Board Game Helper</div>
-      <div class="version">v1.09</div>
+    <div class="helper-navigation" id="helperNavigation">
+      <a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a>
+      <div class="helper-brand">
+        <div class="title">Board Game Helper</div>
+        <div class="version">v1.10</div>
+      </div>
     </div>
     <div class="saver-tools">
     <label class="saver-setting" for="saverEnabled">
@@ -1377,13 +1403,13 @@ body{padding-top:40px}
   <section id="sand-clock" class="page sand-page"><div class="pane-content">
     <div class="card">
       <div class="sand-nav"><button type="button" class="btn primary" data-sand-page="sand-clock">⌛ 砂時計</button><button type="button" class="btn" data-sand-page="sand-art">砂絵</button></div>
-      <div class="sand-content"><iframe id="sandClockFrame" class="sand-frame" data-src="sand-monument.html?v=109" title="砂時計"></iframe></div>
+      <div class="sand-content"><iframe id="sandClockFrame" class="sand-frame" data-src="sand-monument.html?v=110" title="砂時計"></iframe></div>
     </div>
   </div></section>
   <section id="sand-art" class="page sand-page"><div class="pane-content">
     <div class="card">
       <div class="sand-nav"><button type="button" class="btn" data-sand-page="sand-clock">⌛ 砂時計</button><button type="button" class="btn primary" data-sand-page="sand-art">砂絵</button></div>
-      <div class="sand-content"><iframe id="sandArtFrame" class="sand-frame" data-src="sand-art.html?v=109" title="砂絵"></iframe></div>
+      <div class="sand-content"><iframe id="sandArtFrame" class="sand-frame" data-src="sand-art.html?v=110" title="砂絵"></iframe></div>
     </div>
   </div></section>
   </div>
@@ -3220,10 +3246,11 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
     }
   }
   const frameFits=new Map();
-  function sendFrameFit(id,frame,height,force=false){
-    if(!force&&frameFits.has(id)&&frameFits.get(id)===height)return;
-    frameFits.set(id,height);
-    frameMessage(frame,{type:"wg-sand-fit",height});
+  function sendFrameFit(id,frame,height,scale,force=false){
+    const previous=frameFits.get(id);
+    if(!force&&previous?.height===height&&previous?.scale===scale)return;
+    frameFits.set(id,{height,scale});
+    frameMessage(frame,{type:"wg-sand-fit",height,scale});
   }
   let scaleRaf=0;
   function queuePaneScale(){
@@ -3241,7 +3268,8 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
       const saved=layout.scales[id]||"auto";
       const active=split&&i>=0;
       const scale=active?(saved==="auto"?autoScale(id,page.clientWidth,page.clientHeight):Number(saved)/100):1;
-      const zoom=scale===1?"":String(scale);
+      const isSand=id.startsWith("sand-");
+      const zoom=isSand||scale===1?"":String(scale);
       if(wrap.style.zoom!==zoom)wrap.style.zoom=zoom;
       if(active){
         const select=scaleSelects[i];
@@ -3252,8 +3280,8 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
       const entry=frames.find(([key])=>key===id);
       if(entry){
         // Leave space for the pane and card padding; the child sizes its drawing around its controls.
-        const height=active&&saved==="auto"?Math.max(80,Math.floor((page.clientHeight-10)/scale-16)):null;
-        sendFrameFit(id,entry[1],height,force);
+        const height=active&&saved==="auto"?Math.max(80,Math.floor((page.clientHeight-24)/scale)):null;
+        sendFrameFit(id,entry[1],height,scale,force);
       }
     }
   }
@@ -3552,5 +3580,16 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
 })();
 </script>
 
+<script>
+  // Keep shared rules/display scripts byte-for-byte identical to other games.
+  // Move their already-wired controls into the helper's compact navigation.
+  {
+    const nav=document.getElementById("helperNavigation");
+    for(const id of ["wgTextRulesButton","wgGameOptionsButton"]){
+      const control=document.getElementById(id);
+      if(nav&&control)nav.append(control);
+    }
+  }
+</script>
 </body>
 </html>

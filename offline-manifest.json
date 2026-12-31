@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31-lolo-takuen-v06",
+  "version": "2026.12.31-helper-v110",
   "generatedAt": "2026-12-31",
   "core": [
     "./",
@@ -111,18 +111,18 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.09",
+      "version": "v1.10",
       "url": "games/helper.html",
       "files": [
         "games/helper.html",
         "games/sand-monument.html",
         "games/sand-art.html",
-        "games/sand-monument.html?v=109",
-        "games/sand-art.html?v=109"
+        "games/sand-monument.html?v=110",
+        "games/sand-art.html?v=110"
       ],
       "minMinutes": 0,
-      "notes": "分割画面の個別倍率・自動調整 2026-12-31",
-      "revision": "c58157dc8ed19b5c8aa91ccc12108f79598ea04a27ff3c214c0767a424dd5e33"
+      "notes": "分割ヘッダー圧縮・砂画面の黒背景補正 2026-12-31",
+      "revision": "dbf1c5c8e43ccb0d931156bf81592b358049edc2176308fca25d19a4dfb564ec"
     },
     {
       "id": "draw",
