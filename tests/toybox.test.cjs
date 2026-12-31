@@ -3,8 +3,8 @@ const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'games/
 function load(saved){let seed=17;const math=Object.create(Math);math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);const storage=new Map(saved===undefined?[]:[['waitingToyBox.challenge.v1',saved]]),node={addEventListener(){}};
  const ctx=vm.createContext({Math:math,document:{querySelector:()=>node},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout,clearTimeout,setInterval,clearInterval,performance:{now:()=>1000}});
  const code=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('makeMenu();showTitle();','globalThis.api={stage(t,m,s=1){theme=t;mode=m;challenge.stage=s;makeStage();return {items,boxes}},saveRecord,get records(){return records}};');vm.runInContext(code,ctx);return {api:ctx.api,storage};}
-test('Toy Box belongs only to the new waiting kids section and is an offline game',()=>{
- const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),kids=index.match(/<section class="kids-category"[\s\S]*?<\/section>/)[0];assert.match(kids,/>waiting kids</);assert.match(kids,/games\/toybox.html/);assert.doesNotMatch(kids,/games\/aquarium.html/);assert.equal((index.match(/data-url="games\/toybox.html"/g)||[]).length,1);
+test('Toy Box belongs only to the KIDS section and is an offline game',()=>{
+ const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),kids=index.match(/<section class="kids-category"[\s\S]*?<\/section>/)[0];assert.match(kids,/>KIDS</);assert.match(kids,/games\/toybox.html/);assert.doesNotMatch(kids,/games\/aquarium.html/);assert.equal((index.match(/data-url="games\/toybox.html"/g)||[]).length,1);
  const m=JSON.parse(fs.readFileSync(path.join(root,'offline-manifest.json'),'utf8')),e=m.items.find(i=>i.id==='toybox');assert.equal(e.category,'kids');assert.equal(e.type,'game');assert.deepEqual(e.files,['games/toybox.html']);assert.doesNotMatch(html,/<script[^>]+src=|https?:\/\/|localStorage\.clear\(/);
 });
 test('all nine normal modes generate the expected unique sets of three per box',()=>{

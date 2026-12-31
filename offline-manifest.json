@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31-lolo-takuen-v05",
+  "version": "2026.12.31-lolo-takuen-v06",
   "generatedAt": "2026-12-31",
   "core": [
     "./",
@@ -9,84 +9,109 @@
     "manifest.webmanifest",
     "icons/icon.svg",
     "icons/maskable.svg",
-    "assets/lolo-takuen-banner.png"
+    "assets/lolo-takuen-banner.png",
+    "offline-manifest.json",
+    "icons/apple-touch-icon.png",
+    "icons/icon-192.png",
+    "icons/icon-512.png"
   ],
   "items": [
     {
       "id": "shapes",
-      "title": "WAITING SHAPES",
+      "title": "SHAPES",
       "type": "game",
-      "version": "v0.8.2 c1 / 説明改訂2026-12-08",
+      "version": "v0.8.2 c1",
       "url": "games/shapes.html",
       "files": [
         "games/shapes.html"
-      ]
+      ],
+      "minMinutes": 3,
+      "notes": "説明改訂2026-12-08",
+      "revision": "571d6a01985346f7a7ae5ed83f9e7a3a5689da875e87556ba7a78fd4f399d1c6"
     },
     {
       "id": "dice",
-      "title": "WAITING DICE",
+      "title": "DICE",
       "type": "game",
-      "version": "v0.4.0 / 説明改訂2026-12-08",
+      "version": "v0.4.1",
       "url": "games/dice.html",
       "files": [
         "games/dice.html"
-      ]
+      ],
+      "minMinutes": 5,
+      "notes": "CHEATポイント設定 2026-12-31",
+      "revision": "0484958b7d930f4368a141846de745cc052e4501a1a8c29c6587142ceebf945a"
     },
     {
       "id": "cards",
-      "title": "WAITING CARDS",
+      "title": "CARDS",
       "type": "game",
-      "version": "v0.6.18 v13 / 説明改訂2026-12-08",
+      "version": "v0.6.18 v13",
       "url": "games/cards.html",
       "files": [
         "games/cards.html"
-      ]
+      ],
+      "minMinutes": 10,
+      "notes": "説明改訂2026-12-08",
+      "revision": "a05514242dda3f5fc785e241492c4275b52fd383557fe5522fd24dcb3ee0bc65"
     },
     {
       "id": "auction",
-      "title": "WAITING AUCTION",
+      "title": "AUCTION",
       "type": "game",
-      "version": "v0.1 UI-16 / 説明改訂2026-12-08",
+      "version": "v0.1 UI-16",
       "url": "games/auction.html",
       "files": [
         "games/auction.html"
-      ]
+      ],
+      "minMinutes": 10,
+      "notes": "説明改訂2026-12-08",
+      "revision": "0944b891f3d36b97b30fdb8e8c7f494f9e39b7c0be73b3e77fc128819bb93589"
     },
     {
       "id": "robots",
-      "title": "WAITING ROBOTS",
+      "title": "ROBOTS",
       "type": "game",
-      "version": "v4.9 / 説明改訂2026-12-08",
+      "version": "v4.9",
       "url": "games/robots.html",
       "files": [
         "games/robots.html"
-      ]
+      ],
+      "minMinutes": 10,
+      "notes": "説明改訂2026-12-08",
+      "revision": "7812b3a90309e1acc8de2f66d3b5f221499119e632dd2fc770b75afe97c2f175"
     },
     {
       "id": "escape",
-      "title": "WAITING ESCAPE",
+      "title": "ESCAPE",
       "type": "game",
-      "version": "v0.20 / 説明改訂2026-12-08",
+      "version": "v0.20",
       "url": "games/escape.html",
       "files": [
         "games/escape.html"
-      ]
+      ],
+      "minMinutes": 15,
+      "notes": "説明改訂2026-12-08",
+      "revision": "094a6b4c152d5bc404ff3436b9abcce84100bd6fae942c1b3e8cda68fa6b26f1"
     },
     {
       "id": "line",
-      "title": "WAITING LINE",
+      "title": "LINE",
       "type": "game",
-      "version": "v2.3.2 / 説明改訂2026-12-08",
+      "version": "v2.3.2",
       "url": "games/line.html",
       "files": [
         "games/line.html"
-      ]
+      ],
+      "minMinutes": 10,
+      "notes": "説明改訂2026-12-08",
+      "revision": "9a1801a4a1b8317e3b8bc87d4148d8524ba2223966505256fb4f6ef61dbc05f6"
     },
     {
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.09 / 分割画面の個別倍率・自動調整 2026-12-31",
+      "version": "v1.09",
       "url": "games/helper.html",
       "files": [
         "games/helper.html",
@@ -94,89 +119,122 @@
         "games/sand-art.html",
         "games/sand-monument.html?v=109",
         "games/sand-art.html?v=109"
-      ]
+      ],
+      "minMinutes": 0,
+      "notes": "分割画面の個別倍率・自動調整 2026-12-31",
+      "revision": "c58157dc8ed19b5c8aa91ccc12108f79598ea04a27ff3c214c0767a424dd5e33"
     },
     {
       "id": "draw",
-      "title": "WAITING DRAW",
+      "title": "DRAW",
       "type": "tool",
-      "version": "v0.2.5 / 説明改訂2026-12-08",
+      "version": "v0.2.5",
       "url": "games/draw.html",
       "files": [
         "games/draw.html"
-      ]
+      ],
+      "minMinutes": 0,
+      "notes": "説明改訂2026-12-08",
+      "revision": "474c2b91837853b2ec48b12aab5fcf6ee502575d965fcffc73fcef1313c00eb6"
     },
     {
       "id": "derby",
-      "title": "WAITING DERBY",
+      "title": "DERBY",
       "type": "game",
-      "version": "v0.13 / 説明改訂2026-12-08",
+      "version": "v0.13",
       "url": "games/derby.html",
       "files": [
         "games/derby.html"
-      ]
+      ],
+      "minMinutes": 10,
+      "notes": "説明改訂2026-12-08",
+      "revision": "b5f3c393b9c30897b6d7a0c871860121bc141fb46e84e1cddccb6b249dc120f7"
     },
     {
       "id": "memory-line",
-      "title": "WAITING MEMORY LINE",
+      "title": "MEMORY LINE",
       "type": "game",
-      "version": "v0.8 / 説明改訂2026-12-28",
+      "version": "v0.8",
       "url": "games/memory-line.html",
       "files": [
         "games/memory-line.html"
-      ]
+      ],
+      "minMinutes": 10,
+      "notes": "説明改訂2026-12-28",
+      "revision": "eaa9c3c230de95d32f8c5a5d5650c6a52cd6d43d9342963df44bd2e905cd3bbe"
     },
     {
       "id": "shift",
-      "title": "WAITING SHIFT",
+      "title": "SHIFT",
       "type": "game",
-      "version": "v0.11.0 / 説明改訂2026-12-08",
+      "version": "v0.11.0",
       "url": "games/shift.html",
       "files": [
         "games/shift.html"
-      ]
+      ],
+      "minMinutes": 3,
+      "notes": "説明改訂2026-12-08",
+      "revision": "7c83cca6c3547ca38134da9071079f91d11a64cee9afebba7c920e52e734de2c"
     },
     {
       "id": "words",
-      "title": "WAITING WORDS",
+      "title": "WORDS",
       "type": "tool",
-      "version": "v1.2 / 説明改訂2026-12-08",
+      "version": "v1.2",
       "url": "games/words.html",
       "files": [
         "games/words.html"
-      ]
+      ],
+      "minMinutes": 0,
+      "notes": "説明改訂2026-12-08",
+      "revision": "c5738857182978f7889474b01c2c77f88b530697defe789b02de0162aa5559ff"
     },
     {
       "id": "aquarium",
-      "title": "Waiting Aquarium",
+      "title": "Aquarium",
       "type": "game",
-      "version": "v1.4 / 説明改訂2026-12-13",
+      "version": "v1.5.2",
       "url": "games/aquarium.html",
       "files": [
         "games/aquarium.html"
-      ]
+      ],
+      "minMinutes": 3,
+      "notes": "水中装飾の表現改善 2026-12-31",
+      "revision": "f0d16b826f2dc328d3c5c630bbd6a468512af00439b485281a7627a6c6141a35"
     },
     {
       "id": "toybox",
-      "title": "Waiting Toy Box 01 / おかたづけ",
+      "title": "Toy Box 01 / おかたづけ",
       "category": "kids",
       "type": "game",
-      "version": "v0.5 / 説明改訂2026-12-13",
+      "version": "v0.5",
       "url": "games/toybox.html",
       "files": [
         "games/toybox.html"
-      ]
+      ],
+      "minMinutes": 3,
+      "notes": "説明改訂2026-12-13",
+      "revision": "53337b93ae73cee42ed0f346f485bdcf49a620e306b7b2ccd4e0ea474b7e3396"
     },
     {
       "id": "music",
-      "title": "Waiting Music",
+      "title": "Music",
       "type": "tool",
-      "version": "v1.0.2 / ドラム操作感改善2026-12-30",
+      "version": "v1.0.2",
       "url": "games/music.html",
       "files": [
         "games/music.html",
         "Waiting_Music_THIRD_PARTY_NOTICES.md"
-      ]
+      ],
+      "minMinutes": 0,
+      "notes": "ドラム操作感改善2026-12-30",
+      "revision": "64033d1bd13bba9d2e66ece1df3f89201efd29bc1eb2a16322fa760a02df1710"
     }
+  ],
+  "launcherVersion": "v0.6",
+  "releaseNotes": [
+    "DICE v0.4.1：CHEATポイントの開始時・敗北時設定を追加。",
+    "ゲーム単位のオフライン更新確認、キャッシュの移行・整理を改善。",
+    "一覧・更新情報・アイコンの表記を統一。時間フィルターを見直し。"
   ]
 }

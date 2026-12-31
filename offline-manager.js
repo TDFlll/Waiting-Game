@@ -7,6 +7,8 @@
   var manifest = null;
   var swReady = false;
   var activeRequest = null;
+  var renderGeneration = 0;
+  var manifestRequest = null;
 
   function $(id){return document.getElementById(id)}
   function setStatus(text){if(els.status)els.status.textContent=text}
@@ -32,7 +34,13 @@
   }
   async function cacheHas(path){
     if(!("caches" in window))return false;
-    return !!(await caches.match(normalizePath(path)));
+    var key = normalizePath(path);
+    var names = (await caches.keys()).filter(function(name){return name.startsWith("waiting-game-assets-")}).reverse();
+    for(var i=0;i<names.length;i++){
+      var response=await (await caches.open(names[i])).match(key);
+      if(response && response.ok)return true;
+    }
+    return false;
   }
   async function itemSaved(item){
     var files = unique(itemFiles(item));
@@ -41,45 +49,68 @@
     }
     return true;
   }
-  function itemMeta(id){return loadMeta().items && loadMeta().items[id]}
+  function itemNeedsUpdate(item,record){
+    return !record || record.version!==item.version || !item.revision || record.revision!==item.revision;
+  }
+  function syncButtons(){
+    var disabled=!!activeRequest || !manifest || !swReady || !navigator.onLine;
+    if(els.downloadAll)els.downloadAll.disabled=disabled;
+    if(els.updateAll)els.updateAll.disabled=disabled;
+    if(els.checkUpdates)els.checkUpdates.disabled=!!activeRequest || !navigator.onLine;
+    if(els.refresh)els.refresh.disabled=!!activeRequest;
+    if(els.list)Array.prototype.forEach.call(els.list.querySelectorAll("button"),function(btn){btn.disabled=disabled});
+  }
   function updateOnlineState(){if(els.online)els.online.textContent=onlineText()}
 
   async function loadManifest(options){
-    var url = MANIFEST_URL + (options&&options.fresh ? "?t=" + Date.now() : "");
-    var res = await fetch(url, { cache: options&&options.fresh ? "no-store" : "default" });
-    if(!res.ok)throw new Error("offline-manifest.jsonを取得できませんでした");
-    manifest = await res.json();
-    return manifest;
+    if(manifestRequest)return manifestRequest;
+    manifestRequest=(async function(){
+      var res=await fetch(MANIFEST_URL,{cache:options&&options.fresh?"no-store":"default"});
+      if(!res.ok)throw new Error("offline-manifest.jsonを取得できませんでした");
+      var next=await res.json();
+      if(!next || !Array.isArray(next.items))throw new Error("オフライン情報が不正です");
+      manifest=next;syncButtons();return manifest;
+    })();
+    try{return await manifestRequest}finally{manifestRequest=null}
   }
+  // UPDATE and offline manager use exactly the same manifest.
+  window.WGReleaseInfo={getManifest:async function(){return manifest||await loadManifest({fresh:navigator.onLine})}};
 
-  async function renderList(){
-    if(!els.list || !manifest)return;
-    var meta = loadMeta();
-    els.list.innerHTML = "";
-    for(var i=0;i<(manifest.items||[]).length;i++){
-      var item = manifest.items[i];
-      var saved = await itemSaved(item);
-      var savedVersion = meta.items && meta.items[item.id] && meta.items[item.id].version;
-      var update = saved && savedVersion && savedVersion !== item.version;
-      var row = document.createElement("div");
-      row.className = "offline-row " + (update ? "update" : saved ? "saved" : "");
-      row.innerHTML = '<div><div class="offline-name"></div><div class="offline-state"></div></div><button type="button"></button>';
-      row.querySelector(".offline-name").textContent = item.title;
-      row.querySelector(".offline-state").textContent = update ? "更新あり / 保存済み " + savedVersion + " → " + item.version : saved ? "保存済み / " + (savedVersion || item.version) : "未保存 / " + item.version;
-      var btn = row.querySelector("button");
-      btn.textContent = saved ? "更新" : "保存";
-      btn.addEventListener("click", downloadItem.bind(null,item));
-      els.list.appendChild(row);
+  async function inspectItems(m){
+    var meta=loadMeta(),rows=[];
+    for(var i=0;i<m.items.length;i++){
+      var item=m.items[i],saved=await itemSaved(item),record=meta.items&&meta.items[item.id];
+      rows.push({item:item,saved:saved,record:record,update:saved&&itemNeedsUpdate(item,record)});
     }
+    return rows;
+  }
+  async function renderList(rows){
+    if(!els.list || !manifest)return;
+    var generation=++renderGeneration;
+    rows=rows||await inspectItems(manifest);
+    if(generation!==renderGeneration)return;
+    var fragment=document.createDocumentFragment();
+    rows.forEach(function(entry){
+      var item=entry.item,saved=entry.saved,record=entry.record,update=entry.update;
+      var row=document.createElement("div");
+      row.className="offline-row "+(update?"update":saved?"saved":"");
+      row.innerHTML='<div><div class="offline-name"></div><div class="offline-state"></div></div><button type="button"></button>';
+      row.querySelector(".offline-name").textContent=item.title;
+      row.querySelector(".offline-state").textContent=update?"更新推奨 / "+(record?record.version:"保存版不明")+" → "+item.version:saved?"保存済み / "+item.version:"未保存 / "+item.version;
+      var btn=row.querySelector("button");btn.textContent=saved?"更新":"保存";
+      btn.addEventListener("click",downloadItem.bind(null,item));
+      fragment.appendChild(row);
+    });
+    els.list.replaceChildren(fragment);syncButtons();
   }
 
-  function markDownloaded(items){
+  function markDownloaded(items,downloadManifest){
     var meta = loadMeta();
-    meta.manifestVersion = manifest.version;
+    meta.manifestVersion = downloadManifest.version;
     meta.savedAt = new Date().toISOString();
     meta.items = meta.items || {};
     items.forEach(function(item){
-      meta.items[item.id] = { version:item.version, savedAt:meta.savedAt };
+      meta.items[item.id] = { version:item.version, revision:item.revision, savedAt:meta.savedAt };
     });
     saveMeta(meta);
   }
@@ -91,12 +122,16 @@
         return;
       }
       var requestId = "cache-" + Date.now() + "-" + Math.random().toString(16).slice(2);
-      activeRequest = { id:requestId, resolve:resolve, reject:reject };
-      navigator.serviceWorker.controller.postMessage({ type:"CACHE_URLS", requestId:requestId, urls:urls.map(absolute) });
+      var timer=setTimeout(function(){reject(new Error("保存完了を確認できませんでした。状態更新または再読み込みしてから再試行してください。"))},180000);
+      activeRequest={id:requestId,resolve:function(data){clearTimeout(timer);resolve(data)},reject:function(err){clearTimeout(timer);reject(err)}};
+      try{navigator.serviceWorker.controller.postMessage({type:"CACHE_URLS",requestId:requestId,urls:urls.map(absolute)})}
+      catch(error){activeRequest.reject(error)}
     });
   }
 
   async function downloadItems(items,label){
+    if(activeRequest)return;
+    if(!manifest){setStatus("更新情報を取得できません。状態更新をお試しください。");return}
     if(!navigator.onLine){
       setStatus("オフライン中です。新規保存・更新にはWi-Fi接続が必要です。");
       return;
@@ -105,13 +140,14 @@
       setStatus("Service Workerを準備中です。数秒後に再試行してください。");
       return;
     }
-    var files = unique((manifest.core||[]).concat(items.reduce(function(acc,item){return acc.concat(itemFiles(item))},[])));
+    var downloadManifest=manifest;
+    var files=unique((downloadManifest.core||[]).concat(items.reduce(function(acc,item){return acc.concat(itemFiles(item))},[])));
     setProgress(0,files.length);
     setStatus((label||"保存") + "を開始します。0 / " + files.length);
     toggleButtons(true);
     try{
       await sendCacheRequest(files);
-      markDownloaded(items);
+      markDownloaded(items,downloadManifest);
       setProgress(files.length,files.length);
       setStatus((label||"保存") + "が完了しました。保存済みファイル " + files.length + " / " + files.length);
       await renderList();
@@ -119,7 +155,7 @@
       setStatus("保存に失敗しました: " + (error.message || error));
     }finally{
       activeRequest = null;
-      toggleButtons(false);
+      syncButtons();
     }
   }
 
@@ -128,7 +164,7 @@
     if(els.list)Array.prototype.forEach.call(els.list.querySelectorAll("button"),function(btn){btn.disabled=disabled});
   }
 
-  function downloadAll(){downloadItems(manifest.items||[],"一括ダウンロード")}
+  function downloadAll(){if(manifest)downloadItems(manifest.items||[],"一括ダウンロード")}
   function downloadItem(item){downloadItems([item],item.title + "の保存")}
 
   async function checkUpdates(){
@@ -139,24 +175,26 @@
     }
     try{
       await loadManifest({fresh:true});
-      var meta = loadMeta();
-      var changed = !meta.manifestVersion || meta.manifestVersion !== manifest.version;
-      setStatus(changed ? "更新候補があります。必要なら一括更新を実行してください。" : "更新は見つかりませんでした。");
-      await renderList();
+      var meta=loadMeta(),rows=await inspectItems(manifest);
+      var updates=rows.filter(function(r){return r.update}).length,unsaved=rows.filter(function(r){return !r.saved}).length;
+      var coreChanged=meta.manifestVersion!==manifest.version;
+      setStatus(updates||coreChanged?"更新候補：ゲーム "+updates+" 件"+(coreChanged?"・共通ファイル":"")+"。未保存 "+unsaved+" 件。必要に応じて更新してください。":"保存済みゲームに更新はありません。未保存 "+unsaved+" 件。");
+      await renderList(rows);
     }catch(error){
       setStatus("更新確認に失敗しました: " + (error.message || error));
     }
   }
 
-  function updateAll(){downloadItems(manifest.items||[],"一括更新")}
+  function updateAll(){if(manifest)downloadItems(manifest.items||[],"一括更新")}
 
   async function refresh(){
-    updateOnlineState();
+    updateOnlineState();syncButtons();
+    if(activeRequest)return;
     if(!manifest){
       try{await loadManifest({fresh:navigator.onLine})}catch(e){try{await loadManifest()}catch(err){}}
     }
     await renderList();
-    if(manifest)setStatus(navigator.onLine ? "オンラインです。保存・更新を実行できます。" : "オフラインです。保存済みの項目を起動できます。");
+    if(manifest&&swReady)setStatus(navigator.onLine ? "オンラインです。保存・更新を実行できます。" : "オフラインです。保存済みの項目を起動できます。");
   }
 
   async function interceptPlay(event){
@@ -166,7 +204,8 @@
     if(!url)return;
     event.preventDefault();
     event.stopPropagation();
-    if(await cacheHas(url)){
+    var item=manifest&&manifest.items.find(function(i){return i.url===url});
+    if(await (item?itemSaved(item):cacheHas(url))){
       location.href = url;
       return;
     }
@@ -183,7 +222,7 @@
     if(!("serviceWorker" in navigator))return;
     navigator.serviceWorker.addEventListener("message",function(event){
       var data = event.data || {};
-      if(data.type === "CACHE_PROGRESS"){
+      if(activeRequest && data.requestId===activeRequest.id && data.type === "CACHE_PROGRESS"){
         setProgress(data.done,data.total);
         setStatus("保存中: " + data.done + " / " + data.total);
       }
@@ -204,7 +243,7 @@
     try{
       var registration = await navigator.serviceWorker.register("service-worker.js", { scope:"./" });
       await navigator.serviceWorker.ready;
-      swReady = true;
+      swReady = true;syncButtons();
       if(!navigator.serviceWorker.controller){
         setStatus("Service Workerを有効化しました。オフライン保存前に一度ページを再読み込みしてください。");
       }else{
@@ -230,7 +269,7 @@
       refresh:$("offlineRefresh")
     };
     if(!els.status)return;
-    updateOnlineState();
+    updateOnlineState();syncButtons();
     window.addEventListener("online",refresh);
     window.addEventListener("offline",refresh);
     document.addEventListener("click",interceptPlay,true);
@@ -246,7 +285,7 @@
       setStatus("オフライン情報の読み込みに失敗しました: " + (error.message || error));
     }
     await registerServiceWorker();
-    await refresh();
+    await refresh();syncButtons();
   }
 
   if(document.readyState === "loading")document.addEventListener("DOMContentLoaded",init);
