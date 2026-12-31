@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142e38">
-<title>Waiting Aquarium v1.4</title>
+<title>Waiting Aquarium v1.5.2</title>
 <style>
 :root{color-scheme:dark;--ink:#e9f4f1;--muted:#9fb9b8;--line:#34515a;--panel:#1b343e;--accent:#a1e1cf}*{box-sizing:border-box}body{margin:0;background:#102630;color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.5}button,select{font:inherit;color:inherit}button,select{min-height:44px;border:1px solid var(--line);background:#24434c;border-radius:10px;padding:9px 14px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #f6c687;outline-offset:3px}button[aria-pressed=true]{background:#a1e1cf;color:#17363a;border-color:#a1e1cf;font-weight:bold}.wrap{max-width:1050px;margin:auto;padding:clamp(12px,3vw,30px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-size:clamp(22px,5vw,35px);letter-spacing:.035em;margin:0;line-height:1.15;font-weight:650}.eyebrow{font-size:10px;letter-spacing:.23em;color:#a1e1cf;margin:0 0 6px}.sub{font-size:12px;color:var(--muted);margin:7px 0 0}.badge{white-space:nowrap;font-size:11px;color:var(--accent);border:1px solid var(--line);padding:6px 10px;border-radius:20px}.tankframe{position:relative;border:1px solid #67878a;border-radius:14px;padding:6px;background:#2b4449;box-shadow:0 12px 38px #07191e80;overflow:hidden}canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#215b75;image-rendering:pixelated;border-radius:8px;touch-action:manipulation;cursor:pointer}.tanklabel{position:absolute;left:16px;top:15px;pointer-events:none;background:#0c2638ba;border:1px solid #ffffff28;border-radius:5px;padding:4px 8px;font-size:11px;letter-spacing:.07em;color:#e1f3ef}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 16px}.toolbar .group{display:flex;flex-wrap:wrap;gap:8px}.quiet{font-size:12px;color:var(--muted)}.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.sectionlabel{font-size:10px;letter-spacing:.16em;color:var(--accent);margin:0 0 8px}.panel h2{font-size:16px;margin:0 0 12px}.species{display:flex;align-items:center;gap:12px;margin-bottom:12px}.species canvas{width:112px;height:76px;flex-shrink:0;aspect-ratio:auto;background:#112c37;cursor:default}.species strong{display:block}.species small{color:var(--muted)}.primary{background:var(--accent);color:#17363a;border-color:var(--accent);font-weight:bold}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button{flex:1}.field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.field label,.field .label{font-size:13px;color:#c0d3d2}.field select{max-width:70%;min-width:0}.speed{display:flex;gap:5px;flex-wrap:wrap}.speed button{padding:8px 10px;font-size:13px}.hint{margin:12px 0 0;font-size:12px;color:var(--muted)}.status{margin:10px 0 0;font-size:13px;min-height:20px;color:#c7dfd8}.footer{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}.observe .panels,.observe .quiet,.observe header,.observe .footer{display:none}.observe .toolbar{justify-content:center}.observe .toolbar #pause,.observe .toolbar #clearSelection{display:none}.observe .tanklabel{display:none}.observe.wrap{max-width:1500px}.observe .tankframe{margin-top:0}@media(max-width:650px){.panels{grid-template-columns:1fr}.panel{padding:12px}.toolbar button{padding:8px 10px;font-size:13px}.tanklabel{font-size:10px;left:12px;top:11px}.badge{font-size:10px}.field{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
@@ -10,7 +10,7 @@
 
 .layout-panel{grid-column:1/-1}.layout-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:8px;margin:10px 0 14px}.layout-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px;background:#142e38}.layout-card canvas{width:100%;height:auto;aspect-ratio:2/1;pointer-events:none;background:#215367;border-radius:6px}.layout-card span{font-size:13px;font-weight:bold}.layout-card small{font-size:11px;color:var(--accent)}.layout-panel h3{font-size:14px;margin:14px 0 0;color:#c0d3d2}.layout-panel .row button{flex:1 1 110px}.layout-panel .hint{margin-top:6px}
 
-/* v1.4: keep the aquarium visible while operating the four tool tabs. */
+/* v1.5: keep the aquarium visible while operating the four tool tabs. */
 .wrap{height:100vh;height:100dvh;min-height:340px;max-width:1050px;display:flex;flex-direction:column;gap:9px;padding:clamp(8px,1.5vw,16px);overflow:hidden}
 header{flex:0 0 auto;margin:0;gap:8px}.brand{font-size:clamp(19px,3.4vw,28px)}.eyebrow{margin:0 0 2px}.sub{margin:2px 0 0}
 .tankframe{flex:0 0 auto;width:min(100%,max(210px,83vh));width:min(100%,max(210px,83dvh));align-self:center;padding:5px}
@@ -61,7 +61,7 @@ header{flex:0 0 auto;margin:0;gap:8px}.brand{font-size:clamp(19px,3.4vw,28px)}.e
 </style>
 </head>
 <body><a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a><main class="wrap" id="app">
-<header><div><p class="eyebrow">WAITING SERIES / PIXEL AQUARIUM</p><h1 class="brand">Waiting Aquarium</h1><p class="sub">小さな水槽、ゆっくり流れる時間。</p></div><span class="badge">v1.4 · OFFLINE</span></header>
+<header><div><p class="eyebrow">WAITING SERIES / PIXEL AQUARIUM</p><h1 class="brand">Waiting Aquarium</h1><p class="sub">小さな水槽、ゆっくり流れる時間。</p></div><span class="badge">v1.5.2 · OFFLINE</span></header>
 <div class="tankframe"><canvas aria-label="魚が泳ぐドット絵の水槽。魚をタップして選択できます" height="270" id="tank" tabindex="0" width="480"></canvas><span class="tanklabel" id="tanklabel">金魚 1匹</span><span class="tanklabel" id="fpsLabel" style="left:auto;right:16px;display:none;font-variant-numeric:tabular-nums">-- FPS</span></div>
 <nav aria-label="水槽の操作" class="toolbar main-tabs" role="tablist"><button aria-controls="pane-living" aria-selected="true" id="tab-living" role="tab" type="button">🐟 <span>いきもの</span></button><button aria-controls="pane-water" aria-selected="false" id="tab-water" role="tab" tabindex="-1" type="button">🌿 <span>すいそう</span></button><button aria-controls="pane-watch" aria-selected="false" id="tab-watch" role="tab" tabindex="-1" type="button">👁 <span>かんさつ</span></button><button aria-controls="pane-settings" aria-selected="false" id="tab-settings" role="tab" tabindex="-1" type="button">⚙ <span>せってい</span></button></nav><div class="observe-exit"><button id="exitObserve" type="button">もどる / 観察モードを終了</button></div>
 <div class="panels"><section aria-labelledby="tab-living" class="panel" id="pane-living" role="tabpanel"><p class="sectionlabel">01 / FISH</p><h2>生きもの</h2><div aria-label="生きもののなかま" class="catalog-tabs" role="group"><button aria-pressed="true" id="fishTab" type="button">🐟 さかな</button><button aria-pressed="false" id="crustTab" type="button">🦐 えび・かに</button><button aria-pressed="false" id="otherTab" type="button">🪼 そのほか</button><button aria-pressed="false" id="originalTab" type="button">✨ おりじなる</button><button aria-pressed="false" id="foodTab" type="button">🍽 えさ</button></div><div id="creatureTools"><p aria-live="polite" class="status" id="status" role="status">金魚が1匹泳いでいます。</p><p class="hint" style="margin:0">すきな いきものを タップして すいそうに いれよう！</p><div class="photo-controls"><button aria-pressed="false" id="photoToggle" type="button">📷 しゃしんを みる</button><span aria-live="polite" class="quiet" id="photoStatus">オフライン：ドット絵</span></div><div aria-label="追加する生きもの" class="catalog-grid" id="catalog"></div><div id="originalTools" hidden><p class="hint">いろんな いきものの からだや ひれ・はさみ・しょくしゅが くっつくよ！</p><div class="original-lab"><canvas id="originalPreview" width="160" height="120" aria-label="うまれた いきもの"></canvas><div><p id="originalDescription" class="hint">「うむ」で ふしぎな いきものを つくろう。</p><div class="row"><button type="button" id="originalBirth" class="primary">✨ うむ</button><button type="button" id="originalRegister" disabled>とうろく</button></div><p id="originalStatus" class="status" role="status" aria-live="polite"></p></div></div><p class="original-title">とうろくした いきもの <span id="originalCount">0 / 10</span></p><div id="originalList" class="original-grid"></div><p class="hint">カードを タップして すいそうへ。とうろくは 10しゅるいまで。カードを けしても、すいそうの いきものは のこるよ。</p></div><details class="photo-credits"><summary>写真の出典・ライセンス</summary><p>写真表示をONにすると Wikimedia Commons から写真を読み込みます。取得できないときはドット絵を表示します。写真には各作者のライセンスが適用されます。追加種は現在ドット絵のみです。</p><div id="photoCredits"></div></details><div class="row"><button disabled="" id="remove" type="button">選択した生きものを削除</button><button disabled="" id="clearSelection" type="button">選択解除</button></div><div class="field"><label for="fishSelect">選択中の生きもの</label><select id="fishSelect"><option value="">選択なし</option></select></div><p class="hint" id="partsInfo">追加するたび、各部位が独立に1〜4倍に変化します。</p><p class="hint">登録：魚12種類・甲殻類10種類・その他6種類 / 合計最大30匹</p></div><div id="foodTools" hidden><p class="hint">すきな えさを タップ！ ちかくの いきものが たべに くるよ。</p><div class="food-cards" id="foodCards" aria-label="えさを えらぶ"></div><div class="food-summary"><span class="food-count" id="foodCount">えさ 0こ ／ たべた 0こ</span><button type="button" id="foodClear" disabled>のこった えさを かたづける</button></div><p class="status" id="foodStatus" role="status" aria-live="polite">えさの ばしょは おまかせ。</p><p class="hint">えさは じかんが たつと なくなるよ。あげなくても げんきに およぐよ。</p></div></section><section aria-labelledby="tab-water" class="panel layout-panel" hidden="" id="pane-water" role="tabpanel"><p class="sectionlabel">02 / AQUASCAPE</p><h2>すいそう</h2><p class="hint">すきな すなや かざりを えらぼう！ ばしょは おまかせ。</p>
@@ -72,7 +72,7 @@ header{flex:0 0 auto;margin:0;gap:8px}.brand{font-size:clamp(19px,3.4vw,28px)}.e
 <div class="field"><span class="label">ぶくぶく</span><button id="bubbleToggle" type="button" aria-pressed="true">🫧 ON</button></div>
 <div class="field"><span class="label">あかり</span><div class="speed" role="group" aria-label="照明"><button type="button" data-light="day" aria-pressed="true">☀ ひる</button><button type="button" data-light="warm" aria-pressed="false">🌅 ゆうがた</button><button type="button" data-light="night" aria-pressed="false">☾ よる</button><button type="button" data-light="off" aria-pressed="false">けす</button></div></div>
 <p class="hint">みずの ながれで えさや みずくさが ゆれるよ。ぶくぶくは ON にするたび、ばしょが かわるよ。</p><div class="field"><label for="bg">はいけい</label><select id="bg"><option value="blue">水色の水槽</option><option value="deep">濃紺の水槽</option><option value="black">黒の水槽</option></select></div></div><p class="hint">無音で楽しめます。観察モード中は生きものの選択はできません。</p></section><section aria-labelledby="tab-settings" class="panel" hidden="" id="pane-settings" role="tabpanel"><p class="sectionlabel">04 / SETTINGS</p><h2>せってい</h2><div class="field"><span class="label">かざりの ならべかた</span><div class="speed" role="group" aria-label="装飾の配置"><button type="button" data-density="normal" aria-pressed="true">おまかせ</button><button type="button" data-density="spacious" aria-pressed="false">すっきり</button></div></div><p class="hint">すっきり：重なりを避けて配置し、空きがなければ追加をお休みします。「ならべなおす」で今のかざりを整理できます。大きさは変えません。</p><div class="field"><span class="label">めずらしい こうどう</span><button id="rareToggle" type="button" aria-pressed="true">ON</button></div><div class="field"><span class="label">遊泳速度</span><div aria-label="遊泳速度" class="speed" role="group"><button aria-pressed="false" data-speed="0.5" type="button">0.5倍</button><button aria-pressed="true" data-speed="1" type="button">1倍</button><button aria-pressed="false" data-speed="2" type="button">2倍</button></div></div><p class="hint">魚種ごとに姿・泳ぐ速さ・活動する水深が異なります。エビ・カニは砂の上を歩きます。斜め45°を通る立体的な反転とヒレの揺れを楽しめます。生きものは方向転換のときに、手前と奥をランダムに行き来します。砂や飾りは「すいそう」で変更できます。</p><div class="field"><span class="label">描画計測</span><button aria-pressed="false" id="fpsToggle" type="button">FPS表示 OFF</button></div><p class="hint">自由に混泳できる架空の水槽です。実際の飼育・混泳条件とは異なります。エサやりは「いきもの」の「えさ」から。水槽はこの端末・ブラウザに自動保存されます。</p><section class="save-box" aria-labelledby="saveHeading"><h3 id="saveHeading">💾 すいそうの きろく</h3><p class="hint">ブラウザを とじても、いきもの・かざり・せっていを おぼえているよ。</p><p id="saveStatus" class="status" role="status">保存を確認しています…</p><div class="row"><button type="button" id="saveNow" class="primary">いま ほぞん</button><button type="button" id="backupOut">バックアップを だす</button><button type="button" id="backupIn">バックアップを よむ</button></div><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="hint">バックアップ（JSON）は別の端末にも移せます。読み込みは今の水槽を置き換えます。ブラウザのデータを消すと自動保存も消えます。</p><div class="row"><button type="button" id="clearTank" style="background:#382f37;border-color:#79515a;color:#f2cdce">すべてをきれいにする</button></div><p class="hint">いきもの・かざり・すな・えさを ぜんぶ なくします。とうろくした おりじなる・せってい・たべたえさの きろくは のこります（ぶくぶくは OFF）。</p><div class="row"><button type="button" id="resetTank">さいしょから（きろくを リセット）</button></div></section></section></div>
-<p class="footer">WAITING AQUARIUM v1.4 / 2D PIXEL ENGINE · ゲーム本体はオフライン / 写真表示のみ通信</p>
+<p class="footer">WAITING AQUARIUM v1.5.2 / 2D PIXEL ENGINE · ゲーム本体はオフライン / 写真表示のみ通信</p>
 </main>
 <script>
 'use strict';
@@ -153,7 +153,6 @@ function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.r
 // Layout is generated only on explicit actions; positions never jump between frames.
 const sands={none:{name:'すな なし',colors:['#233e49','#355b68','#4a7783']},natural:{name:'ちゃいろの すな',colors:['#6c6858','#9b8971','#c6ae88']},white:{name:'しろい すな',colors:['#8e9fa2','#d3d4c8','#f2ecda']},black:{name:'くろい すな',colors:['#29363e','#49535b','#798187']},gravel:{name:'いろいろ じゃり',colors:['#80746a','#b4a193','#d5c4a5','#9aa7a5','#bb8d83']}};
 const decorations={grass:{name:'ほそい みずくさ',width:25,height:55,plant:true},leaf:{name:'おおきな はっぱ',width:34,height:48,plant:true},redplant:{name:'あかい みずくさ',width:28,height:49,plant:true},stone:{name:'いし',width:36,height:21},wood:{name:'りゅうぼく',width:80,height:45},cave:{name:'かくれが',width:65,height:48},gate:{name:'くぐりもん',width:88,height:88},coral:{name:'さんご',width:53,height:66},anemone:{name:'いそぎんちゃく',width:54,height:56},pipe:{name:'どかん',width:92,height:56},shell:{name:'かいがら',width:66,height:47},ruin:{name:'いせきの いしばしら',width:54,height:99},wreck:{name:'ちんぼつせん',width:112,height:72},treasure:{name:'たからばこ',width:48,height:31},bridge:{name:'いしの はし',width:91,height:54},boulder:{name:'おおきな いわ',width:77,height:61},brain:{name:'まるい さんご',width:56,height:37},crystal:{name:'すいしょう',width:52,height:57}};
-const extraDecor=new Set(['ruin','wreck','treasure','bridge','boulder','brain','crystal']);
 const decorCategory=t=>['grass','leaf','redplant','coral','anemone','brain'].includes(t)?'plant':['stone','wood','cave','shell','boulder','crystal'].includes(t)?'nature':'structure';
 let density='normal',rareEnabled=true;
 let sandType='natural', terrain={a:2,b:1.6,p:0,q:0,base:FLOOR},decor=[],decorId=1;const DECOR_LIMIT=24;
@@ -206,24 +205,68 @@ function woodArt(c,w,h,seed){
  // Fine roots meet the substrate without a large rectangular base.
  pixelLine(c,[[root[0],-3],[-w*.98,-1]],pal[0],3);pixelLine(c,[[joint[0],joint[1]],[-w*.14,-3],[w*.02,0]],pal[1],3);
 }
-function caveArt(c,w,h){
- const outer=[[-w,0],[-w*.96,-h*.32],[-w*.81,-h*.64],[-w*.55,-h*.87],[-w*.10,-h],[w*.31,-h*.94],[w*.72,-h*.79],[w*.94,-h*.43],[w,0]];
- poly(c,outer,'#3d4948');
- poly(c,[[-w*.96,-h*.30],[-w*.81,-h*.64],[-w*.55,-h*.87],[-w*.10,-h],[w*.31,-h*.94],[w*.65,-h*.77],[w*.19,-h*.64],[-w*.33,-h*.67],[-w*.63,-h*.40]],'#8b9183');
- poly(c,[[-w*.94,0],[-w*.94,-h*.32],[-w*.63,-h*.40],[-w*.34,-h*.66],[-w*.23,-h*.48],[-w*.45,-h*.23],[-w*.48,0]],'#626b61');
- poly(c,[[w*.19,-h*.64],[w*.65,-h*.77],[w*.94,-h*.43],[w,0],[w*.43,0],[w*.36,-h*.45]],'#53645e');
- poly(c,[[-w*.55,-h*.86],[-w*.10,-h*.97],[w*.25,-h*.92],[w*.13,-h*.82],[-w*.22,-h*.80],[-w*.61,-h*.70]],'#c1b49a');
- poly(c,[[-w*.72,-h*.51],[-w*.55,-h*.69],[-w*.20,-h*.73],[-w*.31,-h*.58],[-w*.53,-h*.47]],'#a39d88');
- pixelLine(c,[[-w*.90,-h*.35],[-w*.66,-h*.43],[-w*.52,-h*.41]],'#343f40',2);
- pixelLine(c,[[w*.30,-h*.89],[w*.18,-h*.74],[w*.45,-h*.69],[w*.58,-h*.51],[w*.84,-h*.44]],'#3c4a47',2);
- pixelLine(c,[[w*.61,-h*.25],[w*.83,-h*.31],[w*.95,-h*.27]],'#899287',1);
- // Recessed chamber with a thick, uneven lip and a dark interior.
- poly(c,[[-w*.58,0],[-w*.58,-h*.35],[-w*.43,-h*.55],[-w*.16,-h*.66],[w*.22,-h*.64],[w*.48,-h*.49],[w*.58,-h*.29],[w*.58,0]],'#a59a83');
- poly(c,[[-w*.49,0],[-w*.49,-h*.34],[-w*.34,-h*.51],[-w*.10,-h*.58],[w*.21,-h*.57],[w*.40,-h*.44],[w*.49,-h*.28],[w*.49,0]],'#263a3b');
- poly(c,[[-w*.38,0],[-w*.38,-h*.30],[-w*.24,-h*.44],[w*.10,-h*.51],[w*.31,-h*.41],[w*.38,-h*.24],[w*.38,0]],'#162a30');
- pixelLine(c,[[-w*.49,-h*.32],[-w*.32,-h*.51],[-w*.10,-h*.58],[w*.20,-h*.57]],'#d1bfa0',1);
- for(const [x,y] of [[-.82,-.18],[-.68,-.29],[.75,-.16],[.64,-.21],[-.40,-.78],[.42,-.80]]){rect(c,w*x,h*y,3,2,'#9b9d84');rect(c,w*x+2,h*y+2,2,1,'#404c48');}
+// v1.5.2: submerged patina. All texture is drawn once, into the existing cached sprites.
+function surfaceClip(c,pts){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(Math.round(x),Math.round(y)):c.moveTo(Math.round(x),Math.round(y)));c.closePath();c.clip();
 }
+function agedFace(c,pts,base,tones,seed,density=.06){
+ poly(c,pts,base);
+ const r=seededOrnament(seed),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),l=Math.min(...xs),t=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-t;
+ c.save();surfaceClip(c,pts);
+ for(let i=0,n=Math.min(150,Math.ceil(w*h*density));i<n;i++)rect(c,l+r()*w,t+r()*h,1+Math.floor(r()*3),r()<.17?2:1,tones[Math.floor(r()*tones.length)]);
+ c.restore();
+}
+function algae(c,outline,clusters,seed,strength=1){
+ const r=seededOrnament(seed),pal=['#515e4d','#5d6b51','#697759','#788061','#858b69','#616a52'];
+ c.save();surfaceClip(c,outline);
+ for(const [x,y,rx,ry] of clusters){
+  const n=Math.max(6,Math.min(40,Math.round(rx*ry*.85*strength)));
+  for(let i=0;i<n;i++){
+   const xx=x+(r()+r()-1)*rx,yy=y+(r()+r()-1)*ry;
+   rect(c,xx,yy,1+Math.floor(r()*3),1+Math.floor(r()*2),pal[Math.floor(r()*pal.length)]);
+   if(i%5===0)rect(c,xx,yy-1,2,1,'#989979');
+  }
+ }
+ c.restore();
+}
+function silt(c,outline,w,h,seed){
+ const r=seededOrnament(seed);c.save();surfaceClip(c,outline);
+ for(let i=0;i<Math.ceil(w*.8);i++)rect(c,mix(-w,w,r()),mix(-Math.min(6,h*.15),-1,r()),1+Math.floor(r()*3),1,['#8b826a','#a69b80','#646653','#77755c'][i%4]);
+ c.restore();
+}
+function stoneMass(c,w,h,kind){
+ const p=a=>a.map(([x,y])=>[x*w,y*h]),big=kind==='boulder',seed=kind==='cave'?110:big?910:310;
+ const outline=p(big?[[-1,0],[-.96,-.25],[-.83,-.47],[-.66,-.73],[-.39,-.69],[-.22,-.85],[-.05,-.96],[.23,-1],[.48,-.92],[.69,-.83],[.80,-.64],[.91,-.38],[1,0]]:[[-1,0],[-.96,-.26],[-.81,-.55],[-.60,-.79],[-.31,-.96],[.07,-1],[.42,-.91],[.69,-.76],[.87,-.52],[.96,-.27],[1,0]]);
+ poly(c,outline,'#505e52');
+ c.save();surfaceClip(c,outline);
+ const grain=['#78816d','#91917b','#a6a087','#6c7766'];
+ agedFace(c,p([[-1,0],[-1,-.30],[-.86,-.62],[-.61,-.81],[-.37,-.69],[-.21,-.44],[-.45,-.17],[-.47,0]]),'#747d6b',grain,seed+1);
+ agedFace(c,p([[-.84,-.67],[-.61,-.81],[-.33,-1],[.10,-1.05],[.48,-.97],[.78,-.82],[.69,-.65],[.24,-.53],[-.21,-.44],[-.37,-.69]]),'#a6a18a',['#b9b095','#99967f','#8b917b'],seed+2);
+ agedFace(c,p([[-.37,-.69],[-.21,-.44],[.24,-.53],[.69,-.65],[.50,-.31],[.44,0],[-.47,0],[-.45,-.17]]),'#898c77',grain,seed+3);
+ agedFace(c,p([[.78,-.82],[1,-.59],[1,0],[.44,0],[.50,-.31],[.69,-.65]]),'#657262',['#536457','#768571','#858c77'],seed+4);
+ pixelLine(c,p([[-.77,-.57],[-.60,-.76],[-.35,-.88],[-.04,-.96],[.32,-.93]]),'#c3b99f',1);
+ pixelLine(c,p([[-.89,-.33],[-.63,-.40],[-.38,-.36],[-.21,-.45]]),'#58675b',1);
+ pixelLine(c,p([[.54,-.84],[.47,-.76],[.69,-.64],[.50,-.31],[.78,-.23],[.96,-.23]]),'#536457',2);
+ pixelLine(c,p([[.50,-.28],[.76,-.20]]),'#929782',1);
+ if(big)pixelLine(c,p([[-.39,-.69],[-.23,-.49],[-.44,-.20],[-.66,-.13]]),'#535f54',2);
+ c.restore();
+ const q=kind==='stone'?.64:1;
+ algae(c,outline,[[-w*.55,-h*.67,7*q,4*q],[-w*.70,-h*.13,7*q,5*q],[w*.07,-h*.91,6*q,3*q],[w*.66,-h*.21,8*q,7*q],[w*.50,-h*.58,5*q,4*q]],seed+5);
+ silt(c,outline,w,h,seed+6);
+}
+function rockOpening(c,w,h,kind){
+ const p=a=>a.map(([x,y])=>[x*w,y*h]),ht=kind==='boulder'?.68:1;
+ const path=a=>p(a.map(([x,y])=>[x,y*ht]));
+ const rim=path([[-.57,0],[-.58,-.24],[-.49,-.43],[-.34,-.57],[-.13,-.66],[.13,-.66],[.34,-.58],[.49,-.46],[.57,-.25],[.59,0]]);
+ agedFace(c,rim,'#a29a83',['#8a8974','#b9ad91','#747f6b'],417,.09);
+ algae(c,rim,[[-w*.52,-h*.07,4,3],[w*.52,-h*.07,4,3],[-w*.38,-h*.53*ht,3,2]],418,.55);
+ const mouth=path([[-.48,0],[-.48,-.24],[-.40,-.41],[-.24,-.53],[-.08,-.58],[.13,-.58],[.29,-.50],[.42,-.38],[.48,-.22],[.48,0]]);
+ poly(c,mouth,'#424c43');
+ poly(c,path([[-.37,0],[-.37,-.25],[-.28,-.39],[-.11,-.49],[.12,-.50],[.29,-.37],[.37,-.21],[.37,0]]),'#203236');
+ poly(c,path([[-.48,0],[-.32,-.075],[-.04,-.10],[.25,-.075],[.48,0]]),'#696957');
+ pixelLine(c,path([[-.49,-.28],[-.41,-.46],[-.25,-.59],[-.06,-.63],[.15,-.62]]),'#c0b69a',1);
+}
+function caveArt(c,w,h){stoneMass(c,w,h,'cave');rockOpening(c,w,h,'cave');}
 function gateArt(c,w,h){
  // Carved stone arch. The opening is actually transparent, not a painted fill.
  const colors=['#8e9991','#a4ab9c','#7c918e','#b3b39e','#8c9d99'];
@@ -234,6 +277,8 @@ function gateArt(c,w,h){
    poly(c,[[w*.57,y+hh],[w*.57,y+2],[w*.61,y],[w*.89,y],[w*.94,y+3],[w*.94,y+hh]],colors[(i+(side>0?2:0))%colors.length]);
    rect(c,w*.61,y+1,w*.26,2,'#c0c5b5');rect(c,w*.87,y+3,w*.07,hh-3,'#4e6669');
    rect(c,w*.68,y+hh-2,4,1,'#617775');
+   rect(c,w*.61,y+4,2,2,'#9ba58d');rect(c,w*.76,y+hh*.48,3,1,'#6d8277');
+   if(i%2===0)pixelLine(c,[[w*.83,y+2],[w*.78,y+hh*.42],[w*.82,y+hh*.64]],'#617975',1);
   }
   poly(c,[[w*.53,0],[w*.53,-h*.07],[w*.59,-h*.11],[w*.96,-h*.11],[w,-h*.06],[w,0]],'#647b7d');
   rect(c,w*.57,-h*.09,w*.37,2,'#c0c1ad');c.restore();
@@ -244,64 +289,251 @@ function gateArt(c,w,h){
   const A=outer(a),B=outer(b),M=outer(m),I=inner(a),J=inner(b),K=inner(m);
   poly(c,[A,M,B,J,K,I],i===4?'#bfc1aa':colors[(i+1)%colors.length]);
   pixelLine(c,[A,M,B],'#c8cbbc',1);pixelLine(c,[I,K,J],'#465e63',2);
-  const x=mix(M[0],K[0],.45),y=mix(M[1],K[1],.45);rect(c,x-1,y,2,1,'#677e7b');
+  const x=mix(M[0],K[0],.45),y=mix(M[1],K[1],.45);rect(c,x-1,y,2,1,'#677e7b');rect(c,mix(M[0],K[0],.24),mix(M[1],K[1],.24),2,1,'#a0ab95');
  }
+}
+// v1.5: material-focused pixel art. Static ornaments share one native-size
+// sprite per type; the existing seeded driftwood renderer remains unchanged.
+function artLine(c,points,pal,width){pixelLine(c,points,pal[0],width);pixelLine(c,points,pal[1],Math.max(1,width*.58));}
+function rockFace(c,pts,color){poly(c,pts,color);}
+function rockArt(c,w,h){stoneMass(c,w,h,'stone');}
+function pipeArt(c,w,h){
+ // A single continuous, obliquely viewed tube. The far end faces away;
+ // its rounded shoulder is visible, but never a second forward-facing hole.
+ const r=seededOrnament(423),near={x:-w*.58,y:-h*.46,rx:w*.40,ry:h*.46},
+       far={x:w*.66,y:-h*.54,rx:w*.30,ry:h*.43};
+ const section=(p,a)=>[p.x+p.rx*Math.sin(a),p.y-p.ry*Math.cos(a)];
+ const at=(a,t)=>{const A=section(near,a),B=section(far,a);return [mix(A[0],B[0],t),mix(A[1],B[1],t)];};
+ const ellipse=(p,rx=1,ry=rx)=>Array.from({length:32},(_,i)=>[p.x+p.rx*rx*Math.sin(i*TAU/32),p.y-p.ry*ry*Math.cos(i*TAU/32)]);
+ const angles=Array.from({length:25},(_,i)=>Math.PI*i/24);
+ const body=[...angles.map(a=>section(near,a)),...angles.slice().reverse().map(a=>section(far,a))];
+ poly(c,body,'#514e43');
+ // Curved clay surface: wide, subtle light bands follow the cylinder axis.
+ const clay=['#b6a48c','#baa88d','#b3a087','#aa967e','#a38d73','#9b846c','#927b65','#896f59','#806653','#755c4d','#69564a','#5d5146'];
+ for(let i=0;i<clay.length;i++){
+  const a=Math.PI*i/clay.length,b=Math.PI*(i+1)/clay.length;
+  poly(c,[at(a,0),at(a,1),at(b,1),at(b,0)],clay[i]);
+ }
+ // A rounded, narrow far-end collar follows the same projected ellipse.
+ // It is seen edge-on as an exterior ridge.
+ for(let i=0;i<12;i++){
+  const a=Math.PI*i/12,b=Math.PI*(i+1)/12;
+  poly(c,[at(a,.85),at(a,.92),at(b,.92),at(b,.85)],i<5?'#918169':i<9?'#796654':'#514c42');
+  poly(c,[at(a,.92),at(a,.96),at(b,.96),at(b,.92)],i<5?'#b4a087':i<9?'#8d765e':'#6c5c4c');
+ }
+ // Fine mineral marks and weathered patches are baked into the cached sprite.
+ c.save();c.beginPath();body.forEach(([x,y],i)=>i?c.lineTo(Math.round(x),Math.round(y)):c.moveTo(Math.round(x),Math.round(y)));c.closePath();c.clip();
+ for(let i=0;i<66;i++){
+  const a=.12+r()*2.92,t=.03+r()*.94,[x,y]=at(a,t);
+  rect(c,x,y,1+Math.floor(r()*3),1,i%4===0?'#706457':i%3===0?'#b8a78c':a<1.5?'#a4917a':'#8c7964');
+ }
+ for(const [a,t,len] of [[.73,.17,.30],[1.25,.43,.29],[2.05,.12,.31],[2.53,.63,.19]]){
+  const A=at(a,t),B=at(a+.035,t+len*.46),C=at(a-.018,t+len);
+  pixelLine(c,[A,B,C],a<1.7?'#b29c81':'#665c4e',1);
+ }
+ // Irregular submerged algae: low-saturation green and brown, clustered
+ // around the shaded underside and upper shoulder instead of uniform dots.
+ const patches=[[.19,.31,.13,.20],[.49,.69,.10,.21],[.98,.86,.10,.17],[1.80,.48,.12,.21],[2.27,.22,.16,.24],[2.52,.73,.20,.23],[2.82,.46,.25,.22]];
+ for(const [a,t,dt,da] of patches){
+  for(let i=0;i<18;i++){
+   const u=(r()+r()-1)*da*1.5,v=(r()+r()-1)*dt*1.7,[x,y]=at(clamp(a+u,.025,Math.PI-.025),clamp(t+v,.02,.985));
+   rect(c,x-1,y,2+Math.floor(r()*4),1+Math.floor(r()*3),['#566451','#626d52','#717e5d','#777e5e','#58604e'][i%5]);
+   if(i%3===0)rect(c,x,y-1,2,1,a<1.3?'#9a9b70':'#7c8462');
+  }
+ }
+ c.restore();
+ // Only the near annular face is open. Its inner wall is shaded all the
+ // way down to a recessed, dark throat; the opposite end is occluded.
+ poly(c,ellipse(near),'#615b4b');
+ poly(c,ellipse(near,.93,.94),'#a18a70');
+ poly(c,ellipse(near,.77,.82),'#50483f');
+ const hole=ellipse(near,.68,.74);
+ poly(c,hole,'#202f30');
+ c.save();c.beginPath();hole.forEach(([x,y],i)=>i?c.lineTo(Math.round(x),Math.round(y)):c.moveTo(Math.round(x),Math.round(y)));c.closePath();c.clip();
+ const inner={x:near.x+w*.11,y:near.y-h*.045,rx:near.rx*.56,ry:near.ry*.60};
+ poly(c,ellipse(inner),'#17292d');
+ // The lower inside wall catches some reflected light, tapering into the tube.
+ poly(c,[[near.x-near.rx*.68,near.y+h*.13],[near.x-near.rx*.34,near.y+h*.28],[near.x+near.rx*.10,near.y+h*.32],[near.x+near.rx*.60,near.y+h*.24],[near.x+near.rx*.66,near.y+h*.06],[inner.x+near.rx*.05,inner.y+h*.12],[inner.x-near.rx*.24,inner.y+h*.09]],'#55554a');
+ pixelLine(c,[[near.x-near.rx*.53,near.y+h*.18],[near.x-near.rx*.16,near.y+h*.28],[near.x+near.rx*.32,near.y+h*.26]],'#89775e',1);
+ for(let i=0;i<10;i++){const x=near.x+mix(-near.rx*.51,near.rx*.51,r()),y=near.y+mix(h*.19,h*.34,r());rect(c,x,y,1+Math.floor(r()*2),1,i%2?'#77755d':'#676c54');}
+ c.restore();
+ // Broken highlights emphasize rounded wall thickness without a glaring outline.
+ const arc=(a,b,scale)=>Array.from({length:12},(_,i)=>{const p=section(near,mix(a,b,i/11));return [mix(near.x,p[0],scale),mix(near.y,p[1],scale)];});
+ pixelLine(c,arc(-1.36,.53,.87),'#c6b395',2);
+ pixelLine(c,arc(.76,2.68,.86),'#82715b',2);
+ pixelLine(c,arc(1.97,3.6,.94),'#625b4b',2);
+ // A little algae and sediment on the near rim, leaving the opening legible.
+ for(const a of [-2.70,-2.40,-2.07,-1.93,2.22,2.42,2.71,.34,.57]){
+  const P=section(near,a),x=mix(near.x,P[0],.94),y=mix(near.y,P[1],.94);
+  rect(c,x-1,y-1,3,2,'#637251');rect(c,x,y-2,2,1,'#8b936b');
+ }
+}
+function shellArt(c,w,h){
+ const p=a=>a.map(([x,y])=>[x*w,y*h]),out=p([[-.97,-.08],[-1,-.31],[-.88,-.57],[-.64,-.80],[-.32,-.96],[.01,-1],[.34,-.92],[.60,-.75],[.78,-.51],[.95,-.26],[1,0],[-.73,0]]);
+ poly(c,out,'#765f50');
+ agedFace(c,p([[-1,-.31],[-.88,-.57],[-.64,-.80],[-.32,-.96],[.01,-1],[.34,-.92],[.60,-.75],[.65,-.49],[.23,-.29],[-.41,-.23],[-.81,-.21]]),'#c1ae91',['#aa9980','#d0c0a0','#a4937b'],452);
+ agedFace(c,p([[-.97,-.08],[-.81,-.21],[-.41,-.23],[.23,-.29],[.65,-.49],[.78,-.51],[.95,-.26],[1,0],[-.73,0]]),'#97836d',['#817366','#b5a18a','#a2957c'],453);
+ const spiral=[];
+ for(let i=0;i<=48;i++){const t=i/48,a=2.5+t*TAU*1.12,r=.94*(1-t)+.05;spiral.push([-w*.17+Math.cos(a)*w*.76*r,-h*.51+Math.sin(a)*h*.44*r]);}
+ c.save();surfaceClip(c,out);
+ pixelLine(c,spiral,'#86715e',4);pixelLine(c,spiral.map(([x,y])=>[x-.5,y-1.2]),'#ddc6a5',1.5);
+ for(let i=0;i<14;i++){const a=2.8+i*.26,rad=.70+.045*Math.sin(i*2.1);const A=[-w*.17+Math.cos(a)*w*.76*rad,-h*.51+Math.sin(a)*h*.44*rad],B=[-w*.17+Math.cos(a+.15)*w*.76*(rad+.19),-h*.51+Math.sin(a+.15)*h*.44*(rad+.19)];pixelLine(c,[A,B],i%2?'#b39b80':'#d1bea1',1);}
+ c.restore();
+ algae(c,out,[[-w*.58,-h*.71,6,4],[-w*.76,-h*.22,7,5],[w*.30,-h*.82,4,3],[-w*.32,-h*.04,7,3]],455,.65);silt(c,out,w,h,456);
+ const lip=p([[.07,0],[.02,-.20],[.12,-.35],[.28,-.46],[.48,-.50],[.66,-.43],[.83,-.27],[.95,0]]);
+ agedFace(c,lip,'#ceb99b',['#ae997f','#e1cdad','#9d8c74'],457,.09);
+ algae(c,lip,[[w*.14,-h*.08,3,3],[w*.82,-h*.06,3,2]],458,.55);
+ poly(c,p([[.22,0],[.16,-.20],[.25,-.33],[.43,-.39],[.59,-.34],[.71,-.20],[.79,0]]),'#555044');
+ poly(c,p([[.31,0],[.25,-.18],[.34,-.29],[.46,-.31],[.59,-.24],[.66,0]]),'#29383a');
+ poly(c,p([[.22,0],[.40,-.07],[.65,-.08],[.79,0]]),'#82745f');
+ pixelLine(c,p([[.11,-.32],[.28,-.44],[.46,-.48],[.65,-.41]]),'#e3d0ae',1);
+}
+function coralArt(c,w,h){
+ const r=seededOrnament(4571);const branches=[];
+ for(let i=0;i<7;i++){const u=(i-3)/3,x=u*w*.30,tip=u*w*.86,top=-h*(.65+.30*Math.cos(u*1.4));const mid=[mix(x,tip,.53),top*.52];branches.push([[x,-2],mid,[tip,top]]);const sign=i%2?1:-1;branches.push([mid,[clamp(mid[0]+sign*w*.24,-w*.9,w*.9),top*.72],[clamp(tip+sign*w*.22,-w*.9,w*.9),top*.89]]);if(i%2===0)branches.push([[tip*.85,top*.8],[clamp(tip-w*.16,-w*.9,w*.9),top*.94]]);}
+ for(const b of branches){pixelLine(c,b,'#874957',b.length===3?5:3);pixelLine(c,b,'#cb7880',b.length===3?3:2);pixelLine(c,b.map(([x,y])=>[x-1,y-1]),'#e7a092',1);const [x,y]=b[b.length-1];rect(c,x-1,y-1,3,2,'#f4bdab');for(let j=0;j<3;j++){const t=r(),a=b[0],z=b[1];rect(c,mix(a[0],z[0],t),mix(a[1],z[1],t),1,1,'#aa606a');}}
+ poly(c,[[-w*.78,0],[-w*.52,-5],[-w*.15,-8],[w*.42,-6],[w*.82,0]],'#855f66');pixelLine(c,[[-w*.53,-4],[-w*.15,-7],[w*.40,-5]],'#b58a80',1);
+}
+function ruinArt(c,w,h){
+ for(const [cx,ht,seed] of [[-w*.43,h,521],[w*.41,h*.72,591]]){
+  const a=w*.27,p=arr=>arr.map(([x,y])=>[cx+x*a,y*ht]);
+  const base=p([[-1.4,0],[-1.38,-.055],[-1.18,-.11],[1.05,-.12],[1.38,-.07],[1.38,0]]);
+  agedFace(c,base,'#767e6a',['#92957e','#636f5d','#a6a38a'],seed,.09);
+  const shaft=p([[-1,-.07],[-1,-.90],[-.83,-.95],[-.57,-.95],[-.37,-.99],[-.08,-.95],[.23,-1],[.50,-.97],[.72,-.94],[.98,-.90],[1,-.07]]);
+  poly(c,shaft,'#59685e');
+  const bands=['#717a6a','#969785','#a9a38e','#a19c87','#858b76','#707d6d','#546458'];
+  c.save();surfaceClip(c,shaft);
+  for(let i=0;i<bands.length;i++){const l=-1+i*2/bands.length,r=-1+(i+1)*2/bands.length;agedFace(c,p([[l,-.94],[r,-.94],[r,-.07],[l,-.07]]),bands[i],['#93937f','#858975','#6c796a'],seed+2+i,.05);}
+  for(const x of [-.58,-.10,.37,.75]){pixelLine(c,p([[x,-.91],[x-.04,-.49],[x+.02,-.10]]),'#697668',1);pixelLine(c,p([[x-.15,-.90],[x-.11,-.48],[x-.15,-.12]]),'#b2ad96',1);}
+  pixelLine(c,p([[-.98,-.49],[-.45,-.47],[-.17,-.50],[.16,-.47],[.96,-.49]]),'#657267',1);
+  pixelLine(c,p([[.29,-.95],[.12,-.77],[.38,-.68],[.20,-.58],[.33,-.51]]),'#4d6056',1);
+  pixelLine(c,p([[-.77,-.31],[-.38,-.33],[-.26,-.21],[-.10,-.17]]),'#56665a',1);
+  c.restore();
+  const top=p([[-1,-.90],[-.83,-.95],[-.57,-.95],[-.37,-.99],[-.08,-.95],[.23,-1],[.50,-.97],[.72,-.94],[.98,-.90],[.59,-.88],[.12,-.87],[-.43,-.88]]);
+  agedFace(c,top,'#aaa28b',['#bfb399','#818772','#939077'],seed+15,.09);
+  pixelLine(c,p([[-.97,-.90],[-.45,-.88],[.12,-.87],[.58,-.88],[.94,-.90]]),'#c0b69d',1);
+  algae(c,shaft,[[cx-a*.6,-ht*.84,4,7],[cx+a*.52,-ht*.55,4,8],[cx-a*.3,-ht*.18,6,10],[cx+a*.5,-ht*.10,4,5]],seed+16,.9);
+  algae(c,base,[[cx-a*.9,-ht*.04,5,3],[cx+a*.75,-ht*.03,6,3]],seed+17);
+ }
+}
+function wreckArt(c,w,h){
+ const p=a=>a.map(([x,y])=>[x*w,y*h]),r=seededOrnament(627);
+ const back=p([[-.98,-.43],[-.77,-.62],[-.62,-.56],[-.50,-.66],[-.38,-.52],[.05,-.45],[.37,-.56],[.63,-.56],[.84,-.70],[.97,-.53],[.80,-.29],[-.62,-.25]]);
+ agedFace(c,back,'#514a40',['#625d4b','#81715b','#3f453e'],628);
+ pixelLine(c,p([[-.95,-.44],[-.76,-.60],[-.61,-.55],[-.51,-.64],[-.37,-.52],[.07,-.46],[.36,-.55],[.64,-.55],[.84,-.68]]),'#9e896b',2);
+ for(const [x,y,len] of [[-.71,-.56,.22],[-.48,-.63,.25],[-.28,-.47,.19],[.42,-.55,.20],[.67,-.56,.21],[.83,-.66,.22]])artLine(c,p([[x,y],[x+.04,y+len*.62],[x+.12,y+len]]),['#3f3d34','#82735b'],3);
+ artLine(c,p([[.20,-.42],[.11,-.71],[.03,-.96]]),['#454138','#8b775d'],6);
+ pixelLine(c,p([[.00,-.95],[.035,-.98],[.075,-.92]]),'#ab9879',1);
+ artLine(c,p([[.075,-.82],[.34,-.76],[.52,-.76]]),['#4c4539','#917e62'],4);
+ pixelLine(c,p([[.05,-.92],[-.45,-.58]]),'#767660',1);pixelLine(c,p([[.48,-.76],[.71,-.55]]),'#716e58',1);
+ const hull=p([[-1,-.44],[-.88,-.22],[-.66,-.07],[-.42,0],[.48,0],[.75,-.09],[.93,-.30],[1,-.51],[.82,-.58],[.69,-.46],[.43,-.39],[.20,-.41],[-.03,-.40],[-.23,-.45],[-.40,-.59],[-.50,-.52],[-.71,-.47],[-.82,-.52]]);
+ poly(c,hull,'#4d453b');c.save();surfaceClip(c,hull);
+ const planks=['#a18b6d','#9c8364','#91775b','#876f56','#7c6951','#705d49','#645543','#544e3f'];
+ for(let i=0;i<planks.length;i++){
+  const y=-.61+i*.085,line=p([[-1,y],[-.55,y+.105],[-.08,y+.137],[.50,y+.08],[1,y-.045]]);
+  pixelLine(c,line,planks[i],6);pixelLine(c,line.map(([x,y])=>[x,y+2]),'#554a3e',1);pixelLine(c,line.map(([x,y])=>[x,y-2]),i<4?'#a89473':'#867457',1);
+  for(let j=0;j<6;j++){const t=r(),x=mix(-w*.89,w*.82,t),yy=y*h+h*(1-Math.abs(t*2-1))*.11;rect(c,x,yy,2+Math.floor(r()*4),1,i<4?'#806f56':'#998366');if(j%2===0){rect(c,x,yy-2,1,4,'#524b3e');rect(c,x+1,yy-1,1,1,'#b0a080');}}
+ }
+ c.restore();
+ pixelLine(c,p([[-.98,-.44],[-.82,-.51],[-.72,-.46],[-.50,-.51],[-.40,-.58],[-.24,-.44],[-.03,-.39],[.20,-.40],[.43,-.38],[.69,-.45],[.82,-.57],[.98,-.50]]),'#a28c6d',2);
+ algae(c,hull,[[-w*.68,-h*.17,12,7],[-w*.13,-h*.12,9,6],[w*.42,-h*.07,14,6],[w*.77,-h*.36,8,7],[-w*.56,-h*.48,8,4]],635);
+ silt(c,hull,w,h,637);
+ const gap=p([[-.46,-.02],[-.48,-.14],[-.39,-.25],[-.39,-.36],[-.28,-.39],[-.16,-.30],[-.10,-.23],[-.14,-.04]]);
+ poly(c,gap,'#26383a');pixelLine(c,p([[-.46,-.02],[-.48,-.14],[-.39,-.25],[-.39,-.36],[-.28,-.39],[-.16,-.30]]),'#9a8668',1);
+ for(const x of [.22,.51]){const y=-h*.29;rect(c,w*x,y,7,7,'#594f3f');rect(c,w*x+1,y+1,5,5,'#26383b');rect(c,w*x+1,y,4,1,'#a18b67');}
+}
+function treasureArt(c,w,h){
+ const p=a=>a.map(([x,y])=>[x*w,y*h]);
+ const front=p([[-.99,0],[-.99,-.58],[.52,-.58],[.52,0]]),side=p([[.52,0],[.52,-.58],[.99,-.72],[.99,-.15]]);
+ agedFace(c,front,'#90765b',['#a28b6c','#74624e','#998466'],701,.09);agedFace(c,side,'#685c49',['#776851','#514d3e','#8d7a5d'],702,.09);
+ // A curved lid connects the matching front and rear profiles.
+ const arc=[[-.99,-.58],[-.97,-.72],[-.88,-.84],[-.73,-.91],[-.55,-.96],[-.37,-.98],[-.17,-.96],[.05,-.90],[.25,-.82],[.42,-.69],[.52,-.58]];
+ const rear=arc.map(([x,y])=>[x+.47,y-.12]);
+ // Clamp the top so the sprite retains its exact native height.
+ rear.forEach(a=>a[1]=Math.max(-.99,a[1]));
+ const top=p([...arc,...rear.slice().reverse()]);
+ agedFace(c,top,'#b09a79',['#9d8669','#c4ac89','#8c765a'],703,.08);
+ const lid=p([...arc,[.52,-.58],[-.99,-.58]]);
+ agedFace(c,lid,'#a58a68',['#bba481','#94795b','#807056'],704,.09);
+ pixelLine(c,p([[-.89,-.83],[-.72,-.90],[-.55,-.95],[-.37,-.97],[-.17,-.95],[.05,-.89]]),'#c9b393',1);
+ for(let i=0;i<3;i++){const y=-h*.52+i*h*.17;pixelLine(c,[[-w*.98,y],[w*.51,y]],'#5b5141',1);pixelLine(c,[[-w*.94,y+1],[w*.48,y+1]],'#a58c6c',1);pixelLine(c,[[w*.52,y],[w*.98,y-h*.14]],'#4e4a3c',1);}
+ pixelLine(c,p([[-.99,-.58],[.52,-.58],[.99,-.72]]),'#4d493c',2);
+ for(const x of [-.71,.27]){
+  const b=p([[x-.07,0],[x-.07,-.60],[x-.035,-.76],[x+.12,-.89],[x+.27,-.91],[x+.10,-.77],[x+.07,-.60],[x+.07,0]]);
+  agedFace(c,b,'#938961',['#6f7254','#b2aa7d','#63785b'],705+Math.round(x*10),.11);
+  pixelLine(c,p([[x-.04,-.02],[x-.045,-.60],[x,-.76],[x+.12,-.89]]),'#b4ab80',1);
+  for(const y of [-.21,-.49])rect(c,x*w-1,y*h,2,2,'#4b5142');
+ }
+ const bx=-w*.21,by=-h*.6;
+ rect(c,bx-5,by-1,10,9,'#595b45');rect(c,bx-4,by,8,7,'#a29a6e');rect(c,bx-3,by+1,6,1,'#c1b58c');rect(c,bx-1,by+3,2,3,'#36453c');rect(c,bx+2,by+5,2,1,'#5d7256');
+ algae(c,front,[[-w*.78,-h*.13,5,4],[w*.24,-h*.10,7,4],[-w*.56,-h*.32,4,3]],708,.82);
+ algae(c,side,[[w*.81,-h*.24,6,4],[w*.76,-h*.45,4,3]],709,.75);algae(c,top,[[-w*.62,-h*.84,5,3],[-w*.02,-h*.85,6,3]],710,.7);
+ silt(c,front,w,h,711);
+}
+function bridgeArt(c,w,h){
+ // A thick stone span. Both masonry rings leave the central opening transparent.
+ const span=(a,back=false,inner=false)=>[(back?w*.04:-w*.10)+Math.cos(a)*w*(inner?.58:.87),(back?-h*.065:0)-Math.sin(a)*h*(inner?.58:.91)];
+ const angles=Array.from({length:33},(_,i)=>Math.PI*i/32),ring=(back=false)=>[...angles.map(a=>span(a,back)),...angles.slice().reverse().map(a=>span(a,back,true))];
+ const rear=ring(true),front=ring(false);poly(c,rear,'#56685d');
+ for(let i=0;i<16;i++){
+  const a=Math.PI*i/16,b=Math.PI*(i+1)/16;
+  poly(c,[span(a),span(a,true),span(b,true),span(b)],i<8?'#9d9d85':'#898f7c');
+  poly(c,[span(a,false,true),span(a,true,true),span(b,true,true),span(b,false,true)],i<8?'#4c6259':'#677669');
+ }
+ const shades=['#92917c','#9e9c85','#858b78','#a5a08a','#929681','#818a77'];
+ for(let i=0;i<12;i++){
+  const a=Math.PI*i/12+.006,b=Math.PI*(i+1)/12-.006,m=(a+b)/2,block=[span(a),span(m),span(b),span(b,false,true),span(m,false,true),span(a,false,true)];
+  agedFace(c,block,shades[i%shades.length],['#b0aa91','#788572','#898b76','#a4a088'],801+i,.075);
+  pixelLine(c,[span(a),span(m),span(b)],'#bdb49a',1);pixelLine(c,[span(a,false,true),span(m,false,true),span(b,false,true)],'#596b61',1);
+ }
+ for(const side of [-1,1]){const x=-w*.10,foot=[[x+side*w*.58,0],[x+side*w*.57,-h*.08],[x+side*w*.84,-h*.09],[x+side*w*.89,-h*.025],[x+side*w*.90,0]];agedFace(c,foot,'#737e69',['#93947d','#627361','#a2a18a'],814+side,.12);silt(c,foot,w,h,819+side);}
+ algae(c,front,[[-w*.77,-h*.18,7,6],[-w*.56,-h*.63,8,6],[-w*.14,-h*.85,8,4],[w*.40,-h*.64,7,6],[w*.67,-h*.17,9,8]],818);
+}
+function boulderArt(c,w,h){stoneMass(c,w,h,'boulder');rockOpening(c,w,h,'boulder');}
+function brainArt(c,w,h){
+ const outline=[[-w,0],[-w*.94,-h*.38],[-w*.73,-h*.73],[-w*.32,-h*.95],[w*.11,-h],[w*.60,-h*.85],[w*.91,-h*.44],[w,0]];poly(c,outline,'#805d53');
+ c.save();c.beginPath();outline.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();
+ const r=seededOrnament(659);for(let row=0;row<6;row++){const y=-h+row*h*.18;const pts=[];for(let i=0;i<=12;i++){const x=-w+i*w/6;pts.push([x,y+Math.sin(i*2.1+row)*h*.06+(r()-.5)*2]);}pixelLine(c,pts,row<3?'#d5a47d':'#b18468',5);pixelLine(c,pts.map(([x,y])=>[x,y-1]),row<3?'#efc297':'#d8a37d',1);pixelLine(c,pts.map(([x,y])=>[x,y+2]),'#79554e',1);}c.restore();
+}
+function crystalArt(c,w,h){
+ const pieces=[[-.57,.56,-.18], [.52,.68,.17],[-.18,.82,-.10],[.19,1,.08],[.01,.48,.03]];
+ for(const [px,ht,tilt] of pieces){const x=px*w,y=-h*ht,a=w*.24,l=tilt*w;const A=[x-a,0],B=[x-a+l,y+9],C=[x+l,y],D=[x+a+l,y+10],E=[x+a,0],F=[x+l,y+12];poly(c,[A,B,C,D,E],'#375f75');poly(c,[A,B,F,[x,0]],'#609ca6');poly(c,[B,C,F],'#c4e8dd');poly(c,[C,D,F],'#83bdbd');poly(c,[[x,0],F,D,E],'#4b8496');pixelLine(c,[B,C,D],'#ddf2e6',1);pixelLine(c,[F,[x,0]],'#93c9c9',1);pixelLine(c,[[x-a*.54,-3],[x-a*.54+l,y+15]],'#a0d4ce',1);}
+ poly(c,[[-w*.85,0],[-w*.59,-4],[-w*.15,-2],[w*.28,-5],[w*.69,-4],[w*.92,0]],'#456b70');
 }
 function ornamentSprite(o){
  const cache=o.type==='wood'?woodSprites:sharedStoneSprites,key=o.type==='wood'?o:o.type;
  let cv=cache.get(key);if(cv)return cv;
  const d=decorations[o.type];cv=document.createElement('canvas');cv.width=d.width+2;cv.height=d.height+2;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.translate(cv.width/2,d.height+1);
- if(o.type==='wood')woodArt(c,d.width/2,d.height,o.shapeSeed??ornamentSeed(o.id??1,0x4b1d));else if(o.type==='cave')caveArt(c,d.width/2,d.height);else if(o.type==='gate')gateArt(c,d.width/2,d.height);else extraArt(c,o.type,d.width/2,d.height);
+ const w=d.width/2,h=d.height;
+ switch(o.type){case 'wood':woodArt(c,w,h,o.shapeSeed??ornamentSeed(o.id??1,0x4b1d));break;case 'cave':caveArt(c,w,h);break;case 'gate':gateArt(c,w,h);break;case 'stone':rockArt(c,w,h);break;case 'pipe':pipeArt(c,w,h);break;case 'shell':shellArt(c,w,h);break;case 'coral':coralArt(c,w,h);break;case 'ruin':ruinArt(c,w,h);break;case 'wreck':wreckArt(c,w,h);break;case 'treasure':treasureArt(c,w,h);break;case 'bridge':bridgeArt(c,w,h);break;case 'boulder':boulderArt(c,w,h);break;case 'brain':brainArt(c,w,h);break;case 'crystal':crystalArt(c,w,h);break;}
  cache.set(key,cv);return cv;
 }
-
-function extraArt(c,type,w,h){
- const stone='#52686d',mid='#83928d',light='#b8bbae',dark='#344b50';
- if(type==='ruin'){for(const x of [-w*.62,w*.30]){const ht=x<0?h:h*.71;rect(c,x-w*.17,-ht,w*.34,ht,stone);rect(c,x-w*.13,-ht+3,w*.08,ht-6,light);rect(c,x+w*.06,-ht+3,w*.08,ht-6,dark);for(let y=-ht+8;y<0;y+=12)rect(c,x-w*.17,y,w*.34,1,dark);rect(c,x-w*.23,-ht,w*.46,5,mid);rect(c,x-w*.23,-5,w*.46,5,mid);}rect(c,-w,-5,2*w,5,stone);}
- else if(type==='wreck'){poly(c,[[-w,-h*.36],[-w*.79,-h*.13],[-w*.48,0],[w*.65,0],[w,-h*.31],[w*.86,-h*.56],[w*.33,-h*.40],[-w*.39,-h*.50]],'#573e35');poly(c,[[-w*.83,-h*.34],[-w*.46,-h*.12],[w*.63,-h*.08],[w*.89,-h*.35],[w*.36,-h*.32],[-w*.39,-h*.42]],'#9b7151');for(let i=0;i<4;i++)pixelLine(c,[[-w*.65,-h*.34+i*5],[0,-h*.25+i*5],[w*.72,-h*.37+i*5]],i%2?'#6d4939':'#c09161',1);rect(c,-w*.36,-h*.34,w*.32,h*.32,'#253b42');rect(c,-w*.39,-h*.35,w*.38,4,'#b78b62');pixelLine(c,[[w*.03,-h*.35],[w*.19,-h]],'#78553c',5);pixelLine(c,[[w*.16,-h*.87],[w*.60,-h*.73]],'#a67f57',3);}
- else if(type==='treasure'){poly(c,[[-w,0],[-w,-h*.68],[-w*.70,-h],[w*.70,-h],[w,-h*.68],[w,0]],'#60433b');rect(c,-w+2,-h*.63,w*2-4,h*.58,'#996745');poly(c,[[-w+2,-h*.68],[-w*.65,-h+2],[w*.65,-h+2],[w-2,-h*.68]],'#c28e55');for(const x of [-w*.70,w*.56])rect(c,x,-h*.83,4,h*.83,'#c4a15e');rect(c,-w,-h*.50,w*2,3,'#4f3934');rect(c,-4,-h*.55,8,8,'#e5bd63');rect(c,-1,-h*.43,2,3,'#463d39');}
- else if(type==='bridge'){const arch=[];for(let i=0;i<=16;i++){const a=Math.PI+i*Math.PI/16;arch.push([Math.cos(a)*w*.61,Math.sin(a)*h*.63]);}poly(c,[[-w,0],[-w,-h*.58],[-w*.54,-h*.83],[0,-h],[w*.54,-h*.83],[w,-h*.58],[w,0],...arch.slice().reverse()],stone);for(let i=0;i<9;i++){const a=Math.PI+(i+.5)*Math.PI/9;pixelLine(c,[[Math.cos(a)*w*.67,Math.sin(a)*h*.69],[Math.cos(a)*w*.88,Math.sin(a)*h*.92]],dark,1);}pixelLine(c,[[-w,-h*.58],[-w*.54,-h*.83],[0,-h],[w*.54,-h*.83],[w,-h*.58]],light,3);}
- else if(type==='boulder'){caveArt(c,w,h);pixelLine(c,[[-w*.8,-h*.28],[-w*.5,-h*.42],[-w*.44,-h*.72]],mid,2);}
- else if(type==='brain'){poly(c,[[-w,0],[-w*.91,-h*.45],[-w*.63,-h*.82],[0,-h],[w*.65,-h*.85],[w*.94,-h*.42],[w,0]],'#836c5f');for(let row=0;row<5;row++){const y=-h*.13-row*h*.16,lim=w*(.91-row*.12);for(let i=0;i<5;i++){const x=-lim+(i+.5)*lim*2/5;pixelLine(c,[[x-4,y],[x-4,y-3],[x+3,y-3],[x+3,y+1]],row%2?'#e4b58b':'#c89470',2);}}}
- else if(type==='crystal'){for(let i=0;i<5;i++){const x=(i-2)*w*.35,ht=h*(.45+.55*Math.cos((i-2)*.55)),a=w*.24,lean=(i-2)*4;poly(c,[[x-a,0],[x-a+lean,-ht*.78],[x+lean,-ht],[x+a+lean,-ht*.78],[x+a,0]],'#426e83');poly(c,[[x-a+1,0],[x-a+lean+1,-ht*.78],[x+lean,-ht],[x+lean,0]],'#8cd4d4');poly(c,[[x+lean,-ht],[x+a+lean,-ht*.78],[x+lean,-ht*.68],[x-a+lean,-ht*.78]],'#d5f1e5');} }
+// Animated plants keep continuous water-flow response. Only a small number of
+// shaded ribbons / leaf shapes are drawn; no per-frame image buffers or caches.
+function plantArt(c,type,w,h,wave){
+ if(type==='grass'){
+  const shades=[['#245c52','#45936a','#9dc58a'],['#326d55','#71aa70','#c0d79b'],['#285c50','#4a9363','#83b87a']];
+  for(let i=0;i<7;i++){const x=(i-3)*2.4,ht=h*(.62+.38*Math.sin((i+1)*.64)),lean=(i-3)*3.1,p=shades[i%3],pts=[],left=[],right=[];for(let j=0;j<=6;j++){const u=j/6,xx=x+lean*u+wave(u,i*.6),y=-ht*u,ww=(2.1+.45*Math.sin(i))*Math.pow(1-u,.75);pts.push([xx,y]);left.push([xx-ww,y]);right.push([xx+ww,y]);}poly(c,[...left,...right.reverse()],p[0]);poly(c,[...pts,...left.slice().reverse()],p[1]);pixelLine(c,pts,p[2],.75);}
+  return;
+ }
+ const red=type==='redplant',base=red?'#aa5a69':'#4b9267',light=red?'#e6a08f':'#9dc58a',mid=red?'#c7747b':'#71ad78',dark=red?'#683e54':'#275c4c';
+ for(let i=0;i<3;i++){const lean=(i-1)*8.8,ht=h*(i===1?1:.82),stem=[];for(let j=0;j<=6;j++){const u=j/6;stem.push([lean*u+wave(u,i),-ht*u]);}pixelLine(c,stem,dark,2);pixelLine(c,stem,mid,1);
+  for(let j=1;j<=5;j++){const u=j/6,x=lean*u+wave(u,i),y=-ht*u,s=(j+i)%2?1:-1,l=(red?9:13)*(1-u*.32),b=(red?3.0:4.2)*(1-u*.27),tx=x+s*l,ty=y-(red?6:8);const tip=[tx,ty],m=[x+s*l*.52,y-(red?3:4)];
+   poly(c,[[x,y],[m[0]-s*b*.35,m[1]-b],[tx-s*l*.20,ty-b*.42],tip,[tx-s*l*.12,ty+b*.7],[m[0],m[1]+b],[x+s*2,y+1]],dark);
+   poly(c,[[x+s*1,y],[m[0]-s*b*.25,m[1]-b*.72],[tx-s*l*.20,ty-b*.30],tip,m,[x+s*2,y]],j%2?mid:light);
+   poly(c,[[x+s*1,y],m,tip,[tx-s*l*.15,ty+b*.52],[m[0],m[1]+b*.72]],base);
+   pixelLine(c,[[x+s*1,y],m,[tx-s*1,ty]],mid,1);
+  }
+ }
 }
-function drawDecor(c,o,time=0,ground=surfaceY(o.x)){const def=decorations[o.type],w=def.width/2,h=def.height; c.save();c.translate(Math.round(o.x),Math.round(ground));c.scale(o.flip*(o.scaleX??o.scale),o.scaleY??o.scale);const wave=(u,k=0)=>{const flow=c===ctx?waterFlow(ground-h*u*(o.scaleY??o.scale)):0;return u*u*(Math.sin(time*(.85+Math.abs(flow)*.12)+o.phase+k-u*2.6)*(5+Math.abs(flow)*.55)+flow*o.flip*1.05);};
-if(o.type==='grass'){for(let i=0;i<7;i++){const x=(i-3)*2.8,ht=h*(.62+.38*Math.sin((i+1)*.64)),lean=(i-3)*3;const points=[];for(let j=0;j<=6;j++){const u=j/6;points.push([x+lean*u+wave(u,i*.6),-ht*u]);}const ww=2.1;poly(c,[...points.map(([x,y],j)=>[x-ww*(1-j/7),y]),...points.map(([x,y],j)=>[x+ww*(1-j/7),y]).reverse()],i%2?'#347c58':'#67a965');}}
-else if(o.type==='leaf'||o.type==='redplant'){const red=o.type==='redplant',base=red?'#a44f5f':'#397d56',light=red?'#e08a82':'#81b879',dark=red?'#743e55':'#265c4c';for(let i=0;i<3;i++){const lean=(i-1)*9,ht=h*(i===1?1:.8);const stem=[];for(let j=0;j<=6;j++){const u=j/6;stem.push([lean*u+wave(u,i),-ht*u]);}poly(c,[...stem.map(([x,y])=>[x-1,y]),...stem.map(([x,y])=>[x+1,y]).reverse()],dark);for(let j=1;j<5;j++){const u=j/5,x=lean*u+wave(u,i),y=-ht*u,side=(j+i)%2?1:-1,l=(red?8:13)*(1-u*.4);poly(c,[[x,y],[x+side*l*.55,y-6],[x+side*l,y-9],[x+side*l*.86,y-2],[x+side*l*.35,y+2]],j%2?light:base);}}}
-else if(o.type==='stone'){poly(c,[[-w,0],[-w*.92,-h*.55],[-w*.52,-h*.88],[w*.15,-h],[w*.78,-h*.70],[w,0]],'#4b646c');poly(c,[[-w*.82,-h*.48],[-w*.49,-h*.8],[w*.10,-h*.91],[w*.57,-h*.65],[w*.18,-h*.29],[-w*.45,-h*.24]],'#9aa9a5');poly(c,[[w*.18,-h*.29],[w*.57,-h*.65],[w*.87,-h*.42],[w*.9,0],[0,0]],'#6f8588');}
-else if(o.type==='wood'||o.type==='gate'||o.type==='cave'||extraDecor.has(o.type)){const sprite=ornamentSprite(o);c.imageSmoothingEnabled=false;c.drawImage(sprite,-sprite.width/2,-def.height-1);}
- else if(o.type==='pipe'){
- // Ceramic tunnel, with two recessed openings and a curved, ribbed outer wall.
- poly(c,[[-w,0],[-w,-h*.78],[-w*.79,-h], [w*.79,-h],[w,-h*.78],[w,0]],'#664a43');
- poly(c,[[-w*.79,-h], [w*.79,-h],[w*.97,-h*.78],[-w*.97,-h*.78]],'#d9a17c');
- poly(c,[[-w*.91,-h*.76],[w*.91,-h*.76],[w*.91,-h*.12],[-w*.91,-h*.12]],'#ab7258');
- rect(c,-w*.72,-h*.64,w*1.44,h*.12,'#c58a68');rect(c,-w*.70,-h*.20,w*1.4,h*.09,'#805448');
- for(const side of [-1,1]){
-  c.save();c.scale(side,1);
-  poly(c,[[w*.55,0],[w*.46,-h*.22],[w*.46,-h*.67],[w*.62,-h*.91],[w*.85,-h*.91],[w,-h*.70],[w,-h*.16],[w*.87,0]],'#e0ad85');
-  poly(c,[[w*.64,-h*.08],[w*.57,-h*.25],[w*.57,-h*.64],[w*.68,-h*.79],[w*.82,-h*.79],[w*.91,-h*.63],[w*.91,-h*.22],[w*.82,-h*.08]],'#26363a');
-  poly(c,[[w*.65,-h*.10],[w*.60,-h*.23],[w*.85,-h*.23],[w*.82,-h*.10]],'#684e43');
-  c.restore();
- }
- }
- else if(o.type==='shell'){
- // A spiral shell lying on the sand, with a shaded opening at the wide end.
- poly(c,[[-w,0],[-w,-h*.22],[-w*.72,-h*.54],[-w*.45,-h*.81],[-w*.05,-h],[w*.34,-h*.90],[w*.66,-h*.62],[w*.84,-h*.37],[w,0]],'#a67b65');
- poly(c,[[-w*.91,-h*.22],[-w*.67,-h*.49],[-w*.39,-h*.76],[-w*.05,-h*.91],[w*.30,-h*.81],[w*.50,-h*.56],[w*.34,-h*.39],[-w*.03,-h*.36],[-w*.48,-h*.22]],'#ead2a4');
- pixelLine(c,[[-w*.70,-h*.20],[-w*.49,-h*.40],[-w*.35,-h*.65],[-w*.04,-h*.79],[w*.23,-h*.69],[w*.31,-h*.51],[w*.16,-h*.43],[-w*.05,-h*.50],[-w*.03,-h*.61]],'#bb9277',3);
- poly(c,[[w*.10,0],[w*.02,-h*.22],[w*.22,-h*.47],[w*.55,-h*.48],[w*.78,-h*.29],[w*.95,0]],'#f5d9b2');
- poly(c,[[w*.23,0],[w*.17,-h*.20],[w*.32,-h*.35],[w*.52,-h*.35],[w*.68,-h*.20],[w*.78,0]],'#3f3a3d');
- rect(c,-w*.76,-h*.10,w*.65,2,'#d1ad87');
- }
- else if(o.type==='coral'){
- for(let i=0;i<7;i++){const x=(i-3)*w*.24,top=-h*(.62+.32*Math.cos(i-3)),lean=(i-3)*w*.16;pixelLine(c,[[x,0],[x+lean*.55,top*.52],[x+lean,top]],'#a54f64',5);pixelLine(c,[[x+lean*.55,top*.52],[x+lean-8,top*.76],[x+lean-10,top*.89]],'#e78c88',3);pixelLine(c,[[x+lean*.7,top*.65],[x+lean+7,top*.82]],'#e8a39c',3);rect(c,x+lean-2,top-2,4,4,'#f6b6a0');}
- poly(c,[[-w*.8,0],[-w*.45,-7],[w*.45,-8],[w*.85,0]],'#8b5361');
- }
- else if(o.type==='anemone'){
- poly(c,[[-w*.72,0],[-w*.51,-h*.20],[-w*.61,-h*.31],[w*.61,-h*.31],[w*.51,-h*.20],[w*.72,0]],'#9a706e');
- for(let i=0;i<11;i++){const u=(i-5)/5,xx=u*w*.61,ht=h*(.52+.36*Math.cos(u*1.4));const xx2=xx+u*w*.28+wave(1,i*.7);pixelLine(c,[[xx,-h*.22],[xx+u*w*.13+wave(.45,i*.7),-ht*.68],[xx2,-ht]],i%2?'#d7a8b4':'#a881b2',4);rect(c,xx2-1,-ht-1,3,3,i%2?'#f6d4bd':'#e8c2e3');}
- }
-c.restore();}
+function anemoneArt(c,w,h,wave){
+ poly(c,[[-w*.77,0],[-w*.65,-h*.13],[-w*.53,-h*.26],[-w*.65,-h*.34],[w*.62,-h*.34],[w*.52,-h*.25],[w*.68,-h*.12],[w*.77,0]],'#77596d');
+ poly(c,[[-w*.65,-h*.12],[-w*.54,-h*.27],[-w*.33,-h*.27],[-w*.24,0],[-w*.60,0]],'#bd918b');rect(c,-w*.41,-h*.22,w*.82,2,'#c79e9b');
+ for(let i=0;i<12;i++){const u=(i-5.5)/5.5,xx=u*w*.61,ht=h*(.53+.36*Math.cos(u*1.4))*(i%2?.88:1),xx2=xx+u*w*.28+wave(1,i*.7),p=[[xx,-h*.25],[xx+u*w*.08+wave(.33,i*.7),-ht*.54],[xx+u*w*.19+wave(.72,i*.7),-ht*.83],[xx2,-ht]];pixelLine(c,p,i%2?'#84678e':'#9b708a',5);pixelLine(c,p,i%2?'#c5a3bc':'#d9a5ad',3);pixelLine(c,p.map(([x,y])=>[x-1,y]),i%2?'#e5c6d9':'#f1c9ba',1);rect(c,xx2-1,-ht-1,3,3,i%2?'#ead1df':'#f6d9bb');}
+}
+function drawDecor(c,o,time=0,ground=surfaceY(o.x)){const def=decorations[o.type],w=def.width/2,h=def.height;c.save();c.translate(Math.round(o.x),Math.round(ground));c.scale(o.flip*(o.scaleX??o.scale),o.scaleY??o.scale);const wave=(u,k=0)=>{const flow=c===ctx?waterFlow(ground-h*u*(o.scaleY??o.scale)):0;return u*u*(Math.sin(time*(.85+Math.abs(flow)*.12)+o.phase+k-u*2.6)*(5+Math.abs(flow)*.55)+flow*o.flip*1.05);};
+ if(def.plant)plantArt(c,o.type,w,h,wave);else if(o.type==='anemone')anemoneArt(c,w,h,wave);else{const sprite=ornamentSprite(o);c.imageSmoothingEnabled=false;c.drawImage(sprite,-sprite.width/2,-def.height-1);}c.restore();
+}
 // Use the previous random scale midpoint as the reference size. Plants grow only vertically;
 // solid decor uses sqrt(area factor) in both dimensions, not the area factor on each axis.
 const DECOR_BASE=.825;
