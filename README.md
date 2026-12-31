@@ -153,3 +153,10 @@ v1.0.2：ドラムの手動演奏に低遅延の音声経路を追加。連打�
 - The manifest records the Git blob-based content revision of each game and its dependencies. A change to HTML or a dependency needs a revision refresh.
 - After updating a game, change its display version/notes in the manifest, run node scripts/check-release.cjs --refresh, and run node scripts/check-release.cjs && node --test tests/*.test.cjs. The checks validate all launcher paths, names, time filters, referenced files and revision hashes.
 - Older cached games without reliable revision metadata are marked for update once. The update process does not clear localStorage or IndexedDB. The contact email subject stays unchanged for the existing report workflow.
+
+## 公開リポジトリのプライバシー確認
+
+- GitHubのメール設定にある「Keep my email addresses private」「Block command line pushes that expose my email」を有効にし、Gitの author/committer に GitHub 発行の noreply アドレスを指定してください。
+- GitHubのSecret Protection / Push protectionを有効にしてください。認証情報、個人メール、実際のお問い合わせ内容、業務資料をコミットしないでください。
+- 変更前: `node scripts/check-privacy.cjs`。コミット後のPush前: `node scripts/check-privacy.cjs --commits <base-sha> <head-sha>`。追加した自動チェックは新規コミットと現行ファイルを検査し、異常時はPagesへのデプロイを停止します。
+- この検査はパターンベースの補助で、既に公開された内容を消したり、すべての機密情報を検出したりするものではありません。GitHubのPush protectionと公開前の目視確認を併用してください。

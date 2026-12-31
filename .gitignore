@@ -1,0 +1,21 @@
+# Local secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+service-account*.json
+secrets.json
+secrets/
+# Local development / test output
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
