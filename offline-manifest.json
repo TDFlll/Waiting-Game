@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31-helper-v109-fit",
+  "version": "2026.12.31-lolo-takuen-v04",
   "generatedAt": "2026-12-31",
   "core": [
     "./",
@@ -9,7 +9,7 @@
     "manifest.webmanifest",
     "icons/icon.svg",
     "icons/maskable.svg",
-    "assets/waiting-game-banner.png"
+    "assets/lolo-takuen-banner.png"
   ],
   "items": [
     {

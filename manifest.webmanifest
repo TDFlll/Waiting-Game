@@ -1,7 +1,7 @@
 {
-  "name": "WAITING GAMES",
-  "short_name": "WAITING",
-  "description": "待ち時間に遊べる小さなゲーム集と卓上ゲーム補助ツール。",
+  "name": "ロロの小さな卓園",
+  "short_name": "ロロの小さな卓園",
+  "description": "待ち時間を、ちょっと面白く。ゲーム・卓上ツール・観察を楽しむ小さな遊び場。",
   "lang": "ja",
   "start_url": "./index.html",
   "scope": "./",

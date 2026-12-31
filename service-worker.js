@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.12.31-helper-v109-fit";
+const SW_VERSION = "2026.12.31-lolo-takuen-v04";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [
@@ -10,7 +10,7 @@ const CORE_URLS = [
   "manifest.webmanifest",
   "icons/icon.svg",
   "icons/maskable.svg",
-  "assets/waiting-game-banner.png"
+  "assets/lolo-takuen-banner.png"
 ];
 
 // Prefer the current bundle while retaining older saved games as a fallback.
