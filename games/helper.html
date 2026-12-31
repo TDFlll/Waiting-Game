@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.08</title>
+<title>Board Game Helper v1.09</title>
 <style>
   :root{
     --bg:#101114;
@@ -1027,16 +1027,22 @@ body{padding-top:40px}
   .helper-workspace[data-layout="horizontal"]{grid-template-areas:"selectA divider selectB" "paneA divider paneB";grid-template-columns:minmax(0,var(--split-a)) 20px minmax(0,var(--split-b));grid-template-rows:auto minmax(0,1fr)}
   .helper-workspace:not([data-layout="off"]) .split-picker{display:flex;min-width:0;align-items:center;padding:5px;background:#22252c}
   #splitPickerA{grid-area:selectA} #splitPickerB{grid-area:selectB}
+  .split-picker{gap:5px;flex-wrap:wrap}
   .split-picker select{background:#15191e;color:#fff;border:1px solid #505963;border-radius:8px;font:700 14px system-ui;width:100%;min-width:0;height:36px;padding:5px}
+  .split-picker .feature-select{flex:1 1 74px;width:0}
+  .split-picker .scale-select{flex:0 0 88px;width:88px;max-width:100%;font-size:12px}
   .helper-workspace:not([data-layout="off"]) .split-divider{display:flex;grid-area:divider;align-items:center;justify-content:center;background:#343844;border:0;touch-action:none;user-select:none;z-index:5;outline-offset:-3px}
   .helper-workspace[data-layout="vertical"] .split-divider{cursor:row-resize}
   .helper-workspace[data-layout="horizontal"] .split-divider{cursor:col-resize}
   .split-divider::before{content:"";background:#aeb4c0;border-radius:8px;width:38px;height:5px;box-shadow:0 0 0 1px #111}
   .helper-workspace[data-layout="horizontal"] .split-divider::before{width:5px;height:38px}
-  .helper-workspace:not([data-layout="off"]) .page.active{display:block;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px;container-type:inline-size}
+  .helper-workspace:not([data-layout="off"]) .page.active{display:block;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px}
   .helper-workspace:not([data-layout="off"]) .page[data-pane="a"]{grid-area:paneA}
   .helper-workspace:not([data-layout="off"]) .page[data-pane="b"]{grid-area:paneB}
-  .helper-workspace:not([data-layout="off"]) .page>.card{margin-bottom:7px}
+  .helper-workspace:not([data-layout="off"]) .pane-content{container-type:inline-size;min-width:0}
+  .helper-workspace:not([data-layout="off"]) .pane-content>.card{margin-bottom:7px}
+  .helper-workspace:not([data-layout="off"]) .sand-page .pane-content>.card{margin-bottom:0}
+  .helper-workspace:not([data-layout="off"]) .sand-page .card,.helper-workspace:not([data-layout="off"]) .sand-page .sand-content{padding:3px}
   html.helper-split{overflow:hidden!important}
   .helper-split body{padding-top:0}.helper-split .app{max-width:none;width:100%;padding-top:calc(46px + env(safe-area-inset-top));padding-bottom:0}.helper-split .title{font-size:17px}
   .helper-split .topbar{margin-bottom:8px}
@@ -1078,6 +1084,7 @@ body{padding-top:40px}
   .art-observation .app,.art-observation .helper-workspace{position:fixed;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;display:block!important;overflow:hidden!important}
   .art-observation .helper-workspace .page{display:none!important}
   .art-observation .helper-workspace #sand-art{display:block!important;position:fixed;inset:0;padding:0!important;overflow:hidden!important;container-type:normal!important}
+  .art-observation #sand-art .pane-content{zoom:1!important;width:100%;height:100%;container-type:normal!important}
   .art-observation #sand-art .card,.art-observation #sand-art .sand-content{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0}
   .art-observation #sand-art .sand-nav{display:none}
   .art-observation #sand-art .sand-frame{width:100%;height:100%!important;border-radius:0}
@@ -1097,7 +1104,7 @@ body{padding-top:40px}
   <div class="topbar">
     <div>
       <div class="title">Board Game Helper</div>
-      <div class="version">v1.08</div>
+      <div class="version">v1.09</div>
     </div>
     <div class="saver-tools">
     <label class="saver-setting" for="saverEnabled">
@@ -1127,10 +1134,10 @@ body{padding-top:40px}
   </div>
 
   <div id="helperWorkspace" class="helper-workspace" data-layout="off">
-    <div id="splitPickerA" class="split-picker"><select id="paneSelectA" aria-label="分割画面1の機能"></select></div>
-    <div id="splitPickerB" class="split-picker"><select id="paneSelectB" aria-label="分割画面2の機能"></select></div>
+    <div id="splitPickerA" class="split-picker"><select class="feature-select" id="paneSelectA" aria-label="分割画面1の機能"></select><select class="scale-select" id="paneScaleA" aria-label="分割画面1の表示倍率" title="表示倍率"></select></div>
+    <div id="splitPickerB" class="split-picker"><select class="feature-select" id="paneSelectB" aria-label="分割画面2の機能"></select><select class="scale-select" id="paneScaleB" aria-label="分割画面2の表示倍率" title="表示倍率"></select></div>
     <div id="splitDivider" class="split-divider" role="separator" tabindex="0" aria-label="分割比率（ダブルタップで均等）" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" aria-orientation="horizontal"></div>
-  <section id="dice" class="page active">
+  <section id="dice" class="page active"><div class="pane-content">
     <div class="card">
       <div class="section-title">
         <h2>ダイス追加</h2>
@@ -1276,9 +1283,9 @@ body{padding-top:40px}
         <div id="diceHistoryList" class="dice-history-list"></div>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="score" class="page">
+  <section id="score" class="page"><div class="pane-content">
     <div class="card">
       <div class="section-title">
         <h2>スコア設定</h2>
@@ -1319,10 +1326,10 @@ body{padding-top:40px}
       </div>
       <div id="scoreTableWrap" class="score-wrap"></div>
     </div>
-  </section>
+  </div></section>
 
 
-  <section id="timer" class="page">
+  <section id="timer" class="page"><div class="pane-content">
     <div class="card">
       <div class="section-title">
         <h2>進行タイマー</h2>
@@ -1353,9 +1360,9 @@ body{padding-top:40px}
       <div id="timerList" class="timer-list"></div>
       <button class="btn add-wide" id="addTimerSegment">＋ 時間を追加</button>
     </div>
-  </section>
+  </div></section>
 
-  <section id="count" class="page">
+  <section id="count" class="page"><div class="pane-content">
     <div class="card">
       <div class="section-title">
         <h2>カウント管理</h2>
@@ -1365,20 +1372,20 @@ body{padding-top:40px}
       <div class="counter-actions"><button class="btn primary" id="addCounter">＋ 新規追加</button><button class="btn danger" id="cancelCounterCopy" hidden>取り消し</button><button class="btn counter-copy-button" id="copyCounters" aria-pressed="false">選択をコピー</button></div>
       <p class="counter-copy-message" id="counterCopyMessage" role="status" hidden></p>
     </div>
-  </section>
+  </div></section>
 
-  <section id="sand-clock" class="page sand-page">
+  <section id="sand-clock" class="page sand-page"><div class="pane-content">
     <div class="card">
       <div class="sand-nav"><button type="button" class="btn primary" data-sand-page="sand-clock">⌛ 砂時計</button><button type="button" class="btn" data-sand-page="sand-art">砂絵</button></div>
       <div class="sand-content"><iframe id="sandClockFrame" class="sand-frame" data-src="sand-monument.html" title="砂時計"></iframe></div>
     </div>
-  </section>
-  <section id="sand-art" class="page sand-page">
+  </div></section>
+  <section id="sand-art" class="page sand-page"><div class="pane-content">
     <div class="card">
       <div class="sand-nav"><button type="button" class="btn" data-sand-page="sand-clock">⌛ 砂時計</button><button type="button" class="btn primary" data-sand-page="sand-art">砂絵</button></div>
       <div class="sand-content"><iframe id="sandArtFrame" class="sand-frame" data-src="sand-art.html" title="砂絵"></iframe></div>
     </div>
-  </section>
+  </div></section>
   </div>
   <div id="confirmOverlay" class="confirm-overlay" aria-hidden="true">
     <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
@@ -3184,8 +3191,11 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
   const FEATURES=[["dice","🎲 DICE"],["score","📊 SCORE"],["timer","⏱ TIMER"],["count","❤️ COUNT"],["sand-clock","⌛ 砂時計"],["sand-art","砂絵"]];
   const featureIds=FEATURES.map(x=>x[0]),workspace=$("#helperWorkspace"),divider=$("#splitDivider");
   const selects=[$("#paneSelectA"),$("#paneSelectB")],frames=[["sand-clock",$("#sandClockFrame")],["sand-art",$("#sandArtFrame")]];
+  const scaleSelects=[$("#paneScaleA"),$("#paneScaleB")];
+  const SCALE_TARGET={dice:[350,360],score:[660,420],timer:[320,280],count:[360,300],"sand-clock":[320,360],"sand-art":[320,300]};
+  const validScale=v=>v==="auto"||/^(?:[4-9]0|1[0-5]0)$/.test(String(v));
   const clampRatio=n=>Number.isFinite(Number(n))?Math.max(20,Math.min(80,Number(n))):50;
-  let layout={mode:"off",a:"dice",b:"count",sand:"sand-clock",vertical:50,horizontal:50},artObservation=false;
+  let layout={mode:"off",a:"dice",b:"count",sand:"sand-clock",vertical:50,horizontal:50,scales:{}},artObservation=false;
   try{
     const p=JSON.parse(localStorage.getItem(LAYOUT_KEY)||"null");
     if(p){
@@ -3195,6 +3205,7 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
       else layout.b=featureIds.find(x=>x!==layout.a);
       if(["sand-clock","sand-art"].includes(p.sand))layout.sand=p.sand;
       layout.vertical=clampRatio(p.vertical);layout.horizontal=clampRatio(p.horizontal);
+      for(const id of featureIds)if(validScale(p.scales?.[id]))layout.scales[id]=String(p.scales[id]);
     }
   }catch(e){}
   function persistLayout(){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(layout))}catch(e){}}
@@ -3208,18 +3219,58 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
       frameMessage(frame,{type:"wg-sand-visible",visible:active});
     }
   }
+  const frameFits=new Map();
+  function sendFrameFit(id,frame,height,force=false){
+    if(!force&&frameFits.has(id)&&frameFits.get(id)===height)return;
+    frameFits.set(id,height);
+    frameMessage(frame,{type:"wg-sand-fit",height});
+  }
+  let scaleRaf=0;
+  function queuePaneScale(){
+    if(!scaleRaf)scaleRaf=requestAnimationFrame(()=>{scaleRaf=0;applyPaneScales()});
+  }
+  function autoScale(id,w,h){
+    const [tw,th]=SCALE_TARGET[id];
+    return Math.max(0.4,Math.min(1,Math.floor(Math.min((w-10)/tw,(h-10)/th)*20)/20));
+  }
+  function applyPaneScales(force=false){
+    if(artObservation)return;
+    const visible=visibleFeatures(),split=layout.mode!=="off";
+    for(const page of $$("#helperWorkspace > .page")){
+      const id=page.id,i=visible.indexOf(id),wrap=page.firstElementChild;
+      const saved=layout.scales[id]||"auto";
+      const active=split&&i>=0;
+      const scale=active?(saved==="auto"?autoScale(id,page.clientWidth,page.clientHeight):Number(saved)/100):1;
+      const zoom=scale===1?"":String(scale);
+      if(wrap.style.zoom!==zoom)wrap.style.zoom=zoom;
+      if(active){
+        const select=scaleSelects[i];
+        select.value=saved;
+        select.options[0].textContent=saved==="auto"?"自動 "+Math.round(scale*100)+"%":"自動";
+        select.title="表示倍率："+Math.round(scale*100)+"%";
+      }
+      const entry=frames.find(([key])=>key===id);
+      if(entry){
+        // Leave space for the pane and card padding; the child sizes its drawing around its controls.
+        const height=active&&saved==="auto"?Math.max(80,Math.floor((page.clientHeight-10)/scale-16)):null;
+        sendFrameFit(id,entry[1],height,force);
+      }
+    }
+  }
   function sizeWorkspace(){
-    if(layout.mode==="off"){workspace.style.removeProperty("height");return}
+    if(layout.mode==="off"){workspace.style.removeProperty("height");queuePaneScale();return}
     const zoom=Number(document.documentElement.style.zoom)||1;
     const bottom=window.visualViewport?window.visualViewport.height+window.visualViewport.offsetTop:window.innerHeight;
     const top=workspace.getBoundingClientRect().top;
     workspace.style.height=Math.max(120,Math.floor((bottom-top)/zoom-8))+"px";
+    queuePaneScale();
   }
   function applyRatio(){
     const n=layout[layout.mode]||50;
     workspace.style.setProperty("--split-a",n+"fr");workspace.style.setProperty("--split-b",(100-n)+"fr");
     divider.setAttribute("aria-valuenow",String(Math.round(n)));
     divider.setAttribute("aria-orientation",layout.mode==="horizontal"?"vertical":"horizontal");
+    queuePaneScale();
   }
   function applyLayout(){
     const visible=visibleFeatures();
@@ -3238,7 +3289,7 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
     selects[0].value=layout.a;selects[1].value=layout.b;
     if(layout.mode!=="off"){window.scrollTo(0,0);applyRatio();sizeWorkspace()}
     else workspace.style.removeProperty("height");
-    syncSandFrames();resetSaverIdle();persistLayout();
+    syncSandFrames();queuePaneScale();resetSaverIdle();persistLayout();
   }
   function chooseFeature(slot,id){
     if(!featureIds.includes(id))return;
@@ -3252,6 +3303,14 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
     const select=selects[i];
     for(const [id,label] of FEATURES){const opt=document.createElement("option");opt.value=id;opt.textContent=label;select.append(opt)}
     select.addEventListener("change",()=>chooseFeature(i===0?"a":"b",select.value));
+    const scaleSelect=scaleSelects[i];
+    for(const value of ["auto",...Array.from({length:12},(_,j)=>String(40+j*10))]){
+      const opt=document.createElement("option");opt.value=value;opt.textContent=value==="auto"?"自動":value+"%";scaleSelect.append(opt);
+    }
+    scaleSelect.addEventListener("change",()=>{
+      const id=layout[i===0?"a":"b"];
+      if(validScale(scaleSelect.value)){layout.scales[id]=scaleSelect.value;applyPaneScales();persistLayout()}
+    });
   }
   for(const btn of $$("[data-layout-mode]"))btn.addEventListener("click",()=>{
     layout.mode=btn.dataset.layoutMode;
@@ -3294,13 +3353,13 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
       e.preventDefault();layout[layout.mode]=e.key==="Home"?20:e.key==="End"?80:e.key==="Enter"?50:clampRatio(layout[layout.mode]+(e.key===plus?5:-5));applyRatio();persistLayout();
     }
   });
-  for(const [,frame] of frames)frame.addEventListener("load",syncSandFrames);
+  for(const [,frame] of frames)frame.addEventListener("load",()=>{syncSandFrames();applyPaneScales(true)});
   window.addEventListener("message",e=>{
     if(e.origin!==location.origin)return;
     const entry=frames.find(([,frame])=>frame.contentWindow===e.source);
     if(!entry||!e.data||typeof e.data!=="object")return;
     const [id,frame]=entry,m=e.data;
-    if(m.type==="wg-sand-ready"){syncSandFrames();return}
+    if(m.type==="wg-sand-ready"){syncSandFrames();applyPaneScales(true);return}
     if(m.type==="wg-sand-height"&&Number.isFinite(m.height)&&m.height>0&&m.height<5000)frame.style.height=Math.ceil(m.height)+"px";
     if(m.type==="wg-sand-activity"&&visibleFeatures().includes(id))noteSaverActivity();
     if(m.type==="wg-sand-reset"&&id==="sand-clock"&&visibleFeatures().includes(id)){noteSaverActivity();showConfirm("リセット","砂を上部に戻しますか？",()=>frameMessage(frame,{type:"wg-sand-reset-confirm"}));}

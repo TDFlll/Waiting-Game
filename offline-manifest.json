@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31-helper-v108-split",
+  "version": "2026.12.31-helper-v109-scale",
   "generatedAt": "2026-12-31",
   "core": [
     "./",
@@ -86,7 +86,7 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.08 / SAND統合・可変分割2026-12-31",
+      "version": "v1.09 / 分割画面の個別倍率・自動調整 2026-12-31",
       "url": "games/helper.html",
       "files": [
         "games/helper.html",

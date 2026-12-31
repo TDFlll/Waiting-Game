@@ -16,11 +16,28 @@ function embeddedBridge(onVisible){
   if(window.parent===window)return;
   document.body.classList.add('embedded');
   const post=(data)=>window.parent.postMessage(data,location.origin==="null"?"*":location.origin);
-  let lastActivity=0,lastHeight=0;
-  const report=()=>{if(document.body.classList.contains('observing'))return;const main=document.querySelector('main');const height=Math.ceil(main.getBoundingClientRect().height)+2;if(height>0&&height!==lastHeight){lastHeight=height;post({type:'wg-sand-height',height})}};
+  let lastActivity=0,lastHeight=0,fitHeight=null;
+  const main=document.querySelector('main'),visual=document.getElementById('sand');
+  const report=()=>{
+    if(document.body.classList.contains('observing'))return;
+    // Keep the full drawing visible, subtracting the real space occupied by controls/settings.
+    const overhead=main.offsetHeight-visual.offsetHeight;
+    const maxWidth=fitHeight===null?420:Math.max(48,Math.min(420,Math.floor((fitHeight-overhead-5)*(180/260))));
+    const width='min(100%, '+maxWidth+'px)';
+    if(visual.style.width!==width)visual.style.width=width;
+    const height=Math.ceil(main.getBoundingClientRect().height)+2;
+    if(height>0&&height!==lastHeight){lastHeight=height;post({type:'wg-sand-height',height})}
+  };
   const activity=()=>{const now=Date.now();if(now-lastActivity>=200){lastActivity=now;post({type:'wg-sand-activity'})}};
   for(const type of ['pointerdown','pointerup','pointermove','touchstart','keydown','click','input','wheel','scroll'])document.addEventListener(type,activity,{capture:true,passive:true});
-  window.addEventListener('message',e=>{if(e.source===window.parent&&e.origin===location.origin&&e.data?.type==='wg-sand-visible'){onVisible(e.data.visible===true);requestAnimationFrame(report)}});
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent||e.origin!==location.origin)return;
+    if(e.data?.type==='wg-sand-visible'){onVisible(e.data.visible===true);requestAnimationFrame(report)}
+    if(e.data?.type==='wg-sand-fit'){
+      const h=e.data.height;fitHeight=Number.isFinite(h)&&h>=80&&h<5000?h:null;
+      requestAnimationFrame(report);
+    }
+  });
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(report).observe(document.querySelector('main'));
   window.addEventListener('resize',report);requestAnimationFrame(report);
   post({type:'wg-sand-ready'});
