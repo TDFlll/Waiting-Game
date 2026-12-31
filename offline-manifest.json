@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.31-helper-v109-scale",
+  "version": "2026.12.31-helper-v109-fit",
   "generatedAt": "2026-12-31",
   "core": [
     "./",
@@ -91,7 +91,9 @@
       "files": [
         "games/helper.html",
         "games/sand-monument.html",
-        "games/sand-art.html"
+        "games/sand-art.html",
+        "games/sand-monument.html?v=109",
+        "games/sand-art.html?v=109"
       ]
     },
     {

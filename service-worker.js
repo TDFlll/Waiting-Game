@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.12.31-helper-v109-scale";
+const SW_VERSION = "2026.12.31-helper-v109-fit";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [
