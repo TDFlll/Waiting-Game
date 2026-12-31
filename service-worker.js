@@ -1,4 +1,4 @@
-const SW_VERSION = "2026.12.31-lolo-takuen-v04-banner2";
+const SW_VERSION = "2026.12.31-lolo-takuen-v05";
 const ACTIVE_CACHE = `waiting-game-assets-${SW_VERSION}`;
 const TEMP_CACHE = `waiting-game-temp-${SW_VERSION}`;
 const CORE_URLS = [
