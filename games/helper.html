@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#171717" />
-<title>Board Game Helper v1.07</title>
+<title>Board Game Helper v1.08</title>
 <style>
   :root{
     --bg:#101114;
@@ -1015,6 +1015,72 @@ body{padding-top:40px}
   .sand-tools-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;margin-top:12px}
   .sand-tool{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
   .sand-tool h3{margin:0 0 8px;font-size:16px}
+
+  .split-choice{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px}
+  .split-choice span{font-size:11px;color:var(--muted)}
+  .split-choice button{border:1px solid #505963;background:#252c35;color:var(--muted);border-radius:7px;font-size:11px;padding:6px 8px;min-height:30px;font-weight:700}
+  .split-choice button[aria-pressed="true"]{background:var(--accent);color:#082434;border-color:#b6eaff}
+  .split-picker,.split-divider{display:none}
+  .helper-workspace{min-width:0}
+  .helper-workspace[data-layout]:not([data-layout="off"]){display:grid;gap:0;min-height:0;overflow:hidden;border:1px solid #343844;border-radius:14px;background:#111419}
+  .helper-workspace[data-layout="vertical"]{grid-template-areas:"selectA" "paneA" "divider" "selectB" "paneB";grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,var(--split-a)) 20px auto minmax(0,var(--split-b))}
+  .helper-workspace[data-layout="horizontal"]{grid-template-areas:"selectA divider selectB" "paneA divider paneB";grid-template-columns:minmax(0,var(--split-a)) 20px minmax(0,var(--split-b));grid-template-rows:auto minmax(0,1fr)}
+  .helper-workspace:not([data-layout="off"]) .split-picker{display:flex;min-width:0;align-items:center;padding:5px;background:#22252c}
+  #splitPickerA{grid-area:selectA} #splitPickerB{grid-area:selectB}
+  .split-picker select{background:#15191e;color:#fff;border:1px solid #505963;border-radius:8px;font:700 14px system-ui;width:100%;min-width:0;height:36px;padding:5px}
+  .helper-workspace:not([data-layout="off"]) .split-divider{display:flex;grid-area:divider;align-items:center;justify-content:center;background:#343844;border:0;touch-action:none;user-select:none;z-index:5;outline-offset:-3px}
+  .helper-workspace[data-layout="vertical"] .split-divider{cursor:row-resize}
+  .helper-workspace[data-layout="horizontal"] .split-divider{cursor:col-resize}
+  .split-divider::before{content:"";background:#aeb4c0;border-radius:8px;width:38px;height:5px;box-shadow:0 0 0 1px #111}
+  .helper-workspace[data-layout="horizontal"] .split-divider::before{width:5px;height:38px}
+  .helper-workspace:not([data-layout="off"]) .page.active{display:block;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px;container-type:inline-size}
+  .helper-workspace:not([data-layout="off"]) .page[data-pane="a"]{grid-area:paneA}
+  .helper-workspace:not([data-layout="off"]) .page[data-pane="b"]{grid-area:paneB}
+  .helper-workspace:not([data-layout="off"]) .page>.card{margin-bottom:7px}
+  html.helper-split{overflow:hidden!important}
+  .helper-split body{padding-top:0}.helper-split .app{max-width:none;width:100%;padding-top:calc(46px + env(safe-area-inset-top));padding-bottom:0}.helper-split .title{font-size:17px}
+  .helper-split .topbar{margin-bottom:8px}
+  .helper-split .tabs,.helper-split .footer-note{display:none}
+  .sand-nav{display:flex;gap:6px;margin:0 0 8px}
+  .sand-nav button{flex:1;min-width:0;font-size:13px;padding:8px}
+  .sand-content{padding:8px}
+  .sand-frame{display:block;box-sizing:border-box;width:100%;height:440px;border:0;border-radius:9px;background:#111419}
+  .sand-page .card{padding:8px}
+  .helper-workspace:not([data-layout="off"]) .sand-nav{display:none}
+  /* Container-based compact mode, rather than viewport width, for narrow split panes. */
+  @container (max-width:560px){
+    .counter-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px}
+    .counter-name{grid-column:1 / 5;grid-row:1}.counter-calculator{grid-column:5;grid-row:1}
+    .counter-step:not(.plus){grid-column:1;grid-row:2}.counter-value{grid-column:2 / 4;grid-row:2;min-width:0}.counter-step.plus{grid-column:4;grid-row:2}.counter-delete{grid-column:5;grid-row:2}
+    .counter-step,.counter-delete,.counter-calculator{width:100%;min-width:0}.status-wrap{grid-template-columns:repeat(5,minmax(0,1fr))}.status-btn{min-width:0}
+    .timer-row{grid-template-columns:minmax(70px,1fr) 48px 12px 48px 32px;gap:4px}
+    .timer-toolbar{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+    .timer-time{font-size:clamp(26px,18cqw,66px)}
+  }
+  @container (max-width:280px){
+    .card{padding:7px;border-radius:10px}.section-title{flex-wrap:wrap;gap:3px}
+    .dice-add{flex-wrap:wrap;padding:6px;gap:4px}.dice-add-grid{grid-template-columns:minmax(0,1fr)}
+    .dice-add .plus,.dice-add .minus{width:34px;height:34px}
+    .dice-list{grid-template-columns:minmax(0,1fr)}
+    .timer-row{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 30px}
+    .timer-row .timer-name{grid-column:1 / -1}
+    .timer-settings{grid-template-columns:minmax(0,1fr)!important}
+    .timer-toolbar{grid-template-columns:minmax(0,1fr)}
+    .counter-actions{grid-template-columns:minmax(0,1fr)}
+    .counter-step,.counter-delete,.counter-calculator{min-height:36px;font-size:15px}
+    .counter-value{font-size:16px;padding:2px}.status-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .status-btn .status-icon{font-size:16px}.btn{padding:7px 5px}
+  }
+  /* Art observation fills the helper viewport without reparenting its iframe. */
+  html.art-observation{overflow:hidden!important}
+  .art-observation body{padding:0!important;overflow:hidden;background:#101317}
+  .art-observation .wg-home,.art-observation #wgTextRulesButton,.art-observation #wgGameOptionsButton,.art-observation .topbar,.art-observation .tabs,.art-observation .footer-note,.art-observation .split-picker,.art-observation .split-divider{display:none!important}
+  .art-observation .app,.art-observation .helper-workspace{position:fixed;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;display:block!important;overflow:hidden!important}
+  .art-observation .helper-workspace .page{display:none!important}
+  .art-observation .helper-workspace #sand-art{display:block!important;position:fixed;inset:0;padding:0!important;overflow:hidden!important;container-type:normal!important}
+  .art-observation #sand-art .card,.art-observation #sand-art .sand-content{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0}
+  .art-observation #sand-art .sand-nav{display:none}
+  .art-observation #sand-art .sand-frame{width:100%;height:100%!important;border-radius:0}
 </style>
 <style data-wg-rule-style>
 /* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
@@ -1031,7 +1097,7 @@ body{padding-top:40px}
   <div class="topbar">
     <div>
       <div class="title">Board Game Helper</div>
-      <div class="version">v1.07</div>
+      <div class="version">v1.08</div>
     </div>
     <div class="saver-tools">
     <label class="saver-setting" for="saverEnabled">
@@ -1039,6 +1105,9 @@ body{padding-top:40px}
       <input type="checkbox" id="saverEnabled" role="switch">
       <span id="saverStatus" class="saver-status">OFF</span>
     </label>
+    <div class="split-choice" role="group" aria-label="画面分割">
+      <span>分割</span><button type="button" data-layout-mode="off" aria-pressed="true">OFF</button><button type="button" data-layout-mode="vertical" aria-pressed="false">縦</button><button type="button" data-layout-mode="horizontal" aria-pressed="false">横</button>
+    </div>
     <details id="saverOptions">
       <summary>砂絵設定</summary>
       <div class="saver-options-panel">
@@ -1057,6 +1126,10 @@ body{padding-top:40px}
     <button class="tab" data-tab="sand">⌛ SAND</button>
   </div>
 
+  <div id="helperWorkspace" class="helper-workspace" data-layout="off">
+    <div id="splitPickerA" class="split-picker"><select id="paneSelectA" aria-label="分割画面1の機能"></select></div>
+    <div id="splitPickerB" class="split-picker"><select id="paneSelectB" aria-label="分割画面2の機能"></select></div>
+    <div id="splitDivider" class="split-divider" role="separator" tabindex="0" aria-label="分割比率（ダブルタップで均等）" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" aria-orientation="horizontal"></div>
   <section id="dice" class="page active">
     <div class="card">
       <div class="section-title">
@@ -1294,16 +1367,19 @@ body{padding-top:40px}
     </div>
   </section>
 
-  <section id="sand" class="page">
+  <section id="sand-clock" class="page sand-page">
     <div class="card">
-      <div class="section-title"><h2>サンドモニュメント</h2></div>
-      <div class="sand-tools-grid">
-        <div class="sand-tool"><h3>⌛ 砂時計</h3><div class="hint">時間を指定して、砂が落ちる様子を楽しみます。</div><a class="btn primary" href="sand-monument.html" target="_blank" rel="noopener">砂時計を開く</a></div>
-        <div class="sand-tool"><h3>砂絵 / SAND ART</h3><div class="hint">色の層がゆっくり変化する観察画面です。</div><a class="btn primary" href="sand-art.html" target="_blank" rel="noopener">砂絵を開く</a></div>
-      </div>
-      <p class="hint">別タブで開くため、ヘルパーの入力内容はそのまま残ります。</p>
+      <div class="sand-nav"><button type="button" class="btn primary" data-sand-page="sand-clock">⌛ 砂時計</button><button type="button" class="btn" data-sand-page="sand-art">砂絵</button></div>
+      <div class="sand-content"><iframe id="sandClockFrame" class="sand-frame" data-src="sand-monument.html" title="砂時計"></iframe></div>
     </div>
   </section>
+  <section id="sand-art" class="page sand-page">
+    <div class="card">
+      <div class="sand-nav"><button type="button" class="btn" data-sand-page="sand-clock">⌛ 砂時計</button><button type="button" class="btn primary" data-sand-page="sand-art">砂絵</button></div>
+      <div class="sand-content"><iframe id="sandArtFrame" class="sand-frame" data-src="sand-art.html" title="砂絵"></iframe></div>
+    </div>
+  </section>
+  </div>
   <div id="confirmOverlay" class="confirm-overlay" aria-hidden="true">
     <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
       <div id="confirmTitle" class="confirm-title">確認</div>
@@ -2999,7 +3075,7 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
   function saverAllowed() {
     // Only the TIMER screen is excluded, even if its timer is paused.
     return state.saverEnabled && !document.hidden &&
-      !$("#timer").classList.contains("active") && !saverActive;
+      !$("#timer").classList.contains("active") && !artObservation && !saverActive;
   }
   function cancelSaverTimeout() {
     if (saverTimeout !== null) clearTimeout(saverTimeout);
@@ -3039,6 +3115,7 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
     saverApp.inert = true;
     saverOverlay.focus({preventScroll:true});
     saverEngine.start();
+    syncSandFrames();
   }
   function hideSaver() {
     if (!saverActive) return;
@@ -3055,6 +3132,7 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
     }
     if (savedScroll) window.scrollTo(savedScroll[0], savedScroll[1]);
     savedFocus = savedScroll = null;
+    syncSandFrames();
     resetSaverIdle();
   }
   function updateSaverSwitch() {
@@ -3097,18 +3175,144 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
     if (document.hidden) cancelSaverTimeout();
     else resetSaverIdle();
     if (saverEngine && saverActive) saverEngine.visibility();
+    syncSandFrames();
   });
 
-  $$(".tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (btn.dataset.tab !== "dice" && dice3DRun) finishDice3DBatch(dice3DRun);
-      if (btn.dataset.tab !== "count" && counterCopySelecting) cancelCounterCopy(false);
-      $$(".tab").forEach(b => b.classList.toggle("active", b === btn));
-      $$(".page").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
-      $("#saverOptions").open = false;
-      resetSaverIdle();
-    });
+
+  // Keep a single live DOM instance of each function, even when changing panes.
+  const LAYOUT_KEY="boardGameHelper_layout_v108";
+  const FEATURES=[["dice","🎲 DICE"],["score","📊 SCORE"],["timer","⏱ TIMER"],["count","❤️ COUNT"],["sand-clock","⌛ 砂時計"],["sand-art","砂絵"]];
+  const featureIds=FEATURES.map(x=>x[0]),workspace=$("#helperWorkspace"),divider=$("#splitDivider");
+  const selects=[$("#paneSelectA"),$("#paneSelectB")],frames=[["sand-clock",$("#sandClockFrame")],["sand-art",$("#sandArtFrame")]];
+  const clampRatio=n=>Number.isFinite(Number(n))?Math.max(20,Math.min(80,Number(n))):50;
+  let layout={mode:"off",a:"dice",b:"count",sand:"sand-clock",vertical:50,horizontal:50},artObservation=false;
+  try{
+    const p=JSON.parse(localStorage.getItem(LAYOUT_KEY)||"null");
+    if(p){
+      if(["off","vertical","horizontal"].includes(p.mode))layout.mode=p.mode;
+      if(featureIds.includes(p.a))layout.a=p.a;
+      if(featureIds.includes(p.b)&&p.b!==layout.a)layout.b=p.b;
+      else layout.b=featureIds.find(x=>x!==layout.a);
+      if(["sand-clock","sand-art"].includes(p.sand))layout.sand=p.sand;
+      layout.vertical=clampRatio(p.vertical);layout.horizontal=clampRatio(p.horizontal);
+    }
+  }catch(e){}
+  function persistLayout(){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(layout))}catch(e){}}
+  function visibleFeatures(){return layout.mode==="off"?[layout.a]:[layout.a,layout.b]}
+  function frameMessage(frame,message){if(frame.hasAttribute("src"))frame.contentWindow?.postMessage(message,location.origin==="null"?"*":location.origin)}
+  function syncSandFrames(){
+    const visible=visibleFeatures();
+    for(const [id,frame] of frames){
+      const active=visible.includes(id)&&!document.hidden&&!saverActive;
+      if(active&&!frame.hasAttribute("src"))frame.src=frame.dataset.src;
+      frameMessage(frame,{type:"wg-sand-visible",visible:active});
+    }
+  }
+  function sizeWorkspace(){
+    if(layout.mode==="off"){workspace.style.removeProperty("height");return}
+    const zoom=Number(document.documentElement.style.zoom)||1;
+    const bottom=window.visualViewport?window.visualViewport.height+window.visualViewport.offsetTop:window.innerHeight;
+    const top=workspace.getBoundingClientRect().top;
+    workspace.style.height=Math.max(120,Math.floor((bottom-top)/zoom-8))+"px";
+  }
+  function applyRatio(){
+    const n=layout[layout.mode]||50;
+    workspace.style.setProperty("--split-a",n+"fr");workspace.style.setProperty("--split-b",(100-n)+"fr");
+    divider.setAttribute("aria-valuenow",String(Math.round(n)));
+    divider.setAttribute("aria-orientation",layout.mode==="horizontal"?"vertical":"horizontal");
+  }
+  function applyLayout(){
+    const visible=visibleFeatures();
+    // Preserve the existing interruption-safe behavior only when the tool is actually hidden.
+    if(!visible.includes("dice")&&dice3DRun)finishDice3DBatch(dice3DRun);
+    if(!visible.includes("count")&&counterCopySelecting)cancelCounterCopy(false);
+    document.documentElement.classList.toggle("helper-split",layout.mode!=="off");
+    workspace.dataset.layout=layout.mode;
+    for(const page of $$("#helperWorkspace > .page")){
+      const i=visible.indexOf(page.id);
+      page.classList.toggle("active",i>=0);
+      if(i>=0)page.dataset.pane=i===0?"a":"b";else delete page.dataset.pane;
+    }
+    for(const tab of $$(".tab"))tab.classList.toggle("active",tab.dataset.tab===(layout.a.startsWith("sand-")?"sand":layout.a));
+    for(const btn of $$("[data-layout-mode]"))btn.setAttribute("aria-pressed",String(btn.dataset.layoutMode===layout.mode));
+    selects[0].value=layout.a;selects[1].value=layout.b;
+    if(layout.mode!=="off"){window.scrollTo(0,0);applyRatio();sizeWorkspace()}
+    else workspace.style.removeProperty("height");
+    syncSandFrames();resetSaverIdle();persistLayout();
+  }
+  function chooseFeature(slot,id){
+    if(!featureIds.includes(id))return;
+    const other=slot==="a"?"b":"a";
+    if(layout[other]===id)layout[other]=layout[slot]; // never duplicate a live function
+    layout[slot]=id;
+    if(id.startsWith("sand-"))layout.sand=id;
+    applyLayout();
+  }
+  for(let i=0;i<selects.length;i++){
+    const select=selects[i];
+    for(const [id,label] of FEATURES){const opt=document.createElement("option");opt.value=id;opt.textContent=label;select.append(opt)}
+    select.addEventListener("change",()=>chooseFeature(i===0?"a":"b",select.value));
+  }
+  for(const btn of $$("[data-layout-mode]"))btn.addEventListener("click",()=>{
+    layout.mode=btn.dataset.layoutMode;
+    $("#saverOptions").open=false;applyLayout();
   });
+  for(const btn of $$(".tab"))btn.addEventListener("click",()=>{
+    $("#saverOptions").open=false;chooseFeature("a",btn.dataset.tab==="sand"?layout.sand:btn.dataset.tab);
+  });
+  for(const btn of $$("[data-sand-page]"))btn.addEventListener("click",()=>chooseFeature("a",btn.dataset.sandPage));
+  let dragPointer=null,dragStart=null,lastTap=0;
+  function updateDrag(e){
+    const rect=workspace.getBoundingClientRect(),horizontal=layout.mode==="horizontal";
+    const axis=horizontal?e.clientX:e.clientY,start=horizontal?dragStart.x:dragStart.y;
+    const span=horizontal?rect.width-divider.getBoundingClientRect().width:rect.height-divider.getBoundingClientRect().height-$("#splitPickerA").getBoundingClientRect().height-$("#splitPickerB").getBoundingClientRect().height;
+    if(span>0){layout[layout.mode]=clampRatio(dragStart.ratio+(axis-start)/span*100);applyRatio()}
+  }
+  divider.addEventListener("pointerdown",e=>{
+    if(layout.mode==="off"||dragPointer!==null)return;
+    dragPointer=e.pointerId;dragStart={x:e.clientX,y:e.clientY,ratio:layout[layout.mode],moved:false};divider.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  divider.addEventListener("pointermove",e=>{
+    if(e.pointerId!==dragPointer)return;
+    if(Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)>3)dragStart.moved=true;
+    if(dragStart.moved)updateDrag(e);
+  });
+  function endDrag(e){
+    if(e.pointerId!==dragPointer)return;
+    if(e.type==="pointerup"){
+      if(dragStart.moved){updateDrag(e);lastTap=0}
+      else {const now=Date.now();if(now-lastTap<350){layout[layout.mode]=50;applyRatio();lastTap=0}else lastTap=now}
+    }
+    dragPointer=null;dragStart=null;persistLayout();
+  }
+  divider.addEventListener("pointerup",endDrag);divider.addEventListener("pointercancel",endDrag);divider.addEventListener("lostpointercapture",endDrag);
+  divider.addEventListener("dblclick",()=>{if(layout.mode!=="off"){layout[layout.mode]=50;applyRatio();persistLayout()}});
+  divider.addEventListener("keydown",e=>{
+    if(layout.mode==="off")return;
+    const horizontal=layout.mode==="horizontal",minus=horizontal?"ArrowLeft":"ArrowUp",plus=horizontal?"ArrowRight":"ArrowDown";
+    if(e.key===minus||e.key===plus||e.key==="Home"||e.key==="End"||e.key==="Enter"){
+      e.preventDefault();layout[layout.mode]=e.key==="Home"?20:e.key==="End"?80:e.key==="Enter"?50:clampRatio(layout[layout.mode]+(e.key===plus?5:-5));applyRatio();persistLayout();
+    }
+  });
+  for(const [,frame] of frames)frame.addEventListener("load",syncSandFrames);
+  window.addEventListener("message",e=>{
+    if(e.origin!==location.origin)return;
+    const entry=frames.find(([,frame])=>frame.contentWindow===e.source);
+    if(!entry||!e.data||typeof e.data!=="object")return;
+    const [id,frame]=entry,m=e.data;
+    if(m.type==="wg-sand-ready"){syncSandFrames();return}
+    if(m.type==="wg-sand-height"&&Number.isFinite(m.height)&&m.height>0&&m.height<5000)frame.style.height=Math.ceil(m.height)+"px";
+    if(m.type==="wg-sand-activity"&&visibleFeatures().includes(id))noteSaverActivity();
+    if(m.type==="wg-sand-reset"&&id==="sand-clock"&&visibleFeatures().includes(id)){noteSaverActivity();showConfirm("リセット","砂を上部に戻しますか？",()=>frameMessage(frame,{type:"wg-sand-reset-confirm"}));}
+    if(m.type==="wg-sand-observe"&&id==="sand-art"&&visibleFeatures().includes(id)){
+      artObservation=m.active===true;document.documentElement.classList.toggle("art-observation",artObservation);
+      resetSaverIdle();if(!artObservation)requestAnimationFrame(sizeWorkspace);
+    }
+  });
+  window.addEventListener("resize",sizeWorkspace);
+  window.visualViewport?.addEventListener("resize",sizeWorkspace);
+  window.addEventListener("wgdisplaychange",()=>requestAnimationFrame(sizeWorkspace));
+  if(typeof ResizeObserver!=="undefined")new ResizeObserver(sizeWorkspace).observe($(".topbar"));
 
   $$("[data-add-die]").forEach(btn => {
     btn.addEventListener("click", () => addDie(btn.dataset.addDie));
@@ -3162,12 +3366,13 @@ function stableBed(){for(let y=topY;y<H-1;y++)for(let x=0;x<W;x++)if(grid[y*W+x]
   renderTimerList();
   renderTimerDisplay();
   renderCounters();
+  applyLayout();
 })();
 </script>
 <script data-wg-rule-sections>
 (function(){
  'use strict';
- const content={"name":"BOARD GAME HELPER","sections":[{"heading":"目的","text":"卓上ゲームの進行や数値管理を、1台の端末でスムーズに補助することです。プレイ中の集計負担を減らして、ゲームをより楽しむためのサポートツールですね。"},{"heading":"勝利条件","text":"（対象外：補助ツールのため勝利条件はありません）"},{"heading":"進行手順","text":"ダイスの追加・振り直し、スコアの設定とスコア表の管理、進行タイマーの設定と時間計測、各種カウント管理、電卓機能などが使えます。SANDでは砂時計と砂絵を利用できます。スクリーンセイバーは5分無操作で砂絵に切り替わり、TIMER画面では動作しません。SCOREの初期プレイヤー名には、PLAYER NAMESの設定が反映されるので、スムーズに準備ができますよ。"},{"heading":"攻略のポイント","text":"ダイス・スコア・タイマー・カウンターを用途別に使い、プレイ中の集計負担を減らすのがポイントです。こんなツールが欲しかったです。"}],"selectors":""};
+ const content={"name":"BOARD GAME HELPER","sections":[{"heading":"目的","text":"卓上ゲームの進行や数値管理を、1台の端末でスムーズに補助することです。プレイ中の集計負担を減らして、ゲームをより楽しむためのサポートツールですね。"},{"heading":"勝利条件","text":"（対象外：補助ツールのため勝利条件はありません）"},{"heading":"進行手順","text":"ダイスの追加・振り直し、スコアの設定とスコア表の管理、進行タイマーの設定と時間計測、各種カウント管理、電卓機能などが使えます。SANDでは同じ画面で砂時計と砂絵を利用できます。分割の縦・横を選択すると、2種類の機能を同時に表示し、分割線をドラッグして比率を調整できます。スクリーンセイバーは5分無操作で砂絵に切り替わり、TIMER画面では動作しません。SCOREの初期プレイヤー名には、PLAYER NAMESの設定が反映されるので、スムーズに準備ができますよ。"},{"heading":"攻略のポイント","text":"ダイス・スコア・タイマー・カウンターを用途別に使い、プレイ中の集計負担を減らすのがポイントです。こんなツールが欲しかったです。"}],"selectors":""};
  let dialog=null,previous=null,notifiedOpen=false;
  function notifyClosed(){if(!notifiedOpen)return;notifiedOpen=false;window.dispatchEvent(new CustomEvent('wgruleschange',{detail:{open:false}}));previous?.focus?.()}
  function closeRules(){if(dialog?.open)dialog.close();notifyClosed()}

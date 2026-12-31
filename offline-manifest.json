@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.30-music-v102",
-  "generatedAt": "2026-12-29",
+  "version": "2026.12.31-helper-v108-split",
+  "generatedAt": "2026-12-31",
   "core": [
     "./",
     "index.html",
@@ -86,7 +86,7 @@
       "id": "helper",
       "title": "BOARD GAME HELPER",
       "type": "tool",
-      "version": "v1.07 / SAND・スクリーンセイバー追加2026-12-29",
+      "version": "v1.08 / SAND統合・可変分割2026-12-31",
       "url": "games/helper.html",
       "files": [
         "games/helper.html",
