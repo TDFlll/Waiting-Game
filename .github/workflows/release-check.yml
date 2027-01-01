@@ -25,6 +25,7 @@ jobs:
           if [[ -n "$BASE" && "$BASE" != "0000000000000000000000000000000000000000" ]]; then
             node scripts/check-privacy.cjs --commits "$BASE" "$HEAD_SHA"
           fi
+      - run: node scripts/sync-game-navigation.cjs --check
       - run: node scripts/check-release.cjs
       - name: Run affected game tests (manual runs check all)
         env:

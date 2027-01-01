@@ -11,3 +11,10 @@
 - Formspree の送信専用フォームIDは公開可能。管理画面の認証情報や受信先メールアドレスは公開しない。
 - 変更前に node scripts/check-privacy.cjs を実行し、コミット後・Push前に node scripts/check-privacy.cjs --commits <base> <head> を実行する。GitHub のネイティブ Push protection も有効にして併用する。
 - 公開済み履歴の書き換え、強制Push、ブランチ削除、公開範囲の変更は、ユーザーの個別承認なしに実行しない。
+
+# 共通ゲームナビゲーション
+
+- ランチャー登録の全タイトルで画面上部の左端に「← GAME」、右端に「オプション」（共通表示サイズ設定）を配置する。内部のゲーム固有設定は維持する。
+- 既存のホームリンクの確認・保存処理と共通表示オプションを維持し、`shared/game-navigation.html` を唯一の共通ナビ原本として `node scripts/sync-game-navigation.cjs` で配布する。新規タイトルもマニフェスト登録後に必ず実行する。埋め込み方式なので単体HTMLとオフライン動作を維持する。
+- 上端の操作領域は既存の余白を置き換え、スマートフォン縦横・表示倍率変更時もゲーム操作を覆わないよう確認する。ゲーム固有のレイアウト調整は共通原本に追加する。
+- `node scripts/sync-game-navigation.cjs --check` と `node scripts/check-release.cjs --refresh` を実行し、ブラウザで戻る確認・オプション・プレイ領域を検証する。SANDの埋め込み専用ページと鑑賞全画面は例外。

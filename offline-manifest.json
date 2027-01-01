@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.31-helper-v110",
-  "generatedAt": "2026-12-31",
+  "version": "2027.01.01-common-navigation",
+  "generatedAt": "2027-01-01",
   "core": [
     "./",
     "index.html",
@@ -26,8 +26,8 @@
         "games/shapes.html"
       ],
       "minMinutes": 3,
-      "notes": "説明改訂2026-12-08",
-      "revision": "571d6a01985346f7a7ae5ed83f9e7a3a5689da875e87556ba7a78fd4f399d1c6"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "7292db44351e2a224214ea176d74cc8d5ffe78284a20657caeda971e78340aae"
     },
     {
       "id": "dice",
@@ -39,8 +39,8 @@
         "games/dice.html"
       ],
       "minMinutes": 5,
-      "notes": "CHEATポイント設定 2026-12-31",
-      "revision": "0484958b7d930f4368a141846de745cc052e4501a1a8c29c6587142ceebf945a"
+      "notes": "CHEATポイント設定 2026-12-31 / 共通ナビ統一 2027-01-01",
+      "revision": "060f657d0bb0be58da14877d8a69af833c9df58b5ca6ec58faa879ad257fde92"
     },
     {
       "id": "cards",
@@ -52,8 +52,8 @@
         "games/cards.html"
       ],
       "minMinutes": 10,
-      "notes": "説明改訂2026-12-08",
-      "revision": "a05514242dda3f5fc785e241492c4275b52fd383557fe5522fd24dcb3ee0bc65"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "d2deb778857b5c59108c51985cbc20ece73122a2bab1265c239acf7a3fe79239"
     },
     {
       "id": "auction",
@@ -65,8 +65,8 @@
         "games/auction.html"
       ],
       "minMinutes": 10,
-      "notes": "説明改訂2026-12-08",
-      "revision": "0944b891f3d36b97b30fdb8e8c7f494f9e39b7c0be73b3e77fc128819bb93589"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "59de06a828408da3279b26aa6ce3906550cc78c433ed14ef58ae1e79f1048d17"
     },
     {
       "id": "robots",
@@ -78,8 +78,8 @@
         "games/robots.html"
       ],
       "minMinutes": 10,
-      "notes": "説明改訂2026-12-08",
-      "revision": "7812b3a90309e1acc8de2f66d3b5f221499119e632dd2fc770b75afe97c2f175"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "f86807e6009053aa632ae5a68417b2329ebfc87f5de31d2764d5f1c193a1c4a4"
     },
     {
       "id": "escape",
@@ -91,8 +91,8 @@
         "games/escape.html"
       ],
       "minMinutes": 15,
-      "notes": "説明改訂2026-12-08",
-      "revision": "094a6b4c152d5bc404ff3436b9abcce84100bd6fae942c1b3e8cda68fa6b26f1"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "c47fa40244462cdf21aeb16004adc2c72693c13993742c9a907f1901478925b3"
     },
     {
       "id": "line",
@@ -104,8 +104,8 @@
         "games/line.html"
       ],
       "minMinutes": 10,
-      "notes": "説明改訂2026-12-08",
-      "revision": "9a1801a4a1b8317e3b8bc87d4148d8524ba2223966505256fb4f6ef61dbc05f6"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "6942204b81391c3c199f202b33f984d98a359ff44f4e67d2f61c5a49dda615c1"
     },
     {
       "id": "helper",
@@ -121,8 +121,8 @@
         "games/sand-art.html?v=110"
       ],
       "minMinutes": 0,
-      "notes": "分割ヘッダー圧縮・砂画面の黒背景補正 2026-12-31",
-      "revision": "dbf1c5c8e43ccb0d931156bf81592b358049edc2176308fca25d19a4dfb564ec"
+      "notes": "分割ヘッダー圧縮・砂画面の黒背景補正 2026-12-31 / 共通ナビ統一 2027-01-01",
+      "revision": "b9ef2137fa66391b75fcc4b416fa4627db8391cc24fd1f715e79a59633d63fad"
     },
     {
       "id": "draw",
@@ -134,8 +134,8 @@
         "games/draw.html"
       ],
       "minMinutes": 0,
-      "notes": "説明改訂2026-12-08",
-      "revision": "474c2b91837853b2ec48b12aab5fcf6ee502575d965fcffc73fcef1313c00eb6"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "b52efc82d6601e9da6ddc6612cf3bbd43f97768fab163e22d6da9207174d5570"
     },
     {
       "id": "derby",
@@ -147,8 +147,8 @@
         "games/derby.html"
       ],
       "minMinutes": 10,
-      "notes": "説明改訂2026-12-08",
-      "revision": "b5f3c393b9c30897b6d7a0c871860121bc141fb46e84e1cddccb6b249dc120f7"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "afeb5d1a59d4b95c0415127385137d5690432b59ab617d0194e16aacedbe6ade"
     },
     {
       "id": "memory-line",
@@ -160,8 +160,8 @@
         "games/memory-line.html"
       ],
       "minMinutes": 10,
-      "notes": "説明改訂2026-12-28",
-      "revision": "eaa9c3c230de95d32f8c5a5d5650c6a52cd6d43d9342963df44bd2e905cd3bbe"
+      "notes": "説明改訂2026-12-28 / 共通ナビ統一 2027-01-01",
+      "revision": "9caec6e0429080e31e8c240df8c614e694202f2de662c1c4b3b2749748338612"
     },
     {
       "id": "shift",
@@ -173,8 +173,8 @@
         "games/shift.html"
       ],
       "minMinutes": 3,
-      "notes": "説明改訂2026-12-08",
-      "revision": "7c83cca6c3547ca38134da9071079f91d11a64cee9afebba7c920e52e734de2c"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "50236397c5e6795116ec0f0eac978710d5e053ca85955532047a06c65509d242"
     },
     {
       "id": "words",
@@ -186,8 +186,8 @@
         "games/words.html"
       ],
       "minMinutes": 0,
-      "notes": "説明改訂2026-12-08",
-      "revision": "c5738857182978f7889474b01c2c77f88b530697defe789b02de0162aa5559ff"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
+      "revision": "4a1df527dfe6e23a7a557a994964c57938fce3ca8f72fc16ee863723a43f71e8"
     },
     {
       "id": "aquarium",
@@ -199,8 +199,8 @@
         "games/aquarium.html"
       ],
       "minMinutes": 3,
-      "notes": "水中装飾の表現改善 2026-12-31",
-      "revision": "f0d16b826f2dc328d3c5c630bbd6a468512af00439b485281a7627a6c6141a35"
+      "notes": "水中装飾の表現改善 2026-12-31 / 共通ナビ統一 2027-01-01",
+      "revision": "08a7f5d747c0df0abde3e797c3a20cfc9d6b071ded4d0a3bdff7c86a2101fe84"
     },
     {
       "id": "toybox",
@@ -213,8 +213,8 @@
         "games/toybox.html"
       ],
       "minMinutes": 3,
-      "notes": "説明改訂2026-12-13",
-      "revision": "53337b93ae73cee42ed0f346f485bdcf49a620e306b7b2ccd4e0ea474b7e3396"
+      "notes": "説明改訂2026-12-13 / 共通ナビ統一 2027-01-01",
+      "revision": "71729b6828acbd913a1f70b70c41503e50d700c380c1b2c668028f97410b7e42"
     },
     {
       "id": "music",
@@ -227,8 +227,8 @@
         "Waiting_Music_THIRD_PARTY_NOTICES.md"
       ],
       "minMinutes": 0,
-      "notes": "ドラム操作感改善2026-12-30",
-      "revision": "64033d1bd13bba9d2e66ece1df3f89201efd29bc1eb2a16322fa760a02df1710"
+      "notes": "ドラム操作感改善2026-12-30 / 共通ナビ統一 2027-01-01",
+      "revision": "4aa08a88595e64e2b5ad40504095d1403d274db2cd4203b141a5d13dee1513bb"
     }
   ],
   "launcherVersion": "v0.6",
