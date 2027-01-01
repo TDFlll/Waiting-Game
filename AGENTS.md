@@ -11,6 +11,8 @@
 - Formspree の送信専用フォームIDは公開可能。管理画面の認証情報や受信先メールアドレスは公開しない。
 - 変更前に node scripts/check-privacy.cjs を実行し、コミット後・Push前に node scripts/check-privacy.cjs --commits <base> <head> を実行する。GitHub のネイティブ Push protection も有効にして併用する。
 - 公開済み履歴の書き換え、強制Push、ブランチ削除、公開範囲の変更は、ユーザーの個別承認なしに実行しない。
+- 新しい作業コピーでは初回に `node scripts/setup-safe-git.cjs` を実行し、リポジトリ専用の匿名作者・コミッターと `.githooks/pre-push` を設定する。認証情報はこの設定に含めない。
+- 通常の公開は `origin` の既存 `main` に対する fast-forward のみとする。Push直前に自動フックで全送信対象コミットの作者・コミッターの名前とメールを照合し、機密情報チェックも実行する。フックを無効化したり `--no-verify` を使用したりしない。別ブランチへの公開手順は個別承認の上で整備する。
 
 # 共通ゲームナビゲーション
 
