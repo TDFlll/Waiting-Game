@@ -1,5 +1,5 @@
 {
-  "version": "2027.01.01-common-navigation-2",
+  "version": "2027.01.01-music-v105",
   "generatedAt": "2027-01-01",
   "core": [
     "./",
@@ -220,15 +220,15 @@
       "id": "music",
       "title": "Music",
       "type": "tool",
-      "version": "v1.0.2",
+      "version": "v1.0.5",
       "url": "games/music.html",
       "files": [
         "games/music.html",
         "Waiting_Music_THIRD_PARTY_NOTICES.md"
       ],
       "minMinutes": 0,
-      "notes": "ドラム操作感改善2026-12-30 / 共通ナビ統一 2027-01-01",
-      "revision": "4aa08a88595e64e2b5ad40504095d1403d274db2cd4203b141a5d13dee1513bb"
+      "notes": "ウクレレ左右配置・3コードセット・キーボード演奏 2027-01-01 / 共通ナビ統一 2027-01-01",
+      "revision": "49c9694b7a0b2ac1cc777acca88b1f79622b86c530ed96b91bae3a83d5ce9d53"
     }
   ],
   "launcherVersion": "v0.6",

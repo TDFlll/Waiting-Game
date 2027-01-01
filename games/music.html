@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#111a21">
-<title>Waiting Music v1.0.2</title>
+<title>Waiting Music v1.0.5</title>
 <style>
 :root{color-scheme:dark;--bg:#10171d;--panel:#1c2930;--line:#35444b;--text:#eaf1ef;--muted:#9fb1b6;--accent:#c9eac4;--gold:#d3ad65}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -374,18 +374,32 @@ header,.toolbar,footer{flex:0 0 auto;min-width:0;max-width:100%}
 .uke-string.auto-lit::before{height:4px;background:#ffdc8c;box-shadow:0 0 9px #ffcc70}
 .uke-string.auto-lit::after{content:attr(data-auto-note);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#47331ff0;color:#ffe4a5;border-radius:4px;padding:2px 5px;font-size:clamp(8px,2cqw,12px);font-weight:750;pointer-events:none;white-space:nowrap}
 
-/* Ukulele: five equal-width chord keys on row 1, four centered on row 2. */
-.uke-case .uke-controls{width:100%;flex:0 0 auto}
-.uke-case .chords{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(36px,auto);width:100%;gap:5px;align-items:stretch}
-.uke-case .chord{grid-column:span 2;min-width:0;min-height:36px;width:100%;padding:6px 3px;font-size:clamp(13px,2.6vw,18px);line-height:1.1;white-space:nowrap}
-.uke-case .chord:nth-child(6){grid-column:2/span 2}
-.uke-case>.strum-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;flex:0 0 auto;gap:6px}
-.uke-case>.strum-controls .smallbtn{width:100%;min-width:0;min-height:36px; padding:7px 3px;font-size:clamp(12px,2.6vw,17px);line-height:1.1;white-space:nowrap;touch-action:manipulation}
-.uke-case>.strum-controls .strum{background:#2c4141;border-color:#79937f}
-.uke-case>.strum-controls .strum:active{background:#c9eac4;color:#22352b}
-@media(max-width:345px) and (orientation:portrait){.uke-case .chords{gap:3px;grid-auto-rows:minmax(32px,auto)}.uke-case .chord{min-height:32px;font-size:12px}.uke-case>.strum-controls{gap:4px}.uke-case>.strum-controls .smallbtn{font-size:11px;min-height:32px}}
-@media(orientation:landscape) and (max-height:520px){.uke-case .chords{grid-auto-rows:minmax(26px,auto);gap:3px}.uke-case .chord{min-height:26px;font-size:12px;padding:3px 4px}.uke-case>.strum-controls{gap:4px}.uke-case>.strum-controls .smallbtn{min-height:27px;padding:4px 5px;font-size:12px}}
-@media(orientation:landscape) and (max-height:350px){.uke-case .chords{grid-auto-rows:minmax(22px,auto);gap:2px}.uke-case .chord{min-height:22px;font-size:11px;padding:2px 3px}.uke-case>.strum-controls .smallbtn{min-height:23px;font-size:11px;padding:3px 4px}}
+/* Ukulele: left strum controls, central playable strings and right chord grip. */
+#uke .uke-case{
+ display:grid;grid-template-columns:minmax(0,19fr) minmax(0,48fr) minmax(0,33fr);
+ grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"strum strings chords" "footer footer footer";
+ align-items:stretch;gap:clamp(4px,.9vw,12px);container-type:inline-size;
+}
+#uke .uke-case>.uke-controls{grid-area:chords;display:block;min-height:0;width:100%;height:100%}
+#uke .uke-case .chords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);width:100%;height:100%;gap:clamp(3px,.5vw,7px)}
+#uke .uke-case .chord{grid-column:auto;min-width:0;min-height:0;width:100%;height:100%;padding:3px 2px;font-size:clamp(13px,2.1cqw,22px);line-height:1.05;white-space:nowrap;touch-action:none}
+#uke .uke-case>.uke-board{grid-area:strings;height:100%;max-height:100%;min-height:0;padding:clamp(3px,1vh,10px) 7%;border-radius:24% 16% 16% 24% / 20% 15% 15% 20%;box-shadow:inset 0 0 24px #0004,0 3px 0 #553a27}
+#uke .uke-case>.strum-controls{grid-area:strum;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));width:100%;height:100%;min-height:0;gap:clamp(4px,.7vw,8px)}
+#uke .uke-case>.strum-controls .smallbtn{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:0;width:100%;height:100%;padding:3px 2px;font-size:clamp(11px,1.65cqw,18px);white-space:normal;line-height:1.1;touch-action:none}
+#uke .uke-case>.strum-controls .strum{background:#2c4141;border-color:#79937f}
+#uke .uke-case .strum-arrow{font-size:clamp(18px,2.9cqw,32px);line-height:.95}
+#uke .uke-case>.strum-controls .strum:active,#uke .uke-case>.strum-controls .hit{background:#c9eac4;color:#22352b}
+#uke .uke-case>.uke-footer{grid-area:footer;min-width:0;gap:3px 8px}
+@container (max-width:550px){#uke .uke-case .strum-arrow{font-size:19px}#uke .uke-case>.strum-controls .smallbtn{gap:2px;font-size:11px}}
+@media(orientation:portrait){
+ #uke .uke-case{grid-template-columns:minmax(0,62fr) minmax(0,38fr);grid-template-rows:minmax(0,2.7fr) minmax(0,1fr) auto;grid-template-areas:"strings chords" "strum chords" "footer footer"}
+ #uke .uke-case .chords{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
+ #uke .uke-case .chord:first-child{grid-column:1/-1}
+ #uke .uke-case>.strum-controls{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #uke .uke-case #ukeBody{grid-column:1/-1}
+ #uke .uke-case>.uke-board{padding-inline:5%}
+}
+@container (max-width:250px){.uke-string .fret,.uke-string .note{font-size:clamp(7px,4cqw,10px);padding:2px}.uke-string{gap:2px}}
 
 #drumPattern[hidden],#autoKey[hidden]{display:none!important} #drumPattern{min-width:43px} .progression span{white-space:nowrap} .progression span.split{font-size:clamp(9px,2.1vw,12px)}
 
@@ -409,17 +423,44 @@ header,.toolbar,footer{flex:0 0 auto;min-width:0;max-width:100%}
 @media(orientation:landscape) and (max-height:520px){.auto-main,.auto-options{width:auto;gap:3px}.auto-now{font-size:10px}}
 
 .status.busy #statusText{font-size:10px;white-space:nowrap}
+/* Three independently editable ukulele chord banks, compact inline controls. */
+#ukeSetBar{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;min-width:0;max-width:100%;padding-left:5px;border-left:1px solid #46595e}
+#ukeSetBar[hidden]{display:none!important}
+#extraPerf:has(#ukeSetBar:not([hidden])) #extraNormal,#ukeSetBar .uke-bank-key{width:6.3em;min-width:6.3em;min-height:32px;text-align:center}
+#ukeSetBar .smallbtn{min-height:32px;touch-action:none}
+@media(orientation:landscape) and (max-height:520px){#extraPerf:has(#ukeSetBar:not([hidden])) #extraNormal,#ukeSetBar .smallbtn{min-height:28px}}
+#ukeSetBar #ukeSetEdit{min-width:40px;color:var(--muted)}
+#ukeSetDialog{box-sizing:border-box;width:min(94%,470px);max-height:85dvh;overflow:auto;margin:auto;padding:14px;border:1px solid #637b7d;border-radius:15px;color:var(--text);background:#1d2b32;box-shadow:0 14px 48px #0009}
+#ukeSetDialog::backdrop{background:#071013bc}
+#ukeSetDialog h2{font-size:19px;margin:0 0 3px}
+#ukeSetDialog p{margin:4px 0 10px;font-size:12px;color:var(--muted)}
+#ukeSetDialog .uke-set-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#ukeSetDialog label{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:11px;min-width:0}
+#ukeSetDialog select{width:100%;min-width:0;min-height:38px;padding:5px 3px;color:var(--text);background:#26363e;border:1px solid #52666d;border-radius:7px;font:700 15px system-ui}
+#ukeSetDialog .uke-set-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+#ukeSetDialog .uke-set-actions button{min-height:38px;padding:5px 3px;font-size:12px}
+#uke .uke-case .chord{font-size:clamp(10px,2.1cqw,22px);overflow:hidden;text-overflow:ellipsis}
+@media(max-width:450px) and (orientation:portrait){#ukeSetBar{gap:4px;padding:0;border-left:0;flex:1 1 100%}#ukeSetBar .uke-bank-key{flex:1 1 0;width:auto;min-width:0}#ukeSetBar #ukeSetEdit{flex:1 1 0;min-width:40px}}
+@media(orientation:landscape) and (max-height:400px){#ukeSetDialog{padding:8px}#ukeSetDialog h2{font-size:15px}#ukeSetDialog select{min-height:27px;font-size:12px}#ukeSetDialog .uke-set-fields{gap:4px}#ukeSetDialog .uke-set-actions{margin-top:6px}#ukeSetDialog .uke-set-actions button{min-height:28px}}
+/* Keyboard legends on the actual playable controls. */
+#uke .uke-case .chord{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.45cqw,5px)}
+#uke .uke-case .chord::after{content:attr(data-keyhint);font-size:clamp(8px,1.3cqw,13px);font-weight:600;line-height:1;opacity:.69}
+#uke .uke-case>.strum-controls .smallbtn{flex-wrap:wrap;row-gap:2px}
+#uke .uke-keyhint{font-size:clamp(8px,1.3cqw,13px);line-height:1;opacity:.72;font-weight:650}
+#uke .uke-string .uke-keyhint{font-size:.85em;margin-left:3px;opacity:.85}
+#uke .uke-string .note{display:inline-flex;align-items:center;gap:1px}
+@container (max-height:100px){#uke .uke-string .uke-keyhint{font-size:7px;margin-left:1px}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header><div class="brand"><div class="mark" aria-hidden="true">♪</div><div><h1>Waiting Music <span class="ver">v1.0.2</span></h1></div></div><div class="status" id="status"><i class="dot"></i><span id="statusText">音源待機中</span></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">♪</div><div><h1>Waiting Music <span class="ver">v1.0.5</span></h1></div></div><div class="status" id="status"><i class="dot"></i><span id="statusText">音源待機中</span></div></header>
 <div class="toolbar">
 <div class="control" id="volumeControls"><span>音量</span><input id="volume" type="range" min="0" max="100" value="55" aria-label="音量"><strong id="volumeValue">55%</strong><button class="smallbtn" id="mute" aria-pressed="false">消音</button></div>
 <div class="control" id="metControls"><button class="smallbtn" id="met" aria-pressed="false">メトロノーム</button><button class="smallbtn" id="bpmDown" aria-label="BPMを下げる">−</button><span class="numb" id="bpmText">100 BPM</span><button class="smallbtn" id="bpmUp" aria-label="BPMを上げる">＋</button></div>
 <button class="instrument-change" id="instrumentChange" aria-haspopup="dialog" aria-controls="instrumentPicker" aria-expanded="false"><span class="change-icon" aria-hidden="true">♪</span><span>楽器変更</span><span class="change-arrow" aria-hidden="true">▾</span></button>
 </div>
-<div id="extraPerf" class="extra-perf" hidden role="group" aria-label="演奏モード"><button id="extraNormal" class="smallbtn on">NORMAL</button><button id="extraChord" class="smallbtn">CHORD</button><button id="extraArp" class="smallbtn">ARPEGGIO</button><button id="extraAuto" class="smallbtn">AUTO</button><span id="extraChordInfo" class="last-chord"></span></div>
+<div id="extraPerf" class="extra-perf" hidden role="group" aria-label="演奏モード"><button id="extraNormal" class="smallbtn on">NORMAL</button><button id="extraChord" class="smallbtn">CHORD</button><button id="extraArp" class="smallbtn">ARPEGGIO</button><button id="extraAuto" class="smallbtn">AUTO</button><div id="ukeSetBar" class="uke-set-bar" role="group" aria-label="ウクレレ コードセット" hidden><button type="button" class="smallbtn uke-bank-key" id="ukeSet1" aria-label="コードセット1" aria-pressed="true">1</button><button type="button" class="smallbtn uke-bank-key" id="ukeSet2" aria-label="コードセット2" aria-pressed="false">2</button><button type="button" class="smallbtn uke-bank-key" id="ukeSet3" aria-label="コードセット3" aria-pressed="false">3</button><button type="button" class="smallbtn" id="ukeSetEdit" aria-haspopup="dialog" aria-controls="ukeSetDialog">編集</button></div><span id="extraChordInfo" class="last-chord"></span></div>
 <div class="auto-bar" id="autoBar" hidden>
  <div class="auto-main">
   <button class="smallbtn auto-start" id="autoStart" aria-pressed="false">▶ 伴奏開始</button>
@@ -468,14 +509,21 @@ header,.toolbar,footer{flex:0 0 auto;min-width:0;max-width:100%}
 <section class="panel" id="uke" role="tabpanel" aria-labelledby="tabUke" hidden>
   <div class="panelheading"><h2>Ukulele / ウクレレ</h2><p>コードを選んで弦をなぞる・弾く</p></div>
   <div class="pluck-case uke-case">
-    <div class="uke-controls"><div class="chords" id="ukeChords" role="group" aria-label="コード選択"></div></div>
+    <div class="strum-controls" role="group" aria-label="ストラム・打音"><button type="button" class="smallbtn strum" id="ukeDown" aria-label="下向きストラム、G弦からA弦へ、Qキー" aria-keyshortcuts="Q Space"><span class="strum-arrow" aria-hidden="true">↓</span><span>ストラム <span class="uke-keyhint" aria-hidden="true">Q</span></span></button><button type="button" class="smallbtn strum" id="ukeUp" aria-label="上向きストラム、A弦からG弦へ、Wキー" aria-keyshortcuts="W"><span class="strum-arrow" aria-hidden="true">↑</span><span>ストラム <span class="uke-keyhint" aria-hidden="true">W</span></span></button><button type="button" class="smallbtn" id="ukeBody" aria-label="ボディ打音、Eキー" aria-keyshortcuts="E"><span>ボディ打音 <span class="uke-keyhint" aria-hidden="true">E</span></span></button></div>
     <div class="uke-board" id="ukeStage" aria-label="ウクレレの4本の弦"></div>
-    <div class="strum-controls" role="group" aria-label="ストラム・打音"><button type="button" class="smallbtn strum" id="ukeDown" aria-label="下向きストラム、G弦からA弦へ">↓ ストラム</button><button type="button" class="smallbtn strum" id="ukeUp" aria-label="上向きストラム、A弦からG弦へ">↑ ストラム</button><button type="button" class="smallbtn" id="ukeBody">ボディ打音</button></div>
+    <div class="uke-controls"><div class="chords" id="ukeChords" role="group" aria-label="コード選択"></div></div>
     <div class="uke-footer"><span id="ukeChordLabel">C • G4 C4 E4 C5</span><span>上から G・C・E・A弦</span></div>
   </div>
 </section>
 <footer><span id="footText">オフライン音源内蔵 • 同時演奏対応</span><span class="portrait-hint">横画面でより弾きやすくなります</span><button id="creditsBtn">音源・ライセンス</button><a class="wg-home" href="../index.html" aria-label="WAITING GAMESへ戻る">← GAMES</a></footer>
 </main>
+<dialog id="ukeSetDialog" aria-labelledby="ukeSetTitle">
+ <h2 id="ukeSetTitle">コードセット編集</h2>
+ <p class="uke-set-help">右側の9つのボタンを、表示順に登録します。</p>
+ <div id="ukeSetFields" class="uke-set-fields"></div>
+ <div class="uke-set-actions"><button type="button" class="smallbtn" id="ukeSetReset">初期値</button><button type="button" class="smallbtn" id="ukeSetCancel">キャンセル</button><button type="button" class="smallbtn on" id="ukeSetSave">保存</button></div>
+ <p id="ukeSetMessage" role="status" hidden></p>
+</dialog>
 <div class="overlay" id="gate"><div class="dialog"><h2>音を鳴らす準備</h2><p>音源はこのファイルに内蔵されています。<br>音量を確かめてから演奏しましょう。</p><button class="primary" id="start">演奏をはじめる</button><p id="gateStatus" aria-live="polite"></p></div></div>
 <div class="overlay" id="creditOverlay" hidden><div class="dialog credits"><h2>音源・ライセンス</h2><h3>ピアノ</h3><p>Salamander Grand Piano v3 – Alexander Holm<br>Yamaha C5 の録音サンプル。Tone.js audio 配布版のMP3を使用し、再生時のピッチ・音量・余韻を調整。<br><a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">配布元・クレジット</a></p><h3>ドラム</h3><p>Pearl Master Studio Pack 1 – enoe<br>Sampled 配布版 WAV をMP3に変換し、再生時の音量・発音タイミングを調整。<br><a href="https://oramics.github.io/sampled/DRUMS/pearl-master-studio/" target="_blank" rel="noopener">配布元・クレジット</a></p><h3>木琴・鉄琴</h3><p>Versilian Community Sample Library (VCSL) – Versilian Studios LLC。Xylophone（Medium Mallets）および Glockenspiel（medium）録音をMP3に変換し、音量補正・近接音の音程補正を行って使用。<br><a href="https://github.com/sgossner/VCSL" target="_blank" rel="noopener">配布元</a> ／ <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></p>
 <h3>ハンドパン</h3><p>Hang tuned in D minor (20220330) – FreePats、Gonzalo・Roberto（録音）、Mar（演奏）。実物の9音を各2種類、音量補正・MP3変換して使用。ハンドパン音は音程補正なし。<br><a href="https://freepats.zenvoid.org/ChromaticPercussion/hang.html" target="_blank" rel="noopener">配布元</a> ／ <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a><br>v1.0.1：同じ録音集のF4・A4・B♭4の別テイクを選定。打面の縁は別テイクに高域通過フィルターと短い減衰を適用。</p>
@@ -888,26 +936,96 @@ for(const type of Object.keys(pluckModes)){
 }
 $('harpLow').onclick=()=>{const c=pluckModes.harp;c.low=Math.max(48,c.low-12);extraPointers.clear();buildPluck('harp');rangeChanged('harp');};
 $('harpHigh').onclick=()=>{const c=pluckModes.harp;c.low=Math.min(c.wide?60:72,c.low+12);extraPointers.clear();buildPluck('harp');rangeChanged('harp');};
-const ukeTuning=[67,60,64,69],ukeStringNames=['G','C','E','A'];
-const ukeChords={'開放':[0,0,0,0],C:[0,0,0,3],G:[0,2,3,2],Am:[2,0,0,0],F:[2,0,1,0],Dm:[2,2,1,0],Em:[0,4,3,2],D:[2,2,2,0],A:[2,1,0,0]};
+const ukeTuning=[67,60,64,69],ukeStringNames=['G','C','E','A'],ukeStringKeys=['a','s','d','f'];
+const ukeChords={"開放":[0,0,0,0],"C":[0,0,0,3],"G":[0,2,3,2],"Am":[2,0,0,0],"F":[2,0,1,0],"Dm":[2,2,1,0],"Em":[0,4,3,2],"D":[2,2,2,0],"A":[2,1,0,0],"Cm":[0,3,3,3],"C7":[0,0,0,1],"Cm7":[3,3,3,3],"Cmaj7":[0,0,0,2],"Csus2":[0,2,3,3],"Csus4":[0,0,1,3],"C#":[1,1,1,4],"C#m":[1,1,0,4],"C#7":[1,1,1,2],"C#m7":[1,1,0,2],"C#maj7":[1,1,1,3],"C#sus2":[1,3,4,4],"C#sus4":[1,1,2,4],"D7":[2,2,2,3],"Dm7":[2,2,1,3],"Dmaj7":[2,2,2,4],"Dsus2":[2,2,0,0],"Dsus4":[0,2,3,0],"Eb":[0,3,3,1],"Ebm":[3,3,2,1],"Eb7":[3,3,3,4],"Ebm7":[3,3,2,4],"Ebmaj7":[3,3,3,5],"Ebsus2":[3,3,1,1],"Ebsus4":[1,3,4,1],"E":[1,4,0,2],"E7":[1,2,0,2],"Em7":[0,2,0,2],"Emaj7":[1,3,0,2],"Esus2":[4,4,2,2],"Esus4":[4,4,0,0],"Fm":[1,0,1,3],"F7":[2,3,1,3],"Fm7":[1,3,1,3],"Fmaj7":[2,4,1,3],"Fsus2":[0,0,1,3],"Fsus4":[3,0,1,1],"F#":[3,1,2,1],"F#m":[2,1,2,0],"F#7":[3,4,2,4],"F#m7":[2,4,2,4],"F#maj7":[3,5,2,4],"F#sus2":[1,1,2,4],"F#sus4":[4,1,2,2],"Gm":[0,2,3,1],"G7":[0,2,1,2],"Gm7":[0,2,1,1],"Gmaj7":[0,2,2,2],"Gsus2":[0,2,3,0],"Gsus4":[0,2,3,3],"Ab":[1,3,4,3],"Abm":[1,3,4,2],"Ab7":[1,3,2,3],"Abm7":[1,3,2,2],"Abmaj7":[1,3,3,3],"Absus2":[1,3,4,1],"Absus4":[1,3,4,4],"A7":[0,1,0,0],"Am7":[0,0,0,0],"Amaj7":[1,1,0,0],"Asus2":[4,4,0,0],"Asus4":[2,2,0,0],"Bb":[3,2,1,1],"Bbm":[3,1,1,1],"Bb7":[1,2,1,1],"Bbm7":[1,1,1,1],"Bbmaj7":[2,2,1,1],"Bbsus2":[3,0,1,1],"Bbsus4":[3,3,1,1],"B":[4,3,2,2],"Bm":[4,2,2,2],"B7":[2,3,2,2],"Bm7":[2,2,2,2],"Bmaj7":[3,3,2,2],"Bsus2":[4,1,2,2],"Bsus4":[4,4,2,2]};
+const ukeChordRoots=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+const ukeChordSuffixes=["","m","7","m7","maj7","sus2","sus4"];
 const ukeStage=$('ukeStage'),ukeChordContainer=$('ukeChords');let ukeChord='C',ukeNotes=[];const ukeFlashTimers=new Set();
-for(const chord of Object.keys(ukeChords)){
- const el=document.createElement('button');el.type='button';el.className='smallbtn chord';el.textContent=chord;el.dataset.chord=chord;el.onclick=()=>setUkeChord(chord);ukeChordContainer.append(el);
+function bindUkePress(el,action){
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();action();});
+ el.onclick=e=>{if(!e||e.detail===0)action();};
 }
+const ukeDefaultSets=[
+ ['開放','C','G','Am','F','Dm','Em','D','A'],
+ ['開放','G','D','Em','C','Am','Bm','D7','G7'],
+ ['開放','F','C','Dm','Bb','Gm','Am','C7','F7']
+];
+const ukeSetStorageKey='waitingMusicUkeSetsV1';
+const ukeValidChord=c=>typeof c==='string'&&Object.hasOwn(ukeChords,c);
+function normalizeUkeSets(raw){
+ const sets=ukeDefaultSets.map((defaults,i)=>Array.from({length:9},(_,j)=>ukeValidChord(raw?.sets?.[i]?.[j])?raw.sets[i][j]:defaults[j]));
+ const active=Number.isInteger(raw?.active)&&raw.active>=0&&raw.active<3?raw.active:0;
+ return {sets,active};
+}
+function loadUkeSets(){try{return normalizeUkeSets(JSON.parse(localStorage.getItem(ukeSetStorageKey)||'null'));}catch{return normalizeUkeSets(null);}}
+let ukeSetState=loadUkeSets();
+function saveUkeSets(){try{localStorage.setItem(ukeSetStorageKey,JSON.stringify(ukeSetState));return true;}catch{return false;}}
+function renderUkeSet(){
+ const list=ukeSetState.sets[ukeSetState.active];
+ for(let i=0;i<9;i++){
+  let el=ukeChordContainer.children[i];
+  if(!el){el=document.createElement('button');el.type='button';el.className='smallbtn chord';bindUkePress(el,()=>setUkeChord(el.dataset.chord));ukeChordContainer.append(el);}
+  const chord=list[i];el.dataset.chord=chord;el.dataset.keyhint=String(i+1);el.textContent=chord;el.setAttribute('aria-label','コード '+chord+'、'+(i+1)+'キー');el.setAttribute('aria-keyshortcuts',String(i+1));
+  el.classList.toggle('on',chord===ukeChord);el.setAttribute('aria-pressed',String(chord===ukeChord));
+ }
+ for(let i=0;i<3;i++){const b=$('ukeSet'+(i+1));b.classList.toggle('on',i===ukeSetState.active);b.setAttribute('aria-pressed',String(i===ukeSetState.active));}
+}
+function syncUkeSet(){
+ renderUkeSet();
+ const list=ukeSetState.sets[ukeSetState.active];
+ if(!list.includes(ukeChord)||ukeNotes.length!==4)setUkeChord(list.find(c=>c!=='開放')||list[0]);
+}
+function switchUkeSet(index){
+ if(!Number.isInteger(index)||index<0||index>2)return;
+ ukeSetState.active=index;syncUkeSet();saveUkeSets();
+}
+for(let i=0;i<3;i++)bindUkePress($('ukeSet'+(i+1)),()=>switchUkeSet(i));
+let ukeEditIndex=0;
+function renderUkeSetEditor(values){
+ const fields=$('ukeSetFields');fields.replaceChildren();
+ for(let i=0;i<9;i++){
+  const label=document.createElement('label');label.textContent=String(i+1);
+  const select=document.createElement('select');select.id='ukeSetChoice'+i;select.setAttribute('aria-label','コードボタン '+(i+1));
+  const open=document.createElement('option');open.value='開放';open.textContent='開放';select.append(open);
+  for(const root of ukeChordRoots){
+   const group=document.createElement('optgroup');group.label=root;
+   for(const suffix of ukeChordSuffixes){const name=root+suffix,opt=document.createElement('option');opt.value=name;opt.textContent=name;group.append(opt);}
+   select.append(group);
+  }
+  select.value=values[i];label.append(select);fields.append(label);
+ }
+}
+function openUkeSetEditor(){
+ clearPerformance();physical.clear();ukeEditIndex=ukeSetState.active;
+ $('ukeSetTitle').textContent='コードセット '+(ukeEditIndex+1)+' 編集';
+ $('ukeSetMessage').hidden=true;renderUkeSetEditor(ukeSetState.sets[ukeEditIndex]);
+ $('ukeSetDialog').showModal();
+}
+$('ukeSetEdit').onclick=openUkeSetEditor;
+$('ukeSetReset').onclick=()=>{renderUkeSetEditor(ukeDefaultSets[ukeEditIndex]);$('ukeSetMessage').hidden=true;};
+$('ukeSetCancel').onclick=()=>$('ukeSetDialog').close();
+$('ukeSetSave').onclick=()=>{
+ const values=Array.from({length:9},(_,i)=>$('ukeSetChoice'+i).value);
+ if(!values.every(ukeValidChord))return;
+ ukeSetState.sets[ukeEditIndex]=values;syncUkeSet();
+ if(saveUkeSets())$('ukeSetDialog').close();
+ else{$('ukeSetMessage').textContent='反映しました。この環境では端末へ保存できません。';$('ukeSetMessage').hidden=false;}
+};
 function clearUkeFlashes(){for(const t of ukeFlashTimers)clearTimeout(t);ukeFlashTimers.clear();}
 function setUkeChord(chord){
- if(!Object.hasOwn(ukeChords,chord))return;
+ if(!Object.hasOwn(ukeChords,chord)||(ukeNotes.length===4&&chord===ukeChord))return;
  clearUkeFlashes();ukeChord=chord;const frets=ukeChords[chord];ukeNotes=ukeTuning.map((n,i)=>n+frets[i]);
  ukeChordContainer.querySelectorAll('[data-chord]').forEach(el=>{el.classList.toggle('on',el.dataset.chord===chord);el.setAttribute('aria-pressed',String(el.dataset.chord===chord));});
- extraPointers.clear();ukeStage.replaceChildren();
+ // Keep the four string elements and active strumming pointers intact while the other hand changes chord.
  for(let i=0;i<4;i++){
-  const el=document.createElement('button');el.type='button';el.className='uke-string';el.dataset.pluckIndex=String(i);el.dataset.extraNote=String(ukeNotes[i]);el.setAttribute('aria-label',ukeStringNames[i]+'弦 '+midiName(ukeNotes[i]));
-  el.style.cssText='--thickness:'+(i===1?3:2)+'px';
-  el.innerHTML='<span class="fret">'+ukeStringNames[i]+'弦・'+(frets[i]?frets[i]+'F':'開放')+'</span><span class="note">'+midiName(ukeNotes[i])+'</span>';ukeStage.append(el);
+  let el=ukeStage.children[i];
+  if(!el){el=document.createElement('button');el.type='button';el.className='uke-string';el.dataset.pluckIndex=String(i);el.style.cssText='--thickness:'+(i===1?3:2)+'px';ukeStage.append(el);}
+  el.dataset.extraNote=String(ukeNotes[i]);el.setAttribute('aria-label',ukeStringNames[i]+'弦 '+midiName(ukeNotes[i])+'、'+ukeStringKeys[i].toUpperCase()+'キー');el.setAttribute('aria-keyshortcuts',ukeStringKeys[i].toUpperCase());
+  el.innerHTML='<span class="fret">'+ukeStringNames[i]+'弦・'+(frets[i]?frets[i]+'F':'開放')+'</span><span class="note">'+midiName(ukeNotes[i])+'<span class="uke-keyhint" aria-hidden="true">'+ukeStringKeys[i].toUpperCase()+'</span></span>';
  }
  $('ukeChordLabel').textContent=chord+' • '+ukeNotes.map(midiName).join('　');
 }
-setUkeChord('C');
+syncUkeSet();
 function ukeFlashAt(i,n,onset,duration){
  const show=()=>{if(mode==='uke'&&ukeNotes[i]===n)flash(ukeStage.querySelector('[data-pluck-index="'+i+'"]'),duration);};
  const delay=Math.max(0,(onset-ctx.currentTime)*1000);
@@ -932,7 +1050,16 @@ function ukeStrum(up=false){
  return order.map((i,j)=>ukeRawHit(i,0,start+j*step,levels[j],75)).filter(Boolean);
 }
 bindPluckStage('uke',ukeStage,'[data-pluck-index]',ukeHit,()=>4);
-$('ukeDown').onclick=()=>ukeStrum(false);$('ukeUp').onclick=()=>ukeStrum(true);$('ukeBody').onclick=()=>{voice('u:body',1,.7,'uke','body');flash($('ukeBody'));};
+function ukeBodyHit(){if(!loaded||!bankReady('uke'))return;const v=voice('u:body',1,.7,'uke','body');if(v)flash($('ukeBody'));}
+bindUkePress($('ukeDown'),()=>ukeStrum(false));bindUkePress($('ukeUp'),()=>ukeStrum(true));bindUkePress($('ukeBody'),ukeBodyHit);
+function ukeKeyboardAction(k){
+ if(/^[1-9]$/.test(k)){setUkeChord(ukeSetState.sets[ukeSetState.active][Number(k)-1]);return true;}
+ if(k==='q'||k===' '){ukeStrum(false);return true;}
+ if(k==='w'){ukeStrum(true);return true;}
+ if(k==='e'){ukeBodyHit();return true;}
+ const i=ukeStringKeys.indexOf(k);if(i>=0){ukeHit(i);return true;}
+ return false;
+}
 
 
 function clearPerformance(){cancelDrumInput();clearUkeFlashes();extraPointers.clear();pointers.clear();keyHeld.clear();for(let [token,v] of held){held.delete(token);stopVoice(v,.10);}pianoGroups.clear();for(let v of deferred)stopVoice(v,.10);deferred.clear();for(const v of voices)if(v.kind==='pianoArp'||v.kind==='support')stopVoice(v,.08);for(const t of arpTimers)clearTimeout(t);arpTimers.clear();keyboard.querySelectorAll('.active,.arp-lit').forEach(x=>{x.classList.remove('active');x.classList.remove('arp-lit');});}
@@ -985,7 +1112,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('instrumentPicke
 $('volume').oninput=syncVolume;$('mute').onclick=()=>{muted=!muted;syncVolume();};
 function setOct(n){clearPerformance();oct=Math.max(2,Math.min(5,n));buildPiano();}$('octDown').onclick=()=>setOct(oct-1);$('octUp').onclick=()=>setOct(oct+1);
 $('sustain').onclick=()=>{pedal=!pedal;$('sustain').classList.toggle('on',pedal);$('sustain').setAttribute('aria-pressed',String(pedal));if(!pedal)for(const v of [...deferred])stopVoice(v,.16);};$('labels').onclick=()=>{pianoLabelMode=(pianoLabelMode+1)%3;refreshPianoLabels();};
-const physical=new Map();document.addEventListener('keydown',e=>{if(!loaded||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select')||!$('creditOverlay').hidden||!$('instrumentPicker').hidden)return;let k=e.key.toLowerCase();if(physical.has(k))return;if(mode==='drum'&&drumMap[k]){e.preventDefault();physical.set(k,null);drumHit(drumMap[k]);}else if(mode==='piano'){let i=pianoKeys.indexOf(k);if(i<0)return;e.preventDefault();let n=baseMidi()+i;physical.set(k,n);keyHeld.add('note:'+n);pianoOn(n,'key:'+k);}else if(mode==='uke'){let i=['a','s','d','f'].indexOf(k);if(i<0&&k!==' ')return;e.preventDefault();physical.set(k,null);if(k===' ')ukeStrum(false);else ukeHit(i);}else{let notes=mode==='hang'?hangNotes:(malletConfig[mode]?.notes||pluckModes[mode]?.notes),i=extraKeys.indexOf(k);if(!notes||i<0||i>=notes.length)return;e.preventDefault();physical.set(k,null);if(pluckModes[mode])playPluck(mode,notes[i]);else playExtra(mode,notes[i]);}});
+const physical=new Map();document.addEventListener('keydown',e=>{if(!loaded||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select')||!$('creditOverlay').hidden||!$('instrumentPicker').hidden||$('ukeSetDialog').open)return;let k=e.key.toLowerCase();if(physical.has(k))return;if(mode==='drum'&&drumMap[k]){e.preventDefault();physical.set(k,null);drumHit(drumMap[k]);}else if(mode==='piano'){let i=pianoKeys.indexOf(k);if(i<0)return;e.preventDefault();let n=baseMidi()+i;physical.set(k,n);keyHeld.add('note:'+n);pianoOn(n,'key:'+k);}else if(mode==='uke'){if(!ukeKeyboardAction(k))return;e.preventDefault();physical.set(k,null);}else{let notes=mode==='hang'?hangNotes:(malletConfig[mode]?.notes||pluckModes[mode]?.notes),i=extraKeys.indexOf(k);if(!notes||i<0||i>=notes.length)return;e.preventDefault();physical.set(k,null);if(pluckModes[mode])playPluck(mode,notes[i]);else playExtra(mode,notes[i]);}});
 document.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(!physical.has(k))return;const n=physical.get(k);physical.delete(k);if(n!==null){keyHeld.delete('note:'+n);pianoOff('key:'+k);highlight(n);}});
 
 const extraModes={drum:'normal',xylo:'normal',glock:'normal',hang:'normal',kalimba:'normal',harp:'normal',uke:'normal'};
@@ -1069,7 +1196,7 @@ function setExtraMode(m){
  updateHarmonyUI();scheduleInstrumentFit();
 }
 function refreshExtraMode(){
- const isPiano=mode==='piano';$('extraPerf').hidden=isPiano;
+ const isPiano=mode==='piano';$('extraPerf').hidden=isPiano;$('ukeSetBar').hidden=mode!=='uke';
  $('extraChord').hidden=mode==='drum';$('extraArp').hidden=mode==='drum';
  for(const [m,id] of Object.entries({normal:'extraNormal',chord:'extraChord',arp:'extraArp',auto:'extraAuto'})){
   const b=$(id),active=!isPiano&&extraModes[mode]===m;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
