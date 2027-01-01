@@ -1052,7 +1052,10 @@ body{padding-top:40px}
   .helper-split .app{max-width:none;width:100%;padding: max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
   .helper-split .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:5px;align-items:center}
   .helper-split .helper-navigation{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
-  .helper-split .helper-brand{order:2;flex:1;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;line-height:1.05}
+  /* Split workspace: title shares the fixed navigation row on wide screens; omit it on narrow screens. */
+  .helper-split .helper-brand{display:none}
+  @media(min-width:600px){.helper-split .helper-brand{display:flex;position:fixed;inset:max(4px,env(safe-area-inset-top)) auto auto 50%;transform:translateX(-50%);height:34px;zoom:var(--wg-nav-inverse,1);z-index:151;align-items:center;justify-content:center;gap:4px;white-space:nowrap;pointer-events:none}}
+  .helper-split.art-observation .helper-brand{display:none!important}
   .helper-split .title{font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
   .helper-split .version{font-size:9px;white-space:nowrap}
   .helper-split .helper-navigation .wg-home,.helper-split .helper-navigation #wgTextRulesButton,.helper-split .helper-navigation #wgGameOptionsButton{position:static;inset:auto;flex:none;min-height:30px;display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;font-size:10px;line-height:1.15;white-space:nowrap;backdrop-filter:none}

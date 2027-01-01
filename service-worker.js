@@ -1,4 +1,4 @@
-const SW_VERSION = "2027.01.01-common-navigation";
+const SW_VERSION = "2027.01.01-common-navigation-2";
 const CACHE_PREFIX = "waiting-game-assets-";
 const TEMP_PREFIX = "waiting-game-temp-";
 const ACTIVE_CACHE = CACHE_PREFIX + SW_VERSION;

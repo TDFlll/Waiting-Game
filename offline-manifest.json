@@ -1,5 +1,5 @@
 {
-  "version": "2027.01.01-common-navigation",
+  "version": "2027.01.01-common-navigation-2",
   "generatedAt": "2027-01-01",
   "core": [
     "./",
@@ -121,8 +121,8 @@
         "games/sand-art.html?v=110"
       ],
       "minMinutes": 0,
-      "notes": "分割ヘッダー圧縮・砂画面の黒背景補正 2026-12-31 / 共通ナビ統一 2027-01-01",
-      "revision": "b9ef2137fa66391b75fcc4b416fa4627db8391cc24fd1f715e79a59633d63fad"
+      "notes": "分割ヘッダー圧縮・砂画面の黒背景補正 2026-12-31 / 共通ナビ統一 2027-01-01 / 上部余白圧縮",
+      "revision": "81dc11ff38db78c3a6f402427c3c7870ea830c309e39428c23cf42c11c5527bc"
     },
     {
       "id": "draw",
@@ -134,8 +134,8 @@
         "games/draw.html"
       ],
       "minMinutes": 0,
-      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01",
-      "revision": "b52efc82d6601e9da6ddc6612cf3bbd43f97768fab163e22d6da9207174d5570"
+      "notes": "説明改訂2026-12-08 / 共通ナビ統一 2027-01-01 / 上部余白圧縮",
+      "revision": "643236435deba602feebde2ea21c0a912fd514f687cbfc5cbafc575b73bd9ac9"
     },
     {
       "id": "derby",

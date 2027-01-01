@@ -19,7 +19,8 @@ header{flex:0 0 auto;flex-wrap:nowrap;padding:5px 8px;min-height:43px}header str
 .edit-color-palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;padding:8px 0}.color-swatch{height:44px;min-width:0;border:2px solid #8393ad;border-radius:10px}.color-swatch:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .backup-json-text{width:100%;min-height:130px;max-height:34vh;resize:vertical;user-select:text;-webkit-user-select:text;font:12px/1.45 ui-monospace,monospace;background:#0b1525;color:#e7f0ff;border:1px solid #657c99;border-radius:8px;padding:9px}.backup-json-text::placeholder{color:#aebcd0}
 .wg-home{display:block;background:#26354b;color:#eef4ff;border:1px solid #40516b;border-radius:9px;padding:11px;text-decoration:none;min-height:42px}
-header{padding-top:46px}
+/* The shared navigation reserves space on body, not on the drawing toolbar. */
+header{padding-top:5px}
 </style><style data-wg-rule-style>
 /* Edited game descriptions share a readable, keyboard-accessible rule viewer. */
 #wgTextRulesButton{position:fixed;left:100px;top:max(10px,env(safe-area-inset-top));z-index:140;width:auto;min-height:30px;border:1px solid #958b76;border-radius:999px;padding:8px 10px;background:#fffaf1;color:#202522;font:800 11px/1 system-ui,sans-serif;cursor:pointer}
