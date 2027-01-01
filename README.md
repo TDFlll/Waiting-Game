@@ -59,7 +59,7 @@ waiting-games/
 - `games/words.html` v1.2 (eight expanded 50-entry categories, embedded word dictionary, category selection, history and offline topic generation)
 - `games/aquarium.html` v1.5.2 (single-player pixel aquarium; 28 species, original creatures, feeding, 18 decoration types with category filters and density controls, personalities, rare actions, observation mode, local autosave and JSON backup; optional online Wikimedia photos retain their authors and licenses)
 - `games/toybox.html` v0.5 (Waiting Toy Box 01 / おかたづけ; KIDS category, nine sorting modes, two-stage challenge, tap/drag controls and locally saved top-three times)
-- `games/music.html` v1.0.5 (8 instruments, 94 embedded recordings, manual performance, chords/arpeggios and AUTO accompaniment, 30 drum patterns, lazy-loaded audio banks, offline support)
+- `games/music.html` v1.1.4 (8 instruments, 94 embedded recordings, manual performance, chords/arpeggios and AUTO accompaniment, 30 drum patterns, 20 beginner piano SONG exercises with scrolling score and count-in, lazy-loaded audio banks, offline support)
 - `index.html` Launcher v0.6（通常／コンパクト、時間フィルター、お気に入り、問い合わせ）
 
 ## Offline Use
@@ -148,6 +148,8 @@ Waiting Music v1.0は、動作確認済みv0.6を正式公開した音楽ツー�
 v1.0.2：ドラムの手動演奏に低遅延の音声経路を追加。連打時の発光、打面周辺のタッチ判定、なぞり演奏、音声再開時の打音を改善しました。録音音源・AUTOパターンは変更していません。
 
 v1.0.3〜v1.0.5：ウクレレの左側にストラム・打音、右側にコードを配置。9コード×3セットを登録・保存・切替でき、85種類から選択可能です。数字1〜9でコード、Q/W/Eで下・上ストラムと打音、A/S/D/Fで各弦を演奏できます。
+
+v1.1.0〜v1.1.4：ピアノのSONGモードに初心者向け20曲（古い楽譜を出典とする単旋律の練習用編曲・抜粋）と流れる楽譜、DEMO・GUIDE・PRACTICE・PLAYを追加。PRACTICEとPLAYの開始時は2拍子を2小節、3・4拍子を1小節カウントします。内蔵録音音源は変更していません。
 
 ## Launcher v0.6 — release maintenance
 

@@ -1,5 +1,5 @@
 {
-  "version": "2027.01.01-music-v105",
+  "version": "2027.01.01-music-v114",
   "generatedAt": "2027-01-01",
   "core": [
     "./",
@@ -220,15 +220,15 @@
       "id": "music",
       "title": "Music",
       "type": "tool",
-      "version": "v1.0.5",
+      "version": "v1.1.4",
       "url": "games/music.html",
       "files": [
         "games/music.html",
         "Waiting_Music_THIRD_PARTY_NOTICES.md"
       ],
       "minMinutes": 0,
-      "notes": "ウクレレ左右配置・3コードセット・キーボード演奏 2027-01-01 / 共通ナビ統一 2027-01-01",
-      "revision": "49c9694b7a0b2ac1cc777acca88b1f79622b86c530ed96b91bae3a83d5ce9d53"
+      "notes": "ピアノSONG・初心者向け20曲・カウントイン 2027-01-01 / 共通ナビ統一 2027-01-01",
+      "revision": "89187b9b3886176e4061cc015073613330c516332dbcb5424fa7642b6b7b2711"
     }
   ],
   "launcherVersion": "v0.6",
